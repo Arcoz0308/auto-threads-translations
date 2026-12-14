@@ -1,0 +1,557 @@
+{
+  "commandMetadata": {
+    "dashboard": "Open this server's configuration dashboard",
+    "autoReactWord": "Word or phrase to react to in every channel",
+    "autoReactEmoji": "Emoji for the quick reaction",
+    "autoReactChannel": "Limit the quick reaction to this channel",
+    "setup": "Create an automatic thread configuration",
+    "setupChannel": "Text or announcement channel to configure",
+    "stickyMessage": "Manage sticky messages in text and announcement channels",
+    "stickyChannel": "Text or announcement channel to configure or preselect",
+    "config": "Configure Auto Threads",
+    "configServer": "Configure Auto Threads for this server",
+    "configAutothread": "Manage automatic thread configurations",
+    "configAutoReact": "View reactions or create a simple automatic reaction",
+    "configAutothreadChoice": "Configuration to open",
+    "thread": "Manage the current Auto Threads thread",
+    "threadRename": "Rename the current Auto Threads thread",
+    "threadRenameName": "New thread name",
+    "botInfo": "Show Auto Threads statistics and technical information",
+    "ping": "Check the bot latency",
+    "help": "Learn what Auto Threads does and visit the website"
+  },
+  "installerWelcome": {
+    "title": "Thanks for adding Auto Threads to **{{- guild}}**! 🧵",
+    "intro": "Configure automatic threads, reactions and sticky messages from your server dashboard.",
+    "steps": "For a quick setup in Discord, use /config autothreads, /config autoreact or /config sticky-message. Advanced rules and message design are available in the dashboard.",
+    "dashboard": "Configure my server",
+    "documentation": "Documentation",
+    "privacy": "Privacy"
+  },
+  "autocomplete": {
+    "configurationCount": "{{count}} config(s)",
+    "configured": "configured",
+    "notConfigured": "not configured"
+  },
+  "ping": {
+    "title": "🏓 Pong!",
+    "latency": "Latency: `{{ms}}ms`",
+    "refresh": "Refresh"
+  },
+  "help": {
+    "title": "Auto Threads",
+    "intro": "Configure your server on the dashboard, or create a simple automation with /config.",
+    "commands": "Commands",
+    "management": "Administration",
+    "website": "Website and guides",
+    "dashboard": "Server dashboard"
+  },
+  "autoReactQuick": {
+    "customTrigger": "Custom conditions (see dashboard).",
+    "edit": "Edit in dashboard",
+    "panelTitle": "Automatic reactions",
+    "panelIntro": "Pause or resume a reaction here. Create one with /config autoreact and an emoji plus a channel or word. Edit details in the dashboard: {{url}}",
+    "pause": "Pause",
+    "resume": "Resume",
+    "previous": "Previous",
+    "next": "Next",
+    "noSimple": "No accessible reactions are configured yet.",
+    "name": "Quick reaction",
+    "invalid": "Choose an emoji and either a word or a channel. The word must be at most 500 characters and the emoji must be valid.",
+    "confirmTitle": "Confirm this automatic reaction",
+    "confirmDescription": "React with {{emoji}} to {{trigger}} in {{channel}}. Only human messages are included.\nThe dashboard is available for more detailed rules.",
+    "allChannels": "all channels",
+    "wordTrigger": "messages containing the whole word “{{word}}” (case insensitive)",
+    "anyMessage": "every message",
+    "confirm": "Create and activate",
+    "expired": "This setup has expired. Run /config autoreact again.",
+    "created": "The automatic reaction is active. Use the dashboard to customize it.",
+    "failed": "The reaction could not be created. Check your permissions and try again.",
+    "overview": "Manage reactions in the dashboard: {{url}}\nQuick setup: run /config autoreact with an emoji and a channel, or an emoji and a word for every channel."
+  },
+  "botInfo": {
+    "title": "Auto Threads information",
+    "intro": "Bot statistics and technical status.",
+    "links": {
+      "title": "Useful links",
+      "website": "Website and documentation",
+      "dashboard": "Server dashboard",
+      "support": "Support server",
+      "topggVote": "Vote on top.gg"
+    },
+    "stats": {
+      "title": "Bot statistics",
+      "guilds": "- Discord servers: `{{value}}`",
+      "visibleMembers": "- Estimated members (not exact): `{{value}}`",
+      "threadsCreated": "- Total threads created: `{{value}}`",
+      "uptime": "- Uptime: `{{duration}}`",
+      "gatewayLatency": "- Discord latency: `{{ms}} ms`"
+    },
+    "services": {
+      "title": "Service status",
+      "website": "- Website: {{status}}",
+      "database": "- Database: {{status}}"
+    },
+    "status": {
+      "up": "🟢 operational",
+      "down": "🔴 unavailable"
+    },
+    "stack": {
+      "title": "Technical stack"
+    }
+  },
+  "guildDeparture": {
+    "notification": "Server left · approximately {{value}} members",
+    "smallNotification": "Server left · fewer than 10 members",
+    "unknownNotification": "Server left · member count unavailable"
+  },
+  "guildArrival": {
+    "unavailable": "unavailable",
+    "small": "fewer than 10",
+    "notification": "New server · approximately {{value}} members",
+    "smallNotification": "New server · fewer than 10 members",
+    "unknownNotification": "New server · member count unavailable"
+  },
+  "privacy": {
+    "urlRequired": "{{- user}}, this channel requires an HTTP(S) URL. Your message will be deleted {{delay}}.",
+    "urlRequiredKept": "{{- user}}, this channel requires an HTTP(S) URL. Your message was not deleted.",
+    "mediaRequired": "{{- user}}, this channel requires an allowed media item. Your message will be deleted {{delay}}.",
+    "mediaRequiredKept": "{{- user}}, this channel requires an allowed media item. Your message was not deleted.",
+    "textRequired": "{{- user}}, this channel requires a message containing text. Your message will be deleted {{delay}}.",
+    "textRequiredKept": "{{- user}}, this channel requires a message containing text. Your message was not deleted.",
+    "dmFailure": "⚠️ I could not return the content in a direct message.",
+    "dmIntroUrl": "Your message in **{{- guild}}** · **#{{- channel}}** did not create a thread because an HTTP(S) URL is required. Here is its content:",
+    "dmIntroMedia": "Your message in **{{- guild}}** · **#{{- channel}}** did not create a thread because an allowed media item is required. Here is its content:",
+    "dmIntroText": "Your message in **{{- guild}}** · **#{{- channel}}** did not create a thread because text is required. Here is its content:",
+    "dmAttachments": "Attachments:",
+    "emptyContent": "*(Message without text)*",
+    "delay": {
+      "immediately": "immediately",
+      "never": "never",
+      "hours_one": "in {{count}} hour",
+      "hours_other": "in {{count}} hours",
+      "minutes_one": "in {{count}} minute",
+      "minutes_other": "in {{count}} minutes",
+      "seconds_one": "in {{count}} second",
+      "seconds_other": "in {{count}} seconds"
+    }
+  },
+  "threads": {
+    "welcome": "This thread was created automatically with the **{{matcher}}** filter.",
+    "urlFallback": "⚠️ The page title could not be retrieved; the domain was used instead.",
+    "quotaReached": "⚠️ This server has reached its monthly thread limit. The message was left untouched; an administrator can see the reset in {{cmdConfigAutothreads}}.",
+    "matchers": { "ANY": "any message", "TEXT": "text", "URL": "URL", "MEDIA": "media", "CUSTOM": "advanced matching" }
+  },
+  "threadRename": {
+    "button": "Rename",
+    "success": "The thread was renamed to **{{name}}**.",
+    "modal": {
+      "title": "Rename thread",
+      "description": "Choose a clear name that describes the discussion. Discord allows up to 100 characters.",
+      "name": "New name",
+      "nameDescription": "Spaces and Unicode characters are preserved; line breaks are cleaned up."
+    },
+    "errors": {
+      "threadOnly": "This action must be used inside a thread.",
+      "forbidden": "You are not allowed to rename this thread through Auto Threads.",
+      "invalidName": "The proposed name is empty or invalid."
+    }
+  },
+  "threadArchive": {
+    "button": "Archive",
+    "success": "This thread was archived.",
+    "errors": {
+      "threadOnly": "This action must be used inside a thread.",
+      "forbidden": "You are not allowed to archive this thread through Auto Threads."
+    }
+  },
+  "sticky": {
+    "quickTitle": "Create a simple sticky message",
+    "quickContent": "Text to show in the channel",
+    "quickCreated": "Sticky created in pause. Review this summary, then select Enable to start it. Publication follows the next matching message.",
+    "quickDashboardOnly": "Edit content, delivery, profiles, and restoration in the dashboard.",
+    "threadTarget": "Threads from {{name}}",
+    "threadTargetUnknown": "Auto Threads configuration",
+    "threadManageOnDashboard": "Manage thread stickies on the dashboard: {{url}}",
+
+    "title": "Sticky messages",
+    "intro": "Keep an explanatory message at the bottom of a text or announcement channel. Human messages move it down; bots and webhooks are ignored.",
+    "empty": "No sticky message is configured yet.",
+    "more": "…and {{count}} more configuration(s).",
+    "selectPrompt": "Choose a text or announcement channel to create or manage its sticky message.",
+    "notConfigured": "This channel does not have a sticky message yet.",
+    "deleted": "This sticky message is deleted and remains restorable for 30 days.",
+    "channelPlaceholder": "Choose a text or announcement channel",
+    "summary": "Enabled: **{{enabled}}** · Delivery: **{{delivery}}** · Format: **{{format}}**",
+    "contentTitle": "Content",
+    "contentHelp": "Open the editor and provide exactly one source: Markdown text, pasted JSON, or one JSON file. Combining inputs is rejected. Mentions and notifications are always disabled.",
+    "buildersHelp": "**Optional visual editors:** use [Discohook](https://discohook.app/) for classic embeds or [DWEEB](https://dweeb.faizo.net/) for static Components V2, export the JSON, then paste or upload it in **Edit content**. Never give these services a webhook URL.",
+    "deliveryTitle": "Delivery method",
+    "deliveryHelp": "Choose whether the sticky is posted by Auto Threads or by an Auto Threads-managed webhook. No webhook token is stored.",
+    "profileTitle": "Webhook profile",
+    "profileHelp": "Customize the name and avatar displayed by the managed webhook. This only applies while webhook delivery is selected.",
+    "profileStatus": "Current name: **{{username}}** · Avatar: **{{avatar}}**",
+    "lifecycleTitle": "Lifecycle",
+    "lifecycleHelp": "Disabling removes the current copy. Deletion remains restorable for 30 days.",
+    "deleteConfirm": "Delete the sticky message for {{- channel}}? Its configuration remains restorable for 30 days.",
+    "delivery": { "BOT": "Auto Threads bot", "WEBHOOK": "managed webhook" },
+    "formats": { "TEXT": "normal text", "JSON": "JSON" },
+    "values": { "yes": "yes", "no": "no", "defaultWebhookName": "Auto Threads", "defaultAvatar": "default", "customAvatar": "custom" },
+    "actions": {
+      "create": "Create sticky message",
+      "editContent": "Edit content",
+      "preview": "Preview message",
+      "send": "Send message",
+      "useBot": "Use bot",
+      "useWebhook": "Use webhook",
+      "profile": "Webhook profile",
+      "enable": "Enable",
+      "disable": "Disable",
+      "delete": "Delete",
+      "restore": "Restore",
+      "confirmDelete": "Confirm deletion",
+      "cancel": "Cancel"
+    },
+    "sent": "The sticky message was sent.",
+    "cleanupWarning": "Some Discord copies could not be removed. The configuration was saved; check those messages manually.",
+    "changesSaved": "The sticky message configuration was updated.",
+    "contentModal": {
+      "title": "Sticky message content",
+      "instructions": "Choose exactly one input: Markdown, pasted JSON, or a JSON file. Leave the other two empty.",
+      "textLabel": "Markdown text (optional)",
+      "textDescription": "Up to 2,000 characters. Leave empty when using JSON.",
+      "jsonLabel": "Paste JSON (optional)",
+      "jsonDescription": "Classic embeds or static Components V2, up to 4,000 characters.",
+      "fileLabel": "JSON file (optional)",
+      "fileDescription": "Classic embeds or static Components V2, up to 64 KiB."
+    },
+    "profileModal": {
+      "title": "Sticky webhook profile",
+      "username": "Custom username",
+      "usernameDescription": "Optional, up to 80 characters.",
+      "avatar": "HTTPS avatar URL",
+      "avatarDescription": "Optional public HTTPS image URL."
+    },
+    "errors": {
+      "contentChoice": "Provide exactly one source: Markdown text, pasted JSON, or one JSON file.",
+      "payload": "The payload is invalid, unsupported, or larger than 64 KiB.",
+      "profile": "The webhook username or HTTPS avatar URL is invalid.",
+      "permissions": "Auto Threads is missing the permissions required for this delivery mode.",
+      "manageChannels": "You need Manage Channels in this channel to configure its sticky message.",
+      "manageWebhooks": "You need Manage Webhooks in this channel to use webhook delivery.",
+      "channel": "This text or announcement channel is unavailable.",
+      "limit": "This server has reached its sticky-message channel limit.",
+      "generic": "The sticky message configuration could not be changed."
+    }
+  },
+  "incidents": {
+    "title": "Permission incidents",
+    "description": "Recent failures in channels you can access. Recheck verifies the bot's current permissions; it does not replay past actions.",
+    "open": "View incidents",
+    "empty": "No recent incidents in your accessible channels.",
+    "resolved": "Permissions restored",
+    "deleteNotReplayed": "The affected message was not automatically deleted; rechecking does not replay that deletion.",
+    "back": "Back to configurations",
+    "recheck": "Recheck",
+    "ready": "The required permissions are now present. The incident is marked resolved; the past action was not replayed.",
+    "stillMissing": "The bot still lacks: {{permissions}}.",
+    "unavailable": "The check is unavailable or the exact cause is unknown. Try again later.",
+    "required": "Required permissions: {{permissions}}",
+    "permissions": {
+      "ViewChannel": "View Channel",
+      "ManageMessages": "Manage Messages",
+      "CreatePublicThreads": "Create Public Threads",
+      "SendMessages": "Send Messages",
+      "SendMessagesInThreads": "Send Messages in Threads",
+      "EmbedLinks": "Embed Links",
+      "AttachFiles": "Attach Files",
+      "ReadMessageHistory": "Read Message History",
+      "AddReactions": "Add Reactions",
+      "PinMessages": "Pin Messages",
+      "ManageWebhooks": "Manage Webhooks",
+      "MentionEveryone": "Mention @everyone, @here, and roles"
+    },
+    "lastSeen": "{{count}} occurrence(s) · last: {{date}} UTC",
+    "actions": {
+      "CREATE_THREAD": "Thread creation",
+      "DELETE_MESSAGE": "Message deletion",
+      "SEND_MESSAGE": "Message sending",
+      "ADD_REACTION": "Reaction adding",
+      "PIN_MESSAGE": "Message pinning",
+      "MANAGE_WEBHOOK": "Webhook management"
+    },
+    "codes": {
+      "MISSING_PERMISSIONS": "Missing permissions",
+      "DISCORD_FAILURE": "Discord failure; exact cause to check",
+      "EMOJI_DELETED": "Custom emoji deleted from the server"
+    }
+  },
+  "config": {
+    "quickCreate": "Create a simple Auto Threads rule",
+    "quickDashboardOnly": "Edit naming, conditions, priority, scope and deletion in the dashboard.",
+    "globalScope": "All channels",
+    "scopeHelp": "Advanced: a global rule covers all eligible text and announcement channels. Channel rules run first. Global rules together count as one channel for quotas. A global rejection can affect all these channels.",
+    "title": "Auto Threads configuration",
+    "dashboardLink": "[Open this page on the website]({{url}})",
+    "intro": "Select a text or announcement channel, then adjust its behavior.",
+    "server": {
+      "title": "Server configuration",
+      "intro": "Choose the language Auto Threads uses across this server.",
+      "currentLocale": "Current language: **{{locale}}**"
+    },
+    "autothread": {
+      "title": "Manage automatic threads",
+      "intro": "Review your rules and create a simple one here. Use the dashboard for detailed settings. [Read the guide]({{docsUrl}})."
+    },
+    "locales": { "fr": "Français", "en": "English", "nl": "Nederlands" },
+    "empty": "No channel is configured yet.",
+    "emptyManage": "No rules yet. Select Create a simple Auto Threads rule to add your first channel.",
+    "more": "…and {{count}} more configuration(s).",
+    "page": "Page {{page}} of {{count}}",
+    "previousPage": "Previous",
+    "nextPage": "Next",
+    "selectPrompt": "Choose a configuration to open its menu. Multiple configurations may use the same channel.",
+    "notConfigured": "This channel does not have an Auto Threads configuration yet.",
+    "useSetupCommand": "Select Create a simple Auto Threads rule to choose a channel and preset.",
+    "deletedConfig": "This configuration is deleted and remains restorable for 30 days.",
+    "channelPlaceholder": "Choose a text or announcement channel",
+    "configPlaceholder": "Choose a configuration",
+    "moveChannelPlaceholder": "Move to another channel",
+    "monthlyQuota": "Threads this month: **{{count}} / {{limit}}** · UTC reset: **{{reset}}**",
+    "configurationMenuIntro": "Choose the category to edit. Each page only shows the relevant settings.",
+    "overviewTitle": "Overview",
+    "overviewNamingRules": "Naming rules, in order",
+    "overview": {
+      "creationSummary": "Filter: **{{matcher}}** · If it does not match: **{{nonMatch}}**",
+      "permissionsSummary": "Renaming: **{{policy}}** · Automated messages: **{{automated}}**",
+      "identitySummary": "Status: **{{status}}** · Priority: **P{{priority}}** · Channel: {{channel}}"
+    },
+    "fallbackMasksFollowing": "This Any message fallback masks lower-priority configurations in the same channel. Move it down to let them match first.",
+    "matcherPlaceholder": "Choose the creation filter",
+    "nonMatchPlaceholder": "When a message does not match",
+    "namingPresetPlaceholder": "Apply a quick naming preset",
+    "namingPresetTitle": "Quick naming presets",
+    "namingPresetIntro": "A preset replaces the current rules with a coherent list. Sources are tried from left to right until an available name is found.",
+    "automatedPlaceholder": "Choose how bots and webhooks are handled",
+    "policyPlaceholder": "Choose who can rename",
+    "mediaTypesPlaceholder": "Choose attachment types",
+    "mediaUrlPlaceholder": "Choose the URL policy",
+    "mediaTitlePlaceholder": "Choose the title source",
+    "matchers": { "ANY": "Any message", "TEXT": "Non-empty text", "URL": "URL", "MEDIA": "Media", "CUSTOM": "Advanced matching" },
+    "matcherDescriptions": {
+      "ANY": "Creates a thread for every eligible message.",
+      "TEXT": "Requires non-empty text, even alongside a URL or file.",
+      "URL": "Requires at least one valid HTTP or HTTPS URL.",
+      "MEDIA": "Requires an allowed attachment or media URL.",
+      "CUSTOM": "Combines local conditions with AND, OR, and NOT."
+    },
+    "matcherRules": {
+      "summary": "**Accepted:** {{accepted}}\n**Rejected:** {{rejected}}\n**Available settings:** {{configurable}}",
+      "ANY": {
+        "accepted": "Every eligible Discord message, with or without text, a URL, or a file.",
+        "rejected": "No eligible message; the action is always Ignore.",
+        "configurable": "Naming, renaming, and bots/webhooks."
+      },
+      "TEXT": {
+        "accepted": "Every message with at least one text character; URLs and files may be included.",
+        "rejected": "Messages without text.",
+        "configurable": "No-match action, naming, renaming, and bots/webhooks."
+      },
+      "URL": {
+        "accepted": "Every message containing at least one valid HTTP(S) URL; text and files remain allowed.",
+        "rejected": "Messages without a valid HTTP(S) URL.",
+        "configurable": "No-match action, naming, renaming, and bots/webhooks."
+      },
+      "MEDIA": {
+        "accepted": "Messages with an allowed attachment or a URL accepted by the media policy; text is optional.",
+        "rejected": "Messages without allowed media.",
+        "configurable": "File types, URL policy, no-match action, naming, renaming, and bots/webhooks."
+      },
+      "CUSTOM": {
+        "accepted": "Messages that satisfy the advanced condition tree.",
+        "rejected": "Messages for which the tree evaluates to false.",
+        "configurable": "AND/OR/NOT conditions, regex, roles, users, webhooks, and import/export."
+      }
+    },
+    "nonMatch": { "IGNORE": "Ignore", "REJECT": "Reject" },
+    "namingPresets": { "SMART": "Smart", "AUTHOR": "Author", "TEXT": "First line", "URL": "URL title", "MEDIA": "Text then media" },
+    "namingPresetDescriptions": {
+      "SMART": "Text, URL title, media filename, domain, then author name.",
+      "AUTHOR": "Author display name, then Discord username.",
+      "TEXT": "First message line, then author name.",
+      "URL": "First URL title, domain, then author name.",
+      "MEDIA": "Text, media filename, URL title, domain, then author."
+    },
+    "automated": { "BLOCKED": "Block bots and webhooks", "ALLOWED": "Allow bots and webhooks" },
+    "status": { "enabled": "Enabled", "disabled": "Disabled" },
+    "mediaTypes": {
+      "IMAGE": "Images",
+      "VIDEO": "Videos",
+      "AUDIO": "Audio",
+      "OTHER": "Other files"
+    },
+    "mediaUrls": {
+      "DISABLED": "URLs disabled",
+      "STRICT": "Strict media URLs",
+      "FREE": "All URLs"
+    },
+    "mediaTitles": {
+      "TEXT": "Text, then media",
+      "MEDIA": "Media, then author",
+      "AUTHOR": "Author name"
+    },
+    "policies": {
+      "DISABLED": "Disabled",
+      "MODS_ONLY": "Moderators only",
+      "MODS_AND_AUTHOR": "Moderators and author"
+    },
+    "details": "Enabled: **{{enabled}}** · Filter: **{{matcher}}** · No match: **{{nonMatch}}**\nRenaming: **{{policy}}** · Bots/webhooks: **{{automated}}**",
+    "sections": {
+      "creationTitle": "Thread creation",
+      "creationIntro": "These settings decide whether a new message opens a thread. They do not determine its name.",
+      "matcherLabel": "Message filter",
+      "matcherHelp": "Current condition: {{description}}",
+      "nonMatchLabel": "When a message does not match",
+      "nonMatchHelp": "Ignore sends no response and stores no trace. Reject applies the configured notice and deletion policy.",
+      "mediaTypesLabel": "Accepted attachments",
+      "mediaTypesHelp": "Choose which categories make a message valid for the Media filter.",
+      "mediaUrlLabel": "URLs accepted as media",
+      "mediaUrlHelp": "Strict checking only uses the extension or Discord preview and never contacts the site.",
+      "namingTitle": "Thread name",
+      "namingIntro": "Rules are tried in order. The first rule whose variables are all available becomes the thread name.\n\nVariables: {displayName}, {username}, {firstLine}, {urlTitle}, {domain}, {mediaFilename}, {channelName}, {categoryName}, {guildName}, {channelId}, {messageId}, {date}, {time}. Message date and time use UTC.",
+      "presetLabel": "Quick preset",
+      "presetHelp": "Applies a coherent rule set. You can customize it afterward with the button below.",
+      "organizationTitle": "Identity and status",
+      "permissionsTitle": "Permissions and automations",
+      "renameLabel": "Who can rename",
+      "renameHelp": "Controls the Auto Threads rename button posted inside the thread.",
+      "automatedLabel": "Bots and webhooks",
+      "automatedHelp": "Disabled by default to prevent loops between automations.",
+      "lifecycleTitle": "Identity and status",
+      "identityTitle": "Identity and status",
+      "identityIntro": "Manage the configuration name, channel, priority, and activation in one place.",
+      "statusLabel": "Status:",
+      "priorityLabel": "Priority:",
+      "lifecycleHelp": "Disable pauses thread creation without losing any settings.",
+      "deleteHelp": "Delete immediately disables the configuration and keeps it restorable for 30 days."
+    },
+    "setupFlow": {
+      "defaults": "Title: {{naming}}. Non-matching messages stay untouched; no rejection or automatic deletion. Bots and webhooks are excluded. Moderators and the author can rename threads.",
+      "title": "Create a configuration",
+      "intro": "Follow the three steps below. Nothing is saved before final confirmation. [Open the getting-started guide]({{docsUrl}}).",
+      "step1Title": "Step 1 of 3 — Choose the channel",
+      "step1Description": "Select the text or announcement channel where each matching message may open a thread.",
+      "channelPlaceholder": "Choose a text or announcement channel",
+      "chooseChannelFirst": "Start by selecting a channel. The filter choice will appear next.",
+      "selectedChannel": "Selected channel: {{channel}}",
+      "existingCount": "This channel already has {{count}} configuration(s). The new rule will be appended.",
+      "alreadyConfigured": "This channel already has a configuration.",
+      "manageExisting": "Use {{cmdConfigAutothreads}} to view, edit, or restore it.",
+      "step2Title": "Step 2 of 3 — Choose accepted messages",
+      "step2Description": "Choose a simple filter. The dashboard offers detailed rules and naming.",
+      "matcherPlaceholder": "Choose a creation filter",
+      "chooseMatcherNext": "Select a filter to review it and continue.",
+      "selectedMatcher": "Selected filter: **{{matcher}}** — {{description}}",
+      "step3Title": "Step 3 of 3 — Confirm",
+      "step3Description": "Create and activate this rule with its recommended title and permissions. Messages from bots are excluded. You can customize everything in the dashboard afterward.",
+      "continue": "Create and activate"
+    },
+    "namingRulesSummary": "Naming rules: {{rules}}",
+    "authorTemplate": "Name template: `{{template}}`",
+    "deletePolicy": {
+      "title": "Delete policy",
+      "summary": "Rejected messages: **{{deleteDelay}}** · Notice: **{{noticeDelay}}** · DM return: **{{dm}}**",
+      "disabled": "disabled",
+      "afterSeconds": "after {{seconds}}s",
+      "never": "never",
+      "deleteEnabledLabel": "Delete rejections (yes/no)",
+      "deleteEnabledDescription": "Enables automatic deletion of the rejected source message.",
+      "deleteDelayLabel": "Source message delay",
+      "deleteDelayDescription": "A duration from 0s to 24h, for example 30s, 5m or 2h.",
+      "noticeTemplateLabel": "Public notice",
+      "noticeTemplateDescription": "Optional. Available variables: {user} and {delay}.",
+      "noticeDelayLabel": "Notice lifetime",
+      "noticeDelayDescription": "From 60s to 24h, or “never”. The notice remains visible for at least 60s.",
+      "dmEnabledLabel": "Return by DM (yes/no)",
+      "dmEnabledDescription": "Returns the text and attachment links to the author."
+    },
+    "values": { "yes": "yes", "no": "no" },
+    "actions": {
+      "enable": "Enable",
+      "disable": "Disable",
+      "namingRules": "Naming rules",
+      "renameConfig": "Rename config",
+      "editCreation": "Edit creation",
+      "editNaming": "Edit naming",
+      "editPermissions": "Edit permissions",
+      "editIdentity": "Edit identity and status",
+      "editNamingRules": "Edit naming rules",
+      "quickNamingPreset": "Apply a quick preset",
+      "backToNaming": "Back to naming",
+      "creation": "Creation and filters",
+      "naming": "Thread name",
+      "organization": "Organization",
+      "permissions": "Authors and permissions",
+      "lifecycle": "State and deletion",
+      "backToList": "Back to configurations",
+      "back": "Back to overview",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "deletePolicy": "Delete policy",
+      "previewMessage": "Preview message",
+      "allowAutomated": "Allow bots/webhooks",
+      "blockAutomated": "Block bots/webhooks",
+      "delete": "Delete",
+      "restore": "Restore",
+      "confirmDelete": "Confirm deletion",
+      "cancel": "Cancel",
+      "setupAny": "Any message",
+      "setupText": "Text",
+      "setupUrl": "Setup URL",
+      "setupMedia": "Setup Media",
+      "globalScope": "Advanced: all channels"
+    },
+    "deleteConfirm": "Delete the configuration for {{- channel}}? It will remain restorable for 30 days.",
+    "templateSaved": "The author template was saved. The panel can be reopened with {{cmdConfigAutothreads}}.",
+    "templateModal": { "title": "Naming rules", "label": "Rule" },
+    "nameModal": { "title": "Rename configuration", "label": "Configuration name" },
+    "setup": {
+      "authorTitle": "Set up author name",
+      "authorDescription": "Creates a thread for each eligible new message and uses its author’s identity to generate the title.",
+      "textTitle": "Set up text filter",
+      "textDescription": "Creates a thread when a message contains text, even alongside a URL or attachment.",
+      "urlTitle": "Set up URL title",
+      "urlDescription": "Creates a thread from the first URL in the message. The domain is used when the page title is unavailable.",
+      "mediaTitle": "Set up media mode",
+      "mediaDescription": "Creates a thread only when an allowed attachment or URL is present.",
+      "mediaAttachments": "Accepted attachments",
+      "mediaAttachmentsDescription": "Images and videos are enabled by default. URLs can be configured afterward in the panel.",
+      "mediaTitleLabel": "Title source",
+      "template": "Author name template",
+      "templateDescription": "E.g. {channelName} · {displayName}. See the variable list in the Naming panel.",
+      "policy": "Rename policy",
+      "policyDescription": "Controls who may rename the thread through Auto Threads.",
+      "automated": "Allow bots and webhooks",
+      "automatedDescription": "Disabled by default to prevent automation loops."
+    },
+    "templateEditDescription": "Define up to five ordered rules. The first rule whose variables are all available is used.",
+    "errors": {
+      "forbidden": "You need access to manage a channel, Manage Server, or an explicit /config delegation.",
+      "manageGuild": "You need Manage Server or an explicit /config delegation.",
+      "targetManageChannels": "You must be able to view and manage the selected channel, or have an explicit /config delegation.",
+      "targetUnavailable": "The selected text or announcement channel is unavailable.",
+      "limit": "This server has reached its active channel limit.",
+      "botPermissions": "Auto Threads is missing required permissions in this channel.",
+      "channelUnavailable": "This text or announcement channel no longer exists or is not accessible to Auto Threads.",
+      "template": "Add 1 to 5 rules of at most 100 characters using only the allowed variables.",
+      "mediaSource": "Enable at least one attachment type or URL policy.",
+      "name": "Choose a name between 1 and 80 characters, without control characters.",
+      "deletePolicy": "The delete policy is invalid. The source message accepts 0s to 24h; the public notice requires 60s to 24h or “never”.",
+      "alreadyExists": "Another administrator just created or changed this configuration. The current state has been reloaded.",
+      "stale": "The configuration changed after this panel was opened. Its current state has been reloaded.",
+      "ruleset": "The ruleset is invalid, too complex, incompatible with RE2, or references an entity missing from this server.",
+      "dashboardOnly": "Customize or delete configurations in the dashboard: {{url}}. Web access requires the server owner, Administrator or Manage Server permission. A /config delegation does not grant website access.",
+      "generic": "This configuration could not be changed. Try again or check the channel."
+    }
+  }
+}

@@ -1,0 +1,43 @@
+---
+title: Automatische reacties
+description: Voeg emoji's toe aan nieuwe berichten die aan je regels voldoen.
+---
+
+## Snel aanmaken in Discord
+
+Voer `/config autoreact` uit met een emoji en een kanaal om daar op elk nieuw bericht van een persoon te reageren. Geef een **woord** en een emoji op zonder kanaal om serverbreed te reageren wanneer dat woord voorkomt. Het moet een volledig woord zijn: `cat` komt niet overeen met `catalog`. De vergelijking negeert hoofdletters en behoudt accenten. Daarna kun je deze configuraties in het paneel bekijken, pauzeren of hervatten.
+
+De snelkoppeling zonder kanaal maakt een serverbrede regel. Hiervoor heb je **Server beheren** of een expliciete delegatie voor `/config` voor dat bereik nodig. Gebruik `/dashboard` voor woordenlijsten, aangepaste voorwaarden, meerdere emoji's en andere gedetailleerde instellingen. Discord-delegatie geeft geen toegang tot de website.
+
+## Snel instellen op het dashboard
+
+1. Open **Automatische reacties** en kies **Maken**.
+2. Kies een naam en bestemming: **Alle kanalen** of een specifiek kanaal. **Alle kanalen** is standaard geselecteerd en omvat de server.
+3. Kies passende berichten met specifieke regels of een profiel met [detectieregels](/nl/docs/configuration/detection-profiles).
+4. Kies maximaal tien reacties in de volgorde waarin ze worden weergegeven en sla op.
+
+**Verwacht resultaat:** nieuwe geaccepteerde berichten krijgen de gekozen reacties. Met de schakelaar in de lijst kun je een configuratie activeren of pauzeren zonder de editor te openen.
+
+## Emoji's kiezen
+
+**Emojikiezer openen** opent een menu met zoekfunctie, categorieën en serveremoji's. Selecteer meerdere emoji's en klik op **Gereed**. Klik opnieuw op een gekozen emoji om deze te verwijderen. Aangepaste emoji's verschijnen als afbeeldingen in het reactievoorbeeld. Je kunt zoeken op Nederlandse, Franse en Engelse namen. Je kunt ook een emoji of Discord-code plakken. Alle categorieën staan in één lijst. Met de pictogrammen spring je naar een sectie. Het scrollen blijft binnen het menu.
+
+Het menu gebruikt de Unicode 17-catalogus met Nederlandse, Franse en Engelse namen en gangbare shortcodes, zoals `:thumbsup:`. Standaardvarianten zijn beschikbaar zonder aparte huidskleurkiezer. Twemoji-afbeeldingen komen van de site. Nieuwere emoji's zonder beschikbare afbeelding worden door je systeem weergegeven. De catalogus wordt pas geladen wanneer je het menu opent.
+
+## Machtigingen en bereik
+
+Voeg **Bericht in geselecteerd kanaal** toe aan de geavanceerde voorwaarden van een gedeelde detector en kies het kanaal om één kanaal te selecteren.
+
+De bot heeft in elk doelkanaal **Kanaal bekijken**, **Berichtgeschiedenis lezen** en **Reacties toevoegen** nodig. **Alle kanalen** omvat alleen kanalen waarin de bot deze machtigingen heeft. Voor een serverbrede regel via het dashboard moet je eigenaar zijn of **Beheerder** of **Server beheren** hebben. Aangepaste emoji's moeten op de server beschikbaar en voor de bot toegankelijk zijn.
+
+## Werking
+
+Reacties gelden alleen voor nieuwe berichten. Oudere berichten en wijzigingen worden niet opnieuw verwerkt. Meerdere configuraties kunnen op één kanaal van toepassing zijn. Alle passende configuraties dragen hun reacties bij, zonder duplicaten, tot maximaal twintig emoji's per bericht.
+
+Berichten die een Auto Threads-regel afwijst, activeren geen reacties of herpublicatie van stickyberichten, zelfs wanneer verwijdering is uitgesteld. Een bericht dat Auto Threads alleen negeert, kan nog steeds andere functies activeren. Berichten van de bot of zijn webhooks veroorzaken geen lussen.
+
+Configuraties kunnen worden gepauzeerd, bewerkt, verwijderd en gedurende 30 dagen hersteld. Als je een kanaal verwijdert, worden de AutoReact-configuraties voor dat kanaal gepland voor verwijdering. Globale regels blijven actief.
+
+Zie [Een suggestiekanaal maken](/nl/docs/advanced/suggestions-channel) om de functies te combineren.
+
+Als Discord een reactie weigert met code `10014`, controleert de bot bij Discord of die aangepaste emoji op de server bestaat. Bij een bevestigde afwezigheid verschijnt een melding **Emoji verwijderd** in de dashboardmeldingen, gegroepeerd per kanaal. Pas de reacties van de betrokken regel aan en verwijder de melding zodra die is afgehandeld. De regel blijft actief en een nieuwe fout kan de melding opnieuw aanmaken. Deze controle wordt alleen na die fout uitgevoerd. Andere reacties worden verder verwerkt.

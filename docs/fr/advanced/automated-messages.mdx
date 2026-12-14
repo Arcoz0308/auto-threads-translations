@@ -1,0 +1,19 @@
+---
+title: Bots et webhooks
+description: Autorisez les messages automatisés uniquement lorsque votre chaîne d’automatisation est maîtrisée.
+---
+
+Les messages des autres bots et des webhooks sont ignorés par défaut. Vous pouvez les autoriser séparément pour chaque configuration depuis le dashboard **Autothreads**.
+
+## Risque de boucle
+
+Une boucle apparaît lorsqu’un bot publie un message, qu’Auto Threads crée un fil, puis qu’une autre automatisation republie un message dans le salon source. Vérifiez toute la chaîne avant d’activer l’option.
+
+## Bonnes pratiques
+
+- Limitez les webhooks autorisés au salon configuré.
+- Évitez qu’une automatisation réagisse aux messages d’Auto Threads.
+- Testez avec un contenu fictif avant l’ouverture au public.
+- Désactivez immédiatement l’option si plusieurs fils apparaissent pour une même action externe.
+
+L’unicité du message source protège contre un double traitement interne, mais ne peut pas empêcher deux automatisations distinctes de se répondre.

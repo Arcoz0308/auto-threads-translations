@@ -1,0 +1,43 @@
+---
+title: Configure automatic Discord threads
+description: Choose a Discord channel, filter qualifying messages, and set ordered naming rules for automatic threads.
+---
+
+## Configure from the dashboard
+
+1. Open the [dashboard](/en/dashboard), choose your server, then **Auto Threads**.
+2. Create a configuration and choose its channel.
+3. Decide **which messages open a thread**, then **how it is named**. The filter decides whether a message is accepted; naming rules compose the accepted thread’s title.
+4. Check the summary and create the configuration. Changes apply only after saving.
+
+To edit a configuration, open it from the list. The list switch lets you activate or pause it without opening the editor. Tabs preserve your draft; if you leave with unsaved changes, a confirmation lets you keep editing.
+
+## Configure from Discord
+
+### Create quickly from the panel
+
+Run this command in Discord:
+
+```text
+/config autothreads
+```
+
+This panel can create a simple configuration, show existing ones, and pause or resume them. For custom conditions or naming, open the dashboard from the panel link or with `/dashboard`.
+
+### Configure a channel
+
+1. Start quick creation and choose the text channel.
+2. Choose a creation preset: **Any message**, **Non-empty text**, **URL**, or **Media**.
+3. Review the summary and confirm creation. You can adjust conditions, naming, and the order of alternatives in the dashboard afterward.
+
+You can create several alternatives for the same channel. Their priority is managed in the dashboard.
+
+<Callout title="Active channels during beta">
+Active channels are currently unlimited by default. This policy may change: Auto Threads does not guarantee that free access will remain unlimited. Any future limit will be announced and documented before it takes effect.
+</Callout>
+
+A future limit will count distinct destinations, not configurations. A specific channel counts as one destination; one or more server-wide configurations together count as one destination. Established destinations will keep working and remain editable; only a new destination or a move may be blocked.
+
+Send a matching message in the channel. The bot creates a public thread and posts a short message showing which filter was used.
+
+To apply one configuration to all eligible text channels in the server, choose **Entire server** under the dashboard's advanced settings. This requires owner, Administrator, or Manage Server access. Channel configurations are always tried first.

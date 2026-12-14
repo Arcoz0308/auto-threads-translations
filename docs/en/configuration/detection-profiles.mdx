@@ -1,0 +1,38 @@
+---
+title: Shared detection rules
+description: Reuse the same conditions for threads, reactions and sticky messages.
+---
+
+## Create rules
+
+In the dashboard, open **Detection rules**, then **Create**. Give the profile a descriptive name and select the messages: all messages, text, links or media. **Advanced conditions** provides the same AND/OR/NOT groups, regexes, roles and users as autothreads.
+
+A profile belongs to one server. It does not contain a channel, reactions, thread names or sticky content. Those settings belong to each configuration.
+
+## Trigger on words
+
+Choose **A word or a list of words**, then enter a word or phrase per line, or separate them with commas. Any one match is enough. Matching ignores case and preserves accents. **Match whole words** prevents `cat` from matching `catalog`; turn it off to match part of a word. You can enter up to 19 entries of 500 characters each. These rules can be reused by all three features and imported or exported like other conditions.
+
+## From rules dedicated to a configuration
+
+In the Autothreads, Automatic reactions and Sticky Messages editors, choose **Create shared rules from these settings**. The name is prefilled. **Create and select** copies the current conditions and bot/webhook policy, including unsaved local changes. Naming and actions stay in the configuration.
+
+The detector becomes available in the shared library immediately. Save the configuration to confirm its link. Cancelling that configuration’s changes leaves the new detector available.
+
+## Share or copy
+
+Select an existing detector to keep configurations in sync. Shared edits show every affected configuration and require permission to manage each channel. **Used by** links open those configurations.
+
+**Use an independent copy** detaches the shared detector in all three features and preserves its effective conditions and bot/webhook policy. Dedicated rules belong only to that configuration and do not appear in the shared library. **Duplicate** creates a separate shared detector.
+
+**Create a new shared detector** opens an editor inside the current form. After **Create and select**, save the configuration to confirm its link. New configurations default to dedicated rules matching eligible member messages.
+
+A detector cannot be deleted while any configuration references it, including deleted configurations within their 30-day recovery period.
+
+## Import and export
+
+**Import or export rules** copies or downloads an `autothreads.ruleset` v1 file containing `matching`, up to 64 KiB. Role and user parameters must be mapped to the destination server. Import changes only the draft until you save.
+
+Naming remains specific to autothreads and can still be transferred from their editor. General bot and webhook authorization is a profile setting to review separately after importing. Messages produced by Auto Threads remain excluded to prevent loops.
+
+The **Used by** entries open the corresponding autothread, automatic reaction or sticky configuration directly. Unsaved profile changes require confirmation before leaving the editor.

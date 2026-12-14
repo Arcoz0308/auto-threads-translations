@@ -1,0 +1,36 @@
+---
+title: Een suggestiekanaal maken
+description: Combineer automatische threads, reacties en zichtbare instructies in een Discord-kanaal.
+---
+
+Een suggestiekanaal is een mogelijke toepassing van de drie functies. Er is geen aparte modus of speciale configuratie voor.
+
+## 1. Bereid het kanaal en de regels voor
+
+Maak een tekstkanaal, bijvoorbeeld `#suggesties`. Maak onder **Detectieregels** een profiel 'Suggesties van leden' met **Berichten met tekst**. Laat automatische berichten uitgeschakeld. Je kunt een rolvoorwaarde toevoegen om inzendingen tot bepaalde leden te beperken.
+
+## 2. Open een gesprek
+
+Maak een **Auto Threads**-configuratie in het kanaal en selecteer dit profiel. Kies een titel op basis van de tekst of auteur en behoud berichten die niet overeenkomen. Controleer de prioriteit als het kanaal al automatische threads heeft. De eerste overeenkomst wint en per bericht wordt maar één gesprek gemaakt.
+
+## 3. Voeg stemmen toe
+
+Maak een configuratie voor **Automatische reacties** in hetzelfde kanaal met hetzelfde profiel. Voeg eerst `👍` en daarna `👎` toe. Leden kunnen reageren op het oorspronkelijke bericht en hun keuze in de thread toelichten.
+
+Stemmen gebruiken Discord-reacties. Een lid kan beide emoji's kiezen. Deze opzet biedt geen exclusieve stemming, stemmentelling in de applicatie of statussen voor goedgekeurde en afgewezen voorstellen.
+
+## 4. Toon instructies
+
+Maak een **Stickybericht** in het kanaal en selecteer hetzelfde profiel. Bijvoorbeeld:
+
+```text
+Deel één suggestie per bericht.
+Stem met 👍 of 👎 en bespreek het voorstel in de thread.
+Controleer vóór het plaatsen of er al vergelijkbare ideeën zijn.
+```
+
+Sla de configuratie op en publiceer zo nodig de eerste kopie. Nieuwe passende berichten verplaatsen de instructies naar onderen. Berichten die een automatische thread afwijst, leiden niet tot herpublicatie, ook niet tijdens de wachttijd voor verwijdering.
+
+## Controleer het resultaat
+
+Plaats een tekstbericht. Het moet reacties krijgen, een thread openen en de instructies naar onderen verplaatsen. Test ook een bericht zonder tekst en een botbericht. Wijzigingen in het gedeelde profiel beïnvloeden alle drie de functies. Dupliceer het profiel als één functie later anders moet werken.

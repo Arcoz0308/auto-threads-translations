@@ -1,0 +1,58 @@
+---
+title: Required permissions
+description: Grant managers and the bot only the permissions they need.
+---
+
+## Command and panel access
+
+By default, members can manage configurations in channels they can **View** and **Manage**. The owner, **Administrator**, and **Manage Server** can also manage the **Entire server** scope and server language. **Manage Server** alone does not grant access to configurations in private or unmanaged channels.
+
+An administrator can delegate management in **Server Settings → Integrations → Auto Threads → /config**, by explicitly allowing a member or role on that command. This delegation allows configuration of visible channels without **Manage Channels**, and global settings available in Discord. A general application, `@everyone`, or channel allowance is not an administrative delegation.
+
+Discord member, role, and channel restrictions are checked again for every command, button, and form. Settings specific to `/config` replace application settings for the same target; other restrictions still apply. Removing a delegation or role also revokes access to existing panels. If the current authorization cannot be checked, the action is denied and can be retried. With no native default restriction, `/config` may appear in the command picker even for members who cannot manage configurations.
+
+A command's channel restriction controls where its panel can be used. Configured channels must always remain visible to the member. Lists and pagination exclude configurations outside their access. Using or removing a webhook additionally requires **Manage Webhooks** in the affected channels, including for delegates.
+
+## Bot permissions by action
+
+| Action | Required permissions |
+| --- | --- |
+| Create a thread from a new message | **View Channel**, **Create Public Threads** |
+| Send a welcome or sticky inside a thread | **View Channel**, **Send Messages in Threads** for bot delivery |
+| Send a notice or message in a channel | **View Channel**, **Send Messages** for bot delivery |
+| Use a managed webhook | **View Channel**, **Manage Webhooks** |
+| Send embeds or imported media as the bot | **Embed Links** for embeds; **Attach Files** for uploaded files |
+| Pin a welcome | **Pin Messages** |
+| Delete a member's rejected message | **Manage Messages** |
+| Add automatic reactions | **View Channel**, **Read Message History**, **Add Reactions** |
+| Check a sticky's triggering message | **Read Message History** in the channel or thread |
+
+Permissions are checked in the actual channel for local and global configurations. **Manage Threads** is not needed to create a thread, or rename or archive a thread created by the bot. Author and moderator access still follows the configured policy.
+
+Missing welcome, pinning, webhook, or reaction permissions do not prevent thread creation. If deletion is unavailable, the message remains and the standard notice does not promise deletion. Deleting the bot's own messages or using a webhook token does not require **Manage Messages**. That permission may be needed for fallback cleanup of an inaccessible old webhook copy.
+
+## Dashboard and stopping automations
+
+The dashboard requires the owner, **Administrator**, or **Manage Server**. It keeps its own checks: **View Channel** and **Manage Channels** for local configurations, and **Manage Server** for global configurations. A Discord `/config` delegation does not grant dashboard access.
+
+An authorized manager can disable or delete an automation even after the bot loses its execution permissions. Discord copy cleanup is attempted separately; failed cleanup may require manual removal. The user's channel and webhook permissions are still checked.
+
+## Message Content intent
+
+The bot needs the privileged **Message Content** intent to inspect the text, links, and attachments of new messages. The Auto Threads operator enables it in the Discord Developer Portal; server administrators do not manage intents.
+
+<Callout type="warn" title="Check channel-specific permissions">
+A role can allow a permission at server level while a channel override denies it. Always inspect the permission overrides of the channel you are configuring.
+</Callout>
+
+## Understand a failure and recheck permissions
+
+The **Incidents** button in `/config` and the dashboard notification center show recent
+failures by channel and action, including occurrence counts and the last failure date.
+Known required permissions are named explicitly. When Discord does not provide enough
+information to identify the cause, the diagnosis remains uncertain.
+
+**Recheck permissions** checks the current bot and manager access. **Permissions restored**
+refers to access only: previous deletions and sends never run again. If Discord is
+unavailable, the incident remains unchanged. Incidents expire after 30 days without a
+new occurrence and contain no message content.

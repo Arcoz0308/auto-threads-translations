@@ -1,0 +1,11 @@
+{
+  "title": "Geavanceerde functies",
+  "pages": [
+    "matching-rulesets",
+    "configuration-templates",
+    "rename",
+    "rejected-messages",
+    "automated-messages",
+    "suggestions-channel"
+  ]
+}

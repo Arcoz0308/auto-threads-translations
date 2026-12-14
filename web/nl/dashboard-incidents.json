@@ -1,0 +1,71 @@
+{
+  "incidents": {
+    "title": "Incidenten met machtigingen en Discord",
+    "description": "Recente fouten bij botacties in kanalen die je kunt bekijken.",
+    "empty": "Geen recente incidenten in toegankelijke kanalen.",
+    "unavailable": "Incidenten zijn tijdelijk niet beschikbaar. Probeer het later opnieuw.",
+    "forbidden": "Je hebt geen toegang meer tot deze incidenten. Vernieuw het dashboard.",
+    "rateLimited": "Te veel acties. Probeer het later opnieuw.",
+    "missing": "Er ontbreken nog machtigingen",
+    "ready": "Machtigingen hersteld. Eerdere acties worden niet opnieuw uitgevoerd.",
+    "checkUnavailable": "De controle is tijdelijk niet beschikbaar. De incidentstatus is niet gewijzigd.",
+    "remove": "Melding verwijderen",
+    "removing": "Verwijderen…",
+    "confirmRemove": "Deze diagnose voor de hele server verwijderen? Dit herstelt geen machtigingen en probeert geen actie opnieuw. Bij een nieuwe fout verschijnt weer een melding.",
+    "removed": "Melding voor de server verwijderd.",
+    "changed": "Deze melding is gewijzigd of al verwijderd sinds ze werd getoond. Vernieuw de lijst voordat je haar verwijdert.",
+    "removeUnavailable": "De melding kon niet worden verwijderd. Ze blijft bewaard. Probeer het later opnieuw.",
+    "recheck": "Machtigingen opnieuw controleren",
+    "checking": "Controleren…",
+    "retryLoad": "Vernieuwen",
+    "active": "Actie vereist",
+    "discordStatus": "Discord-fout",
+    "resolved": "Machtigingen hersteld",
+    "occurrences": "gebeurtenis(sen)",
+    "latest": "Laatste fout",
+    "channel": "Kanaal",
+    "channelId": "Kanaal-ID",
+    "required": "Vereiste machtigingen",
+    "discordFailure": "Discord meldde een fout. Deze weergave kan de precieze oorzaak of de uiteindelijke uitkomst van de actie niet bevestigen.",
+    "emojiDeleted": "Emoji verwijderd. Discord heeft bevestigd dat een aangepaste emoji van AutoReact ontbreekt op de server. Pas de reacties van de betrokken regel aan. De regel blijft actief en een nieuwe fout kan deze melding opnieuw aanmaken.",
+    "notReplayed": "Verwijderen kon niet worden voltooid. Een machtigingscontrole probeert het eerdere bericht niet opnieuw te verwijderen.",
+    "unknownPermission": "Vereist Discord-machtiging",
+    "action": {
+      "CREATE_THREAD": "Een thread maken",
+      "DELETE_MESSAGE": "Een bericht verwijderen",
+      "SEND_MESSAGE": "Een bericht versturen",
+      "ADD_REACTION": "Een reactie toevoegen",
+      "PIN_MESSAGE": "Een bericht vastmaken",
+      "MANAGE_WEBHOOK": "Een webhook beheren"
+    },
+    "permission": {
+      "ViewChannel": "Kanaal bekijken",
+      "ManageMessages": "Berichten beheren",
+      "CreatePublicThreads": "Openbare threads maken",
+      "SendMessages": "Berichten versturen",
+      "SendMessagesInThreads": "Berichten in threads versturen",
+      "EmbedLinks": "Links insluiten",
+      "AttachFiles": "Bestanden bijvoegen",
+      "ReadMessageHistory": "Berichtgeschiedenis lezen",
+      "AddReactions": "Reacties toevoegen",
+      "PinMessages": "Berichten vastmaken",
+      "ManageWebhooks": "Webhooks beheren",
+      "MentionEveryone": "@everyone, @here en alle rollen vermelden"
+    }
+  },
+  "notifications": {
+    "title": "Meldingen",
+    "close": "Meldingen sluiten",
+    "refresh": "Vernieuwen",
+    "refreshing": "Vernieuwen…",
+    "unavailable": "Meldingen zijn tijdelijk niet beschikbaar",
+    "count": "incident(en) die aandacht vragen",
+    "empty": "Geen incidenten die aandacht vragen",
+    "description": "Het openen van dit paneel wist incidenten niet. Je kunt een melding voor de server verwijderen. Een nieuwe fout laat haar opnieuw verschijnen."
+  },
+  "confirmation": {
+    "cancel": "Annuleren",
+    "remove": "Verwijderen",
+    "confirm": "Bevestigen"
+  }
+}

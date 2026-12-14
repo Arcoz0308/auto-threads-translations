@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Auto Threads support
+    url: https://autothreads.arcoz.dev
+    about: Questions about the bot itself, not its translations.

@@ -1,0 +1,67 @@
+---
+title: Geavanceerde voorwaarden en overdraagbare regels
+description: Combineer EN, OF, NIET, regex, rollen, gebruikers en webhooks en importeer of exporteer die regels.
+---
+
+## De regelbouwer openen
+
+Open op het dashboard **Auto Threads**, selecteer een configuratie en open **Berichtvoorwaarden**. Elk bericht, Tekst, URL en Media blijven snelkeuzes. Een keuze vervangt de huidige boom door de overeenkomstige voorwaarde. Discord biedt instellingen en eenvoudige statusacties. Geavanceerd bewerken gebeurt alleen op het dashboard.
+
+Een boom bevat maximaal 20 voorwaarden of groepen verdeeld over 4 niveaus. Een **EN**-groep vereist alle onderliggende voorwaarden. Een **OF**-groep vereist er minstens één. **NIET** keert een voorwaarde of groep om. Kanaalconfiguraties worden vóór serverbrede configuraties geëvalueerd, met geordende alternatieven binnen elk bereik. De eerste overeenkomst wint. De voorwaarde **Kanaal** kan een serverbrede regel beperken tot geselecteerde kanalen.
+
+De bouwer voegt veelgebruikte voorwaarden toe op het hoogste niveau. Via JSON-import zijn uitgebreidere geneste groepen mogelijk, bijvoorbeeld een specifieke rol EN een ticketvoorvoegsel of een herkende webhook.
+
+## Berichtinhoud
+
+Tekstvoorwaarden en regex op inhoud lezen de hoofdtekst, embedtekst (auteur, titel, beschrijving, veldnamen en waarden, voettekst) en Components V2 Text Display-blokken in secties en containers. Deze onderdelen worden in weergavevolgorde met regeleinden samengevoegd. Expliciet doorgestuurde berichten bevatten ook de tekst van de momentopname. Antwoorden voegen de tekst van het beantwoorde bericht niet toe.
+
+Auto Threads, AutoReact en Sticky Messages gebruiken dezelfde tekst. Naamgeving op basis van inhoud en URL's die in de tekst staan, gebruiken die ook. Afbeeldings- en avatar-URL's, knopdoelen, componentidentificaties en bestandsmetadata zijn uitgesloten. Bots en webhooks moeten nog steeds expliciet in de regel worden toegestaan. Rijkere inhoud schakelt ze niet automatisch in. Bestaande JSON-imports en exports houden hetzelfde formaat.
+
+## Eenvoudige reguliere expressies
+
+Een regexvoorwaarde kiest expliciet berichtinhoud, de gebruikersnaam of weergavenaam van de auteur, of een webhookgebruikersnaam. **Bevat**, **Komt exact overeen**, **Begint met**, **Eindigt op** en **Bevat heel woord** escapen de invoer automatisch en negeren standaard hoofdletters.
+
+De modus **Geavanceerd** gebruikt Unicode RE2 met opties voor hoofdlettergevoeligheid en meerdere regels. Lookahead, lookbehind en backreferences zijn niet beschikbaar. Ongeldige patronen worden geweigerd voordat ze worden opgeslagen.
+
+<Callout title="Webhooknamen bewijzen geen identiteit">
+Een webhookgebruikersnaam kan veranderen, worden gedeeld of door een andere webhook worden nagebootst. Gebruik de naam om automatisering te sturen, nooit om machtigingen te geven of een gevoelige handeling te beschermen. Gebruik bij een vaste verwachte naam bij voorkeur **Komt exact overeen**.
+</Callout>
+
+Bots en webhooks blijven standaard geblokkeerd. Een gebruikersvoorwaarde voor een bot of een positieve voorwaarde op webhookgebruikersnaam staat die bron alleen toe wanneer die tak overeenkomt. Het paneel wijst op deze uitzondering.
+
+## Naamgeving met captures
+
+Voeg onder **Threadnaam** een naamgevingsregel met regex toe. Die onderzoekt inhoud of identiteit en maakt de titel uit genummerde of benoemde captures:
+
+```text
+Expressie: ticket-(?<number>\d+)
+Naam: Ticket {capture.number} · {displayName}
+```
+
+Eenvoudige regels en regexregels delen dezelfde lijst met maximaal vijf terugvalregels. Als een regex niet overeenkomt of een capture ontbreekt, volgt de volgende regel. De laatste terugval blijft weergavenaam, gebruikersnaam en daarna `Discussion`.
+
+## Import en export
+
+Exporteer `matching` en `naming` in een `autothreads.ruleset`-bundel van versie 1. De experteditor accepteert maximaal 64 KiB JSON, verwerkt de gevraagde parameters in de browser en vervangt alleen de aanwezige secties in het concept. Pas na **Opslaan** worden de wijzigingen bewaard.
+
+Een gewone export behoudt Discord-ID's. Vervang voor een overdraagbaar sjabloon een letterlijke verwijzing door een parameter:
+
+```json
+{
+  "$schema": "https://autothreads.arcoz.dev/schemas/ruleset-v1.json",
+  "format": "autothreads.ruleset",
+  "version": 1,
+  "parameters": {
+    "moderatorRole": { "type": "discord-role", "description": "Toegestane rol" }
+  },
+  "matching": {
+    "root": {
+      "type": "condition",
+      "condition": "ROLE",
+      "reference": { "kind": "parameter", "name": "moderatorRole" }
+    }
+  }
+}
+```
+
+Auto Threads blokkeert onopgeloste parameters en ID's die niet op de doelserver bestaan. Met het [openbare JSON Schema](https://autothreads.arcoz.dev/schemas/ruleset-v1.json) kan AutoReact of een ander hulpmiddel hetzelfde bestand valideren zonder Discord of Prisma.

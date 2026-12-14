@@ -1,0 +1,557 @@
+{
+  "commandMetadata": {
+    "dashboard": "Ouvrir le dashboard de configuration du serveur",
+    "autoReactWord": "Mot ou expression à détecter dans tous les salons",
+    "autoReactEmoji": "Emoji de la réaction rapide",
+    "autoReactChannel": "Limiter la réaction rapide à ce salon",
+    "setup": "Créer une configuration de fils automatiques",
+    "setupChannel": "Salon textuel ou d’annonces à configurer",
+    "stickyMessage": "Gérer les sticky messages des salons textuels et d’annonces",
+    "stickyChannel": "Salon textuel ou d’annonces à configurer ou présélectionner",
+    "config": "Configurer Auto Threads",
+    "configServer": "Configurer Auto Threads pour ce serveur",
+    "configAutothread": "Gérer les configurations de fils automatiques",
+    "configAutoReact": "Voir les réactions ou créer une réaction automatique simple",
+    "configAutothreadChoice": "Configuration à ouvrir",
+    "thread": "Gérer le fil Auto Threads actuel",
+    "threadRename": "Renommer le fil Auto Threads actuel",
+    "threadRenameName": "Nouveau nom du fil",
+    "botInfo": "Afficher les statistiques et informations techniques d’Auto Threads",
+    "ping": "Vérifier la latence du bot",
+    "help": "Découvrir Auto Threads et ouvrir le site"
+  },
+  "installerWelcome": {
+    "title": "Merci d’avoir ajouté Auto Threads à **{{- guild}}** ! 🧵",
+    "intro": "Configurez les fils automatiques, les réactions et les messages persistants depuis le dashboard de votre serveur.",
+    "steps": "Pour démarrer rapidement dans Discord, utilisez /config autothreads, /config autoreact ou /config sticky-message. Les règles avancées et la mise en forme des messages sont dans le dashboard.",
+    "dashboard": "Configurer mon serveur",
+    "documentation": "Documentation",
+    "privacy": "Confidentialité"
+  },
+  "autocomplete": {
+    "configurationCount": "{{count}} config(s)",
+    "configured": "configuré",
+    "notConfigured": "non configuré"
+  },
+  "ping": {
+    "title": "🏓 Pong !",
+    "latency": "Latence : `{{ms}}ms`",
+    "refresh": "Actualiser"
+  },
+  "help": {
+    "title": "Auto Threads",
+    "intro": "Configurez votre serveur sur le dashboard ou créez une automatisation simple avec /config.",
+    "commands": "Commandes",
+    "management": "Administration",
+    "website": "Site et guides",
+    "dashboard": "Dashboard du serveur"
+  },
+  "autoReactQuick": {
+    "customTrigger": "Conditions personnalisées (voir le dashboard).",
+    "edit": "Modifier dans le dashboard",
+    "panelTitle": "Réactions automatiques",
+    "panelIntro": "Mettez en pause ou reprenez une réaction ici. Créez-en une avec /config autoreact et un emoji associé à un salon ou un mot. Modifiez les détails dans le dashboard : {{url}}",
+    "pause": "Mettre en pause",
+    "resume": "Reprendre",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "noSimple": "Aucune réaction accessible n’est encore configurée.",
+    "name": "Réaction rapide",
+    "invalid": "Choisissez un emoji et un mot ou un salon. Le mot doit avoir 500 caractères maximum et l’emoji doit être valide.",
+    "confirmTitle": "Confirmer cette réaction automatique",
+    "confirmDescription": "Réagir avec {{emoji}} aux {{trigger}} dans {{channel}}. Seuls les messages humains sont concernés.\nLe dashboard permet de définir des règles plus détaillées.",
+    "allChannels": "tous les salons",
+    "wordTrigger": "messages contenant le mot entier « {{word}} » (sans tenir compte de la casse)",
+    "anyMessage": "messages",
+    "confirm": "Créer et activer",
+    "expired": "Cette préparation a expiré. Relancez /config autoreact.",
+    "created": "La réaction automatique est active. Personnalisez-la depuis le dashboard.",
+    "failed": "Impossible de créer la réaction. Vérifiez vos permissions et réessayez.",
+    "overview": "Gérez les réactions dans le dashboard : {{url}}\nConfiguration rapide : utilisez /config autoreact avec un emoji et un salon, ou un emoji et un mot pour tous les salons."
+  },
+  "botInfo": {
+    "title": "Informations sur Auto Threads",
+    "intro": "Statistiques et état technique du bot.",
+    "links": {
+      "title": "Liens utiles",
+      "website": "Site et documentation",
+      "dashboard": "Dashboard du serveur",
+      "support": "Serveur de support",
+      "topggVote": "Voter sur top.gg"
+    },
+    "stats": {
+      "title": "Statistiques du bot",
+      "guilds": "- Serveurs Discord : `{{value}}`",
+      "visibleMembers": "- Membres estimés (valeur non précise) : `{{value}}`",
+      "threadsCreated": "- Fils créés au total : `{{value}}`",
+      "uptime": "- En ligne depuis : `{{duration}}`",
+      "gatewayLatency": "- Latence Discord : `{{ms}} ms`"
+    },
+    "services": {
+      "title": "État des services",
+      "website": "- Site web : {{status}}",
+      "database": "- Base de données : {{status}}"
+    },
+    "status": {
+      "up": "🟢 opérationnel",
+      "down": "🔴 indisponible"
+    },
+    "stack": {
+      "title": "Stack technique"
+    }
+  },
+  "guildDeparture": {
+    "notification": "Départ d’un serveur · environ {{value}} membres",
+    "smallNotification": "Départ d’un serveur · moins de 10 membres",
+    "unknownNotification": "Départ d’un serveur · nombre de membres indisponible"
+  },
+  "guildArrival": {
+    "unavailable": "indisponible",
+    "small": "moins de 10",
+    "notification": "Nouveau serveur · environ {{value}} membres",
+    "smallNotification": "Nouveau serveur · moins de 10 membres",
+    "unknownNotification": "Nouveau serveur · nombre de membres indisponible"
+  },
+  "privacy": {
+    "urlRequired": "{{- user}}, ce salon exige une URL HTTP(S). Votre message sera supprimé {{delay}}.",
+    "urlRequiredKept": "{{- user}}, ce salon exige une URL HTTP(S). Votre message n’a pas été supprimé.",
+    "mediaRequired": "{{- user}}, ce salon exige un média autorisé. Votre message sera supprimé {{delay}}.",
+    "mediaRequiredKept": "{{- user}}, ce salon exige un média autorisé. Votre message n’a pas été supprimé.",
+    "textRequired": "{{- user}}, ce salon exige un message avec du texte. Votre message sera supprimé {{delay}}.",
+    "textRequiredKept": "{{- user}}, ce salon exige un message avec du texte. Votre message n’a pas été supprimé.",
+    "dmFailure": "⚠️ Je n’ai pas pu restituer le contenu en message privé.",
+    "dmIntroUrl": "Votre message dans **{{- guild}}** · **#{{- channel}}** n’a pas créé de fil, car une URL HTTP(S) est requise. Voici son contenu :",
+    "dmIntroMedia": "Votre message dans **{{- guild}}** · **#{{- channel}}** n’a pas créé de fil, car un média autorisé est requis. Voici son contenu :",
+    "dmIntroText": "Votre message dans **{{- guild}}** · **#{{- channel}}** n’a pas créé de fil, car du texte est requis. Voici son contenu :",
+    "dmAttachments": "Pièces jointes :",
+    "emptyContent": "*(Message sans texte)*",
+    "delay": {
+      "immediately": "immédiatement",
+      "never": "jamais",
+      "hours_one": "dans {{count}} heure",
+      "hours_other": "dans {{count}} heures",
+      "minutes_one": "dans {{count}} minute",
+      "minutes_other": "dans {{count}} minutes",
+      "seconds_one": "dans {{count}} seconde",
+      "seconds_other": "dans {{count}} secondes"
+    }
+  },
+  "threads": {
+    "welcome": "Ce fil a été créé automatiquement avec le filtre **{{matcher}}**.",
+    "urlFallback": "⚠️ Le titre de la page n’a pas pu être récupéré ; le domaine a été utilisé.",
+    "quotaReached": "⚠️ La limite mensuelle de fils de ce serveur est atteinte. Le message reste intact ; un administrateur peut consulter la réinitialisation dans {{cmdConfigAutothreads}}.",
+    "matchers": { "ANY": "tout message", "TEXT": "texte", "URL": "URL", "MEDIA": "média", "CUSTOM": "critères avancés" }
+  },
+  "threadRename": {
+    "button": "Renommer",
+    "success": "Le fil a été renommé en **{{name}}**.",
+    "modal": {
+      "title": "Renommer le fil",
+      "description": "Choisissez un nom clair qui décrit la discussion. Discord autorise jusqu’à 100 caractères.",
+      "name": "Nouveau nom",
+      "nameDescription": "Les espaces et caractères Unicode sont conservés ; les retours à la ligne sont nettoyés."
+    },
+    "errors": {
+      "threadOnly": "Cette action doit être utilisée dans un fil.",
+      "forbidden": "Vous n’êtes pas autorisé à renommer ce fil avec Auto Threads.",
+      "invalidName": "Le nom proposé est vide ou invalide."
+    }
+  },
+  "threadArchive": {
+    "button": "Archiver",
+    "success": "Ce fil a été archivé.",
+    "errors": {
+      "threadOnly": "Cette action doit être utilisée dans un fil.",
+      "forbidden": "Vous n’êtes pas autorisé à archiver ce fil avec Auto Threads."
+    }
+  },
+  "sticky": {
+    "quickTitle": "Créer un message persistant simple",
+    "quickContent": "Texte à afficher dans le salon",
+    "quickCreated": "Sticky créé en pause. Vérifiez ce résumé puis choisissez Activer. Il sera publié après le prochain message correspondant.",
+    "quickDashboardOnly": "Modifiez le contenu, l’envoi, les profils et la restauration dans le dashboard.",
+    "threadTarget": "Fils de {{name}}",
+    "threadTargetUnknown": "configuration Auto Threads",
+    "threadManageOnDashboard": "Gérez les stickys des fils sur le dashboard : {{url}}",
+
+    "title": "Sticky messages",
+    "intro": "Maintient un message explicatif au bas d’un salon textuel ou d’annonces. Les messages humains le font redescendre ; les bots et webhooks sont ignorés.",
+    "empty": "Aucun sticky message n’est encore configuré.",
+    "more": "…et {{count}} configuration(s) supplémentaire(s).",
+    "selectPrompt": "Choisissez un salon textuel ou d’annonces pour créer ou gérer son sticky message.",
+    "notConfigured": "Ce salon ne possède pas encore de sticky message.",
+    "deleted": "Ce sticky message est supprimé et reste restaurable pendant 30 jours.",
+    "channelPlaceholder": "Choisir un salon textuel ou d’annonces",
+    "summary": "Activé : **{{enabled}}** · Envoi : **{{delivery}}** · Format : **{{format}}**",
+    "contentTitle": "Contenu",
+    "contentHelp": "Ouvrez l’éditeur puis fournissez exactement une source : texte Markdown, JSON collé ou fichier JSON. Combiner plusieurs entrées est refusé. Les mentions et notifications sont toujours désactivées.",
+    "buildersHelp": "**Éditeurs visuels facultatifs :** utilisez [Discohook](https://discohook.app/) pour les embeds classiques ou [DWEEB](https://dweeb.faizo.net/) pour les Components V2 statiques, exportez le JSON, puis collez-le ou importez-le via **Modifier le contenu**. Ne transmettez jamais d’URL de webhook à ces services.",
+    "deliveryTitle": "Mode d’envoi",
+    "deliveryHelp": "Choisissez si le sticky est publié par Auto Threads ou par un webhook géré par Auto Threads. Aucun token de webhook n’est stocké.",
+    "profileTitle": "Profil du webhook",
+    "profileHelp": "Personnalisez le nom et l’avatar affichés par le webhook géré. Ce profil s’applique uniquement lorsque l’envoi par webhook est sélectionné.",
+    "profileStatus": "Nom actuel : **{{username}}** · Avatar : **{{avatar}}**",
+    "lifecycleTitle": "Cycle de vie",
+    "lifecycleHelp": "La désactivation retire la copie actuelle. Une suppression reste restaurable pendant 30 jours.",
+    "deleteConfirm": "Supprimer le sticky message de {{- channel}} ? Sa configuration restera restaurable pendant 30 jours.",
+    "delivery": { "BOT": "bot Auto Threads", "WEBHOOK": "webhook géré" },
+    "formats": { "TEXT": "texte normal", "JSON": "JSON" },
+    "values": { "yes": "oui", "no": "non", "defaultWebhookName": "Auto Threads", "defaultAvatar": "par défaut", "customAvatar": "personnalisé" },
+    "actions": {
+      "create": "Créer le sticky message",
+      "editContent": "Modifier le contenu",
+      "preview": "Prévisualiser le message",
+      "send": "Envoyer le message",
+      "useBot": "Utiliser le bot",
+      "useWebhook": "Utiliser un webhook",
+      "profile": "Profil du webhook",
+      "enable": "Activer",
+      "disable": "Désactiver",
+      "delete": "Supprimer",
+      "restore": "Restaurer",
+      "confirmDelete": "Confirmer la suppression",
+      "cancel": "Annuler"
+    },
+    "sent": "Le sticky message a été envoyé.",
+    "cleanupWarning": "Certaines copies Discord n’ont pas pu être supprimées. La configuration est enregistrée ; vérifiez ces messages manuellement.",
+    "changesSaved": "La configuration du sticky message a été mise à jour.",
+    "contentModal": {
+      "title": "Contenu du sticky message",
+      "instructions": "Choisissez exactement une entrée : Markdown, JSON collé ou fichier JSON. Laissez les deux autres vides.",
+      "textLabel": "Texte Markdown (facultatif)",
+      "textDescription": "2 000 caractères maximum. Laissez vide si vous utilisez du JSON.",
+      "jsonLabel": "Coller du JSON (facultatif)",
+      "jsonDescription": "Embeds classiques ou Components V2 statiques, 4 000 caractères maximum.",
+      "fileLabel": "Fichier JSON (facultatif)",
+      "fileDescription": "Embeds classiques ou Components V2 statiques, 64 Kio maximum."
+    },
+    "profileModal": {
+      "title": "Profil du webhook sticky",
+      "username": "Pseudo personnalisé",
+      "usernameDescription": "Facultatif, 80 caractères maximum.",
+      "avatar": "URL HTTPS de l’avatar",
+      "avatarDescription": "URL HTTPS publique d’une image, facultative."
+    },
+    "errors": {
+      "contentChoice": "Fournissez exactement une source : texte Markdown, JSON collé ou fichier JSON.",
+      "payload": "Le payload est invalide, non pris en charge ou dépasse 64 Kio.",
+      "profile": "Le pseudo ou l’URL HTTPS de l’avatar du webhook est invalide.",
+      "permissions": "Auto Threads ne possède pas les permissions nécessaires pour ce mode d’envoi.",
+      "manageChannels": "Vous devez avoir « Gérer les salons » dans ce salon pour configurer son sticky message.",
+      "manageWebhooks": "Vous devez avoir « Gérer les webhooks » dans ce salon pour utiliser l’envoi par webhook.",
+      "channel": "Ce salon textuel ou d’annonces est indisponible.",
+      "limit": "La limite de salons sticky message de ce serveur est atteinte.",
+      "generic": "La configuration du sticky message n’a pas pu être modifiée."
+    }
+  },
+  "incidents": {
+    "title": "Incidents de permissions",
+    "description": "Échecs récents dans les salons auxquels vous avez accès. La revérification contrôle les droits actuels du bot ; elle ne relance aucune ancienne action.",
+    "open": "Voir les incidents",
+    "empty": "Aucun incident récent dans vos salons accessibles.",
+    "resolved": "Permissions restaurées",
+    "deleteNotReplayed": "Le message concerné n’a pas été supprimé automatiquement ; la revérification ne rejoue pas cette suppression.",
+    "back": "Retour aux configurations",
+    "recheck": "Revérifier",
+    "ready": "Les permissions nécessaires sont maintenant présentes. L’incident est marqué résolu ; l’action passée n’a pas été rejouée.",
+    "stillMissing": "Le bot ne dispose toujours pas de : {{permissions}}.",
+    "unavailable": "La vérification est indisponible ou la cause exacte est inconnue. Réessayez plus tard.",
+    "required": "Permissions nécessaires : {{permissions}}",
+    "permissions": {
+      "ViewChannel": "Voir le salon",
+      "ManageMessages": "Gérer les messages",
+      "CreatePublicThreads": "Créer des fils publics",
+      "SendMessages": "Envoyer des messages",
+      "SendMessagesInThreads": "Envoyer des messages dans les fils",
+      "EmbedLinks": "Intégrer des liens",
+      "AttachFiles": "Joindre des fichiers",
+      "ReadMessageHistory": "Voir les anciens messages",
+      "AddReactions": "Ajouter des réactions",
+      "PinMessages": "Épingler des messages",
+      "ManageWebhooks": "Gérer les webhooks",
+      "MentionEveryone": "Mentionner @everyone, @here et les rôles"
+    },
+    "lastSeen": "{{count}} occurrence(s) · dernière : {{date}} UTC",
+    "actions": {
+      "CREATE_THREAD": "Création de fil",
+      "DELETE_MESSAGE": "Suppression de message",
+      "SEND_MESSAGE": "Envoi de message",
+      "ADD_REACTION": "Ajout de réaction",
+      "PIN_MESSAGE": "Épinglage de message",
+      "MANAGE_WEBHOOK": "Gestion de webhook"
+    },
+    "codes": {
+      "MISSING_PERMISSIONS": "Permissions manquantes",
+      "DISCORD_FAILURE": "Échec Discord ; cause exacte à vérifier",
+      "EMOJI_DELETED": "Emoji personnalisé supprimé du serveur"
+    }
+  },
+  "config": {
+    "quickCreate": "Créer une règle Auto Threads simple",
+    "quickDashboardOnly": "Modifiez le nommage, les conditions, la priorité, la portée et la suppression dans le dashboard.",
+    "globalScope": "Tous les salons",
+    "scopeHelp": "Avancé : une règle globale couvre tous les salons textuels et d’annonces admissibles. Les règles du salon passent en premier. Plusieurs règles globales comptent comme un seul salon pour les quotas. Un rejet global peut concerner tous ces salons.",
+    "title": "Configuration d’Auto Threads",
+    "dashboardLink": "[Ouvrir cette page sur le site]({{url}})",
+    "intro": "Sélectionnez un salon textuel ou d’annonces, puis ajustez son comportement.",
+    "server": {
+      "title": "Configuration du serveur",
+      "intro": "Choisissez la langue utilisée par Auto Threads sur ce serveur.",
+      "currentLocale": "Langue actuelle : **{{locale}}**"
+    },
+    "autothread": {
+      "title": "Gérer les fils automatiques",
+      "intro": "Consultez vos règles et créez-en une simple ici. Utilisez le dashboard pour les réglages détaillés. [Consulter le guide]({{docsUrl}})."
+    },
+    "locales": { "fr": "Français", "en": "English", "nl": "Nederlands" },
+    "empty": "Aucun salon n’est encore configuré.",
+    "emptyManage": "Aucune règle. Choisissez Créer une règle Auto Threads simple pour ajouter votre premier salon.",
+    "more": "…et {{count}} autre(s) configuration(s).",
+    "page": "Page {{page}} sur {{count}}",
+    "previousPage": "Précédent",
+    "nextPage": "Suivant",
+    "selectPrompt": "Choisissez une configuration pour ouvrir son menu. Plusieurs configurations peuvent utiliser le même salon.",
+    "notConfigured": "Ce salon n’a pas encore de configuration Auto Threads.",
+    "useSetupCommand": "Choisissez Créer une règle Auto Threads simple pour sélectionner un salon et un preset.",
+    "deletedConfig": "Cette configuration est supprimée et reste restaurable pendant 30 jours.",
+    "channelPlaceholder": "Choisir un salon textuel ou d’annonces",
+    "configPlaceholder": "Choisir une configuration",
+    "moveChannelPlaceholder": "Déplacer vers un autre salon",
+    "monthlyQuota": "Fils ce mois-ci : **{{count}} / {{limit}}** · réinitialisation UTC : **{{reset}}**",
+    "configurationMenuIntro": "Choisissez la catégorie à modifier. Chaque page ne montre que les réglages utiles.",
+    "overviewTitle": "Aperçu",
+    "overviewNamingRules": "Règles de nommage, dans l’ordre",
+    "overview": {
+      "creationSummary": "Filtre : **{{matcher}}** · Si non conforme : **{{nonMatch}}**",
+      "permissionsSummary": "Renommage : **{{policy}}** · Messages automatisés : **{{automated}}**",
+      "identitySummary": "État : **{{status}}** · Priorité : **P{{priority}}** · Salon : {{channel}}"
+    },
+    "fallbackMasksFollowing": "Ce fallback Tout message masque les configurations moins prioritaires du même salon. Descendez-le pour les laisser correspondre en premier.",
+    "matcherPlaceholder": "Choisir le filtre de création",
+    "nonMatchPlaceholder": "Si le message ne correspond pas",
+    "namingPresetPlaceholder": "Appliquer un modèle de nommage rapide",
+    "namingPresetTitle": "Modèles de nommage rapides",
+    "namingPresetIntro": "Un modèle remplace les règles actuelles par une liste cohérente. Les sources sont essayées de gauche à droite jusqu’à obtenir un nom disponible.",
+    "automatedPlaceholder": "Choisir le traitement des bots et webhooks",
+    "policyPlaceholder": "Choisir qui peut renommer",
+    "mediaTypesPlaceholder": "Choisir les types de pièces jointes",
+    "mediaUrlPlaceholder": "Choisir la politique des URL",
+    "mediaTitlePlaceholder": "Choisir la source du titre",
+    "matchers": { "ANY": "Tout message", "TEXT": "Texte non vide", "URL": "URL", "MEDIA": "Média", "CUSTOM": "Matching avancé" },
+    "matcherDescriptions": {
+      "ANY": "Crée un fil pour chaque message admissible.",
+      "TEXT": "Exige un contenu texte non vide, même avec une URL ou un fichier.",
+      "URL": "Exige au moins une URL HTTP ou HTTPS valide.",
+      "MEDIA": "Exige une pièce jointe ou une URL média autorisée.",
+      "CUSTOM": "Combine plusieurs conditions locales avec ET, OU et NON."
+    },
+    "matcherRules": {
+      "summary": "**Accepté :** {{accepted}}\n**Refusé :** {{rejected}}\n**Réglages disponibles :** {{configurable}}",
+      "ANY": {
+        "accepted": "Tous les messages Discord admissibles, avec ou sans texte, URL ou fichier.",
+        "rejected": "Aucun message admissible ; l’action est toujours Ignorer.",
+        "configurable": "Nommage, renommage et bots/webhooks."
+      },
+      "TEXT": {
+        "accepted": "Tout message avec au moins un caractère de texte ; URL et fichiers peuvent l’accompagner.",
+        "rejected": "Les messages sans texte.",
+        "configurable": "Action en cas de refus, nommage, renommage et bots/webhooks."
+      },
+      "URL": {
+        "accepted": "Tout message contenant au moins une URL HTTP(S) valide ; texte et fichiers restent autorisés.",
+        "rejected": "Les messages sans URL HTTP(S) valide.",
+        "configurable": "Action en cas de refus, nommage, renommage et bots/webhooks."
+      },
+      "MEDIA": {
+        "accepted": "Les messages avec une pièce jointe autorisée ou une URL conforme à la politique média ; le texte est facultatif.",
+        "rejected": "Les messages sans média autorisé.",
+        "configurable": "Types de fichiers, politique URL, action en cas de refus, nommage, renommage et bots/webhooks."
+      },
+      "CUSTOM": {
+        "accepted": "Les messages qui satisfont l’arbre de conditions avancé.",
+        "rejected": "Les messages pour lesquels l’arbre retourne faux.",
+        "configurable": "Conditions ET/OU/NON, regex, rôles, utilisateurs, webhooks et import/export."
+      }
+    },
+    "nonMatch": { "IGNORE": "Ignorer", "REJECT": "Rejeter" },
+    "namingPresets": { "SMART": "Intelligent", "AUTHOR": "Auteur", "TEXT": "Première ligne", "URL": "Titre d’URL", "MEDIA": "Texte puis média" },
+    "namingPresetDescriptions": {
+      "SMART": "Texte, titre d’URL, fichier média, domaine, puis nom de l’auteur.",
+      "AUTHOR": "Nom d’affichage de l’auteur, puis nom d’utilisateur Discord.",
+      "TEXT": "Première ligne du message, puis nom de l’auteur.",
+      "URL": "Titre de la première URL, domaine, puis nom de l’auteur.",
+      "MEDIA": "Texte, nom du fichier média, titre d’URL, domaine, puis auteur."
+    },
+    "automated": { "BLOCKED": "Bloquer les bots et webhooks", "ALLOWED": "Autoriser les bots et webhooks" },
+    "status": { "enabled": "Activée", "disabled": "Désactivée" },
+    "mediaTypes": {
+      "IMAGE": "Images",
+      "VIDEO": "Vidéos",
+      "AUDIO": "Audio",
+      "OTHER": "Autres fichiers"
+    },
+    "mediaUrls": {
+      "DISABLED": "URL désactivées",
+      "STRICT": "URL média strictes",
+      "FREE": "Toutes les URL"
+    },
+    "mediaTitles": {
+      "TEXT": "Texte puis média",
+      "MEDIA": "Média puis auteur",
+      "AUTHOR": "Nom de l’auteur"
+    },
+    "policies": {
+      "DISABLED": "Désactivé",
+      "MODS_ONLY": "Modérateurs uniquement",
+      "MODS_AND_AUTHOR": "Modérateurs et auteur"
+    },
+    "details": "Activé : **{{enabled}}** · Filtre : **{{matcher}}** · Non conforme : **{{nonMatch}}**\nRenommage : **{{policy}}** · Bots/webhooks : **{{automated}}**",
+    "sections": {
+      "creationTitle": "Création du fil",
+      "creationIntro": "Ces réglages décident si un nouveau message ouvre un fil. Ils ne déterminent pas son nom.",
+      "matcherLabel": "Filtre du message",
+      "matcherHelp": "Condition actuelle : {{description}}",
+      "nonMatchLabel": "Si le message ne correspond pas",
+      "nonMatchHelp": "Ignorer ne répond pas et ne conserve aucune trace. Rejeter applique l’avertissement et la suppression configurés.",
+      "mediaTypesLabel": "Pièces jointes acceptées",
+      "mediaTypesHelp": "Choisissez les catégories qui rendent un message conforme au filtre Média.",
+      "mediaUrlLabel": "URL acceptées comme média",
+      "mediaUrlHelp": "Le contrôle strict utilise uniquement l’extension ou l’aperçu Discord, sans contacter le site.",
+      "namingTitle": "Nom du fil",
+      "namingIntro": "Les règles sont essayées dans l’ordre. La première dont toutes les variables sont disponibles devient le nom du fil.\n\nVariables : {displayName}, {username}, {firstLine}, {urlTitle}, {domain}, {mediaFilename}, {channelName}, {categoryName}, {guildName}, {channelId}, {messageId}, {date}, {time}. Date et heure du message en UTC.",
+      "presetLabel": "Modèle rapide",
+      "presetHelp": "Applique un ensemble cohérent de règles. Vous pourrez ensuite les personnaliser avec le bouton ci-dessous.",
+      "organizationTitle": "Identité et état",
+      "permissionsTitle": "Permissions et automatisations",
+      "renameLabel": "Qui peut renommer",
+      "renameHelp": "Contrôle le bouton de renommage Auto Threads publié dans le fil.",
+      "automatedLabel": "Bots et webhooks",
+      "automatedHelp": "Désactivés par défaut afin d’éviter les boucles entre automatisations.",
+      "lifecycleTitle": "Identité et état",
+      "identityTitle": "Identité et état",
+      "identityIntro": "Gérez le nom de la configuration, son salon, sa priorité et son activation au même endroit.",
+      "statusLabel": "État :",
+      "priorityLabel": "Priorité :",
+      "lifecycleHelp": "Désactiver suspend la création de fils sans perdre les réglages.",
+      "deleteHelp": "Supprimer désactive immédiatement la configuration puis la conserve 30 jours pour restauration."
+    },
+    "setupFlow": {
+      "defaults": "Titre : {{naming}}. Les messages non correspondants restent intacts ; aucun rejet ni suppression automatique. Les bots et webhooks sont exclus. Renommage autorisé aux modérateurs et à l’auteur.",
+      "title": "Créer une configuration",
+      "intro": "Suivez les trois étapes ci-dessous. Rien n’est enregistré avant la confirmation finale. [Ouvrir le guide de démarrage]({{docsUrl}}).",
+      "step1Title": "Étape 1 sur 3 — Choisir le salon",
+      "step1Description": "Sélectionnez le salon textuel ou d’annonces dans lequel chaque message conforme pourra ouvrir un fil.",
+      "channelPlaceholder": "Choisir un salon textuel ou d’annonces",
+      "chooseChannelFirst": "Commencez par sélectionner un salon. Le choix du filtre apparaîtra ensuite.",
+      "selectedChannel": "Salon sélectionné : {{channel}}",
+      "existingCount": "Ce salon possède déjà {{count}} configuration(s). La nouvelle règle sera ajoutée à la suite.",
+      "alreadyConfigured": "Ce salon possède déjà une configuration.",
+      "manageExisting": "Utilisez {{cmdConfigAutothreads}} pour la consulter, la modifier ou la restaurer.",
+      "step2Title": "Étape 2 sur 3 — Choisir les messages acceptés",
+      "step2Description": "Choisissez un filtre simple. Le dashboard propose des règles et un nommage détaillés.",
+      "matcherPlaceholder": "Choisir un filtre de création",
+      "chooseMatcherNext": "Sélectionnez un filtre pour afficher le résumé et continuer.",
+      "selectedMatcher": "Filtre choisi : **{{matcher}}** — {{description}}",
+      "step3Title": "Étape 3 sur 3 — Confirmer",
+      "step3Description": "Créez et activez cette règle avec le titre et les permissions recommandés. Les messages des bots sont exclus. Vous pourrez tout personnaliser dans le dashboard.",
+      "continue": "Créer et activer"
+    },
+    "namingRulesSummary": "Règles de nommage : {{rules}}",
+    "authorTemplate": "Modèle du nom : `{{template}}`",
+    "deletePolicy": {
+      "title": "Politique de suppression",
+      "summary": "Suppression des rejets : **{{deleteDelay}}** · Avertissement : **{{noticeDelay}}** · Restitution MP : **{{dm}}**",
+      "disabled": "désactivée",
+      "afterSeconds": "après {{seconds}} s",
+      "never": "jamais",
+      "deleteEnabledLabel": "Supprimer les rejets (oui/non)",
+      "deleteEnabledDescription": "Active la suppression automatique du message source rejeté.",
+      "deleteDelayLabel": "Délai du message source",
+      "deleteDelayDescription": "Durée de 0s à 24h, par exemple 30s, 5m ou 2h.",
+      "noticeTemplateLabel": "Avertissement public",
+      "noticeTemplateDescription": "Facultatif. Variables disponibles : {user} et {delay}.",
+      "noticeDelayLabel": "Durée de l’avertissement",
+      "noticeDelayDescription": "De 60s à 24h, ou « jamais ». L’avertissement reste visible au moins 60s.",
+      "dmEnabledLabel": "Restituer en MP (oui/non)",
+      "dmEnabledDescription": "Renvoie le texte et les liens des pièces jointes à l’auteur."
+    },
+    "values": { "yes": "oui", "no": "non" },
+    "actions": {
+      "enable": "Activer",
+      "disable": "Désactiver",
+      "namingRules": "Règles de nommage",
+      "renameConfig": "Renommer la config",
+      "editCreation": "Modifier la création",
+      "editNaming": "Modifier le nommage",
+      "editPermissions": "Modifier les permissions",
+      "editIdentity": "Modifier l’identité et l’état",
+      "editNamingRules": "Modifier les règles de nommage",
+      "quickNamingPreset": "Appliquer un modèle rapide",
+      "backToNaming": "Retour au nommage",
+      "creation": "Création et filtres",
+      "naming": "Nom du fil",
+      "organization": "Organisation",
+      "permissions": "Auteurs et permissions",
+      "lifecycle": "État et suppression",
+      "backToList": "Retour aux configurations",
+      "back": "Retour à l’aperçu",
+      "moveUp": "Monter",
+      "moveDown": "Descendre",
+      "deletePolicy": "Politique de suppression",
+      "previewMessage": "Prévisualiser le message",
+      "allowAutomated": "Autoriser bots/webhooks",
+      "blockAutomated": "Bloquer bots/webhooks",
+      "delete": "Supprimer",
+      "restore": "Restaurer",
+      "confirmDelete": "Confirmer la suppression",
+      "cancel": "Annuler",
+      "setupAny": "Tout message",
+      "setupText": "Texte",
+      "setupUrl": "Configurer URL",
+      "setupMedia": "Configurer Média",
+      "globalScope": "Avancé : tous les salons"
+    },
+    "deleteConfirm": "Supprimer la configuration de {{- channel}} ? Elle restera restaurable pendant 30 jours.",
+    "templateSaved": "Le modèle auteur a été enregistré. Le panneau peut être rouvert avec {{cmdConfigAutothreads}}.",
+    "templateModal": { "title": "Règles de nommage", "label": "Règle" },
+    "nameModal": { "title": "Renommer la configuration", "label": "Nom de la configuration" },
+    "setup": {
+      "authorTitle": "Configurer le nom de l’auteur",
+      "authorDescription": "Crée un fil pour chaque nouveau message admissible et utilise l’identité de son auteur pour générer le titre.",
+      "textTitle": "Configurer le filtre texte",
+      "textDescription": "Crée un fil lorsqu’un message contient du texte, même avec une URL ou une pièce jointe.",
+      "urlTitle": "Configurer le titre d’URL",
+      "urlDescription": "Crée un fil depuis la première URL du message. Le domaine est utilisé si le titre de la page est indisponible.",
+      "mediaTitle": "Configurer le mode média",
+      "mediaDescription": "Crée un fil uniquement lorsqu’une pièce jointe ou une URL autorisée est présente.",
+      "mediaAttachments": "Pièces jointes acceptées",
+      "mediaAttachmentsDescription": "Images et vidéos sont activées par défaut. Les URL se règlent ensuite dans le panneau.",
+      "mediaTitleLabel": "Source du titre",
+      "template": "Modèle du nom auteur",
+      "templateDescription": "Ex. {channelName} · {displayName}. Consultez la liste des variables dans le panneau Nommage.",
+      "policy": "Politique de renommage",
+      "policyDescription": "Détermine qui peut renommer le fil avec Auto Threads.",
+      "automated": "Autoriser les bots et webhooks",
+      "automatedDescription": "Désactivé par défaut pour éviter les boucles entre automatisations."
+    },
+    "templateEditDescription": "Définissez jusqu’à cinq règles ordonnées. La première dont toutes les variables sont disponibles est utilisée.",
+    "errors": {
+      "forbidden": "Vous devez pouvoir gérer un salon, posséder Gérer le serveur ou une délégation explicite de /config.",
+      "manageGuild": "Vous devez posséder Gérer le serveur ou une délégation explicite de /config.",
+      "targetManageChannels": "Vous devez pouvoir voir et gérer le salon sélectionné, ou avoir une délégation explicite de /config.",
+      "targetUnavailable": "Le salon textuel ou d’annonces sélectionné est indisponible.",
+      "limit": "La limite de salons actifs de ce serveur est atteinte.",
+      "botPermissions": "Auto Threads n’a pas toutes les permissions requises dans ce salon.",
+      "channelUnavailable": "Ce salon textuel ou d’annonces n’existe plus ou n’est pas accessible à Auto Threads.",
+      "template": "Ajoutez 1 à 5 règles de 100 caractères maximum avec uniquement les variables autorisées.",
+      "mediaSource": "Activez au moins un type de pièce jointe ou une politique URL.",
+      "name": "Choisissez un nom de 1 à 80 caractères, sans caractère de contrôle.",
+      "deletePolicy": "La politique de suppression est invalide. Le message source accepte 0s à 24h ; l’avertissement public exige 60s à 24h ou « jamais ».",
+      "alreadyExists": "Cette configuration vient d’être créée ou modifiée par un autre administrateur. L’état actuel a été rechargé.",
+      "stale": "La configuration a changé depuis l’ouverture du panneau. Son état actuel a été rechargé.",
+      "ruleset": "Le ruleset est invalide, trop complexe, incompatible avec RE2 ou contient une référence absente de ce serveur.",
+      "dashboardOnly": "La personnalisation et la suppression se font dans le dashboard : {{url}}. Accès web : propriétaire, Administrateur ou Gérer le serveur. Une délégation /config ne donne pas accès au site.",
+      "generic": "Impossible de modifier cette configuration. Réessayez ou vérifiez le salon."
+    }
+  }
+}

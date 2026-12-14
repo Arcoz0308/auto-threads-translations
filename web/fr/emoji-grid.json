@@ -1,0 +1,22 @@
+{
+  "server": "Emojis du serveur",
+  "list": "Liste des emojis",
+  "remove": "Retirer",
+  "add": "Ajouter",
+  "empty": "Aucun emoji dans cette catégorie.",
+  "insertTitle": "Insérer un emoji",
+  "chooseTitle": "Choisissez vos emojis",
+  "search": "Rechercher un emoji",
+  "open": "Ouvrir le sélecteur d’emojis",
+  "close": "Fermer le sélecteur",
+  "insertHelp": "Choisissez un emoji pour l’insérer dans le texte.",
+  "limit": "Limite atteinte. Retirez une réaction pour en ajouter une autre.",
+  "selectHelp": "Cliquez sur plusieurs emojis, puis terminez.",
+  "categories": "Catégories d’emojis",
+  "loadingEmojis": "Chargement des emojis…",
+  "loadError": "Le catalogue n’a pas pu être chargé.",
+  "retry": "Réessayer",
+  "noResults": "Aucun emoji trouvé. Essayez un autre mot ou collez un emoji directement.",
+  "loading": "Chargement…",
+  "done": "Terminer"
+}

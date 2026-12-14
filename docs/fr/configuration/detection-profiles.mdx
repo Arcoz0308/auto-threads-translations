@@ -1,0 +1,36 @@
+---
+title: Règles de détection partagées
+description: Réutilisez les mêmes conditions pour les threads, les réactions et les messages sticky.
+---
+
+## Créer des règles
+
+Dans le dashboard, ouvrez **Règles de détection**, puis **Créer**. Donnez un nom explicite au profil et choisissez les messages concernés : tous les messages, texte, lien ou média. La section **Conditions avancées** permet les mêmes groupes ET/OU/NON, regex, rôles et utilisateurs que les autothreads.
+
+Un profil appartient à un serveur. Il ne contient ni salon, ni réaction, ni titre de thread, ni contenu sticky. Ces réglages restent propres à chaque configuration.
+
+## Déclencher sur des mots
+
+Choisissez **Un mot ou une liste de mots**, puis saisissez un mot ou une expression par ligne, ou séparés par des virgules. Une seule correspondance suffit. La recherche ignore les majuscules et conserve les accents. **Détecter les mots entiers** évite que `chat` corresponde à `chaton` ; désactivez cette option pour chercher une partie de mot. Vous pouvez saisir jusqu’à 19 entrées de 500 caractères chacune. Ces règles peuvent être réutilisées par les trois fonctionnalités et importées ou exportées comme les autres conditions.
+
+## Depuis des règles dédiées à une configuration
+
+Dans les éditeurs Autothreads, Réactions automatiques et Sticky Messages, sous **Règles de détection**, cliquez sur **Créer une règle commune à partir de ces réglages**. Le nom est prérempli ; vous pouvez le modifier. **Créer et sélectionner** copie les conditions actuelles, y compris les conditions avancées et l’autorisation des bots/webhooks, sans recopier le nommage ou les actions. Les modifications locales non encore enregistrées sont incluses.
+
+La règle est immédiatement disponible dans la bibliothèque. Enregistrez ensuite la configuration pour confirmer son rattachement. Si vous annulez ses modifications, la règle créée reste disponible pour vos autres configurations.
+
+## Partager ou copier
+
+Dans une configuration Autothreads, Réactions automatiques ou Sticky Messages, sélectionnez le profil sous **Règles de détection**. Les configurations liées suivent les changements enregistrés dans ce profil. L’éditeur affiche les utilisations concernées et demande de les vérifier avant l’enregistrement. Vous devez pouvoir gérer chaque salon concerné. Les entrées de la liste **Utilisées par** ouvrent directement la configuration correspondante.
+
+**Dupliquer** crée un nouveau profil indépendant. Dans les trois fonctionnalités, **Utiliser une copie indépendante** détache les règles du profil et conserve ses conditions actuelles, y compris la politique des bots et webhooks. Vous pouvez ensuite les modifier uniquement pour cette configuration. Les règles dédiées ne figurent pas dans la bibliothèque partagée.
+
+**Créer un nouveau détecteur partagé** ouvre son éditeur directement dans le formulaire. Après **Créer et sélectionner**, enregistrez la configuration pour confirmer le rattachement. Par défaut, les nouvelles configurations utilisent des règles dédiées : tous les messages admissibles des membres.
+
+Un profil ne peut pas être supprimé tant qu’une configuration le référence, y compris une configuration supprimée encore récupérable pendant 30 jours.
+
+## Importer et exporter
+
+La section **Importer ou exporter les règles** copie ou télécharge un fichier `autothreads.ruleset` v1 contenant `matching`. Elle accepte jusqu’à 64 Kio. Les paramètres de rôles et d’utilisateurs doivent être associés à des références du serveur cible. Un import modifie seulement le brouillon jusqu’à l’enregistrement.
+
+Le nommage reste propre aux autothreads et peut toujours être transféré depuis leur éditeur. L’autorisation générale des bots et webhooks est un réglage du profil à vérifier séparément après import. Les messages produits par Auto Threads restent exclus pour éviter les boucles.

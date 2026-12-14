@@ -1,0 +1,29 @@
+---
+title: Media mode
+description: Require an allowed attachment or URL independently from the naming rules.
+---
+
+## Accepted sources
+
+You can independently enable these categories:
+
+- images;
+- videos;
+- audio;
+- other files.
+
+Images and videos are selected by default. At least one attachment category or URL policy must remain enabled.
+
+## URL policies
+
+- **URLs disabled**: only attachments count;
+- **Strict media URLs**: accepts a recognized media extension or an image/video preview already supplied by Discord;
+- **All URLs**: accepts every valid HTTP or HTTPS link.
+
+Checking a strict URL does not contact the remote website.
+
+## Independent naming
+
+The Media filter only decides whether a thread is created. Its name uses the same ordered rules as every other filter. The Media quick preset installs `{firstLine}`, `{mediaFilename}`, `{urlTitle}`, `{domain}`, then `{displayName}`.
+
+Attachments are classified from their MIME type, with the filename extension as a fallback. Their contents are never downloaded or analyzed.

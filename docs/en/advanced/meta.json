@@ -1,0 +1,11 @@
+{
+  "title": "Advanced behavior",
+  "pages": [
+    "matching-rulesets",
+    "configuration-templates",
+    "rename",
+    "rejected-messages",
+    "automated-messages",
+    "suggestions-channel"
+  ]
+}

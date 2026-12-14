@@ -1,0 +1,51 @@
+---
+title: Sticky Messages
+description: Houd een toelichting onderaan een kanaal of nieuwe Auto Threads-threads zichtbaar.
+---
+
+Gebruik `/config sticky-message` om een stickybericht met tekst van de bot in een kanaal te maken, de status te bekijken en het te pauzeren of hervatten. Op het dashboard kun je inhoud, activerende berichten en verzending bewerken en ook nieuwe threads van een Auto Threads-configuratie kiezen. Elk geschikt bericht van een persoon plaatst een nieuwe kopie onderaan het kanaal en verwijdert vervolgens de vorige. Bots, webhooks en kopieën van het stickybericht worden genegeerd om lussen te voorkomen.
+
+## Snel instellen op het dashboard
+
+1. Open [het dashboard](/nl/dashboard), kies je server en vervolgens **Sticky Messages**. Maak een configuratie aan.
+2. Kies een kanaal of nieuwe threads van een Auto Threads-configuratie.
+3. Stel het bericht op en kies welke berichten een nieuwe plaatsing activeren.
+4. Controleer de samenvatting en sla op. Gebruik daarna **Publiceren / opnieuw publiceren** om meteen een eerste kopie in een kanaal te plaatsen.
+
+**Verwacht resultaat:** het stickybericht schuift na geschikte berichten naar onderen. Bij een Auto Threads-bestemming verschijnt het alleen in nieuwe threads. Bestaande threads krijgen geen massale publicatie.
+
+## Snel aanmaken in Discord
+
+Kies in `/config sticky-message` een kanaal, maak een stickybericht met tekst en bevestig de inhoud. De configuratie begint gepauzeerd. Controleer de samenvatting en kies dan **Inschakelen**. De bot publiceert het na het volgende geschikte bericht van een persoon. Inschakelen verstuurt niet meteen een kopie. Het paneel kan de configuratie bekijken, pauzeren of hervatten, ook als deze later op het dashboard is aangepast. De paneellink opent de volledige editor rechtstreeks.
+
+Het dashboard ondersteunt ook rijke berichten, embeds en statische Components V2. Vermeldingen blijven zichtbaar maar sturen standaard geen meldingen. Geef een webhook-URL nooit aan een externe bouwer. Auto Threads importeert alleen de bericht-JSON.
+
+## Aangepast profiel op het dashboard
+
+Standaard verstuurt de bot het stickybericht. Op het dashboard kun je kiezen voor verzending via een webhook met een aangepaste gebruikersnaam en HTTPS-avatar. Zowel het lid dat de configuratie maakt als Auto Threads moeten in dat kanaal `ManageWebhooks` hebben. Auto Threads maakt de webhook aan en herstelt deze indien nodig. Alleen de identificatie en het ingestelde profiel worden opgeslagen, nooit het token. De bot heeft ook **Berichten beheren** nodig om een oude kopie te verwijderen als de webhook is verdwenen. Het lid heeft bovendien **Webhooks beheren** nodig om een stickybericht via die webhook uit te schakelen of te verwijderen, of terug te schakelen naar verzending door de bot.
+
+De identificatie van de nieuwste kopie blijft aan de configuratie gekoppeld zolang de configuratie bestaat en de kopie niet is verwijderd. Een inactief kanaal kan daardoor maanden later netjes hervatten zonder de geschiedenis te doorzoeken.
+
+## Dashboardopties
+
+Op de pagina **Sticky Messages** kun je een bericht maken met de visuele bouwer of JSON, het webhookprofiel instellen en het bericht in- of uitschakelen. Het voorbeeld helpt het verwachte uiterlijk te controleren, maar publiceert niets in Discord. Sla wijzigingen op voordat je met **Publiceren / opnieuw publiceren** een kopie verstuurt.
+
+Kies voor verplaatsing van een bestaand stickybericht een ander kanaal. Controleer de waarschuwing over bron en bestemming voordat je **Opslaan en verplaatsen** kiest. Een kanaal dat al een configuratie voor stickyberichten heeft, ook een verwijderde maar nog herstelbare configuratie, kan niet worden gekozen. Een gepauzeerd stickybericht blijft na verplaatsing gepauzeerd en wordt niet meteen gepubliceerd.
+
+De ingestelde inhoud, eventuele afbeeldings-URL's en het aangepaste profiel worden opgeslagen zodat het stickybericht opnieuw kan worden gepubliceerd. Vermijd geheimen of onnodige persoonsgegevens. Bij verwijdering verdwijnt de gepubliceerde kopie en blijft de configuratie 30 dagen herstelbaar voordat ze definitief wordt gewist.
+
+## Activeringsregels
+
+Op het dashboard kun je detectieregels koppelen om alleen na passende berichten opnieuw te publiceren. Zonder gedeeld profiel bewerk je specifieke regels rechtstreeks in het formulier. Standaard komen alle geschikte berichten van personen in aanmerking. Vanuit hetzelfde formulier kun je ze omzetten naar een gedeelde detector. Een bericht dat door Auto Threads is afgewezen, activeert geen herpublicatie. Activeringen dicht bij elkaar worden samengevoegd. Activeringen die tijdens het wachten worden verwijderd, vervallen.
+
+## Sticky Messages in Auto Threads-threads
+
+Kies op het dashboard onder **Sticky Messages** **Threads van een Auto Threads-configuratie** en selecteer de configuratie. Elke Auto Threads-configuratie kan één gekoppeld stickybericht hebben, ook een serverbrede configuratie. Het stickybericht wordt na een eventueel welkomstbericht geplaatst in elke nieuwe thread die de winnende configuratie maakt. Het welkomstbericht en zijn beheerknoppen blijven apart.
+
+Geschikte berichten in de thread verplaatsen de eigen kopie naar onderen. De voorwaarde **Kanaal** in de detectieregels van een stickybericht in een thread vergelijkt het bovenliggende kanaal, niet de threadidentificatie. Elke thread heeft een eigen status die herstarts overleeft. Berichten van de bot en zijn beheerde webhooks veroorzaken geen lussen. Threads die vóór activering zijn gemaakt, worden niet met terugwerkende kracht gekoppeld. Een gearchiveerde thread wordt nooit heropend om een stickybericht te plaatsen. Ze kan hervatten wanneer een lid haar heropent en een geschikt bericht verstuurt.
+
+Bewerk de inhoud en regels op het model van het stickybericht. Al gekoppelde threads gebruiken de nieuwe instellingen bij hun volgende activiteit. Uitschakelen verwijdert bereikbare kopieën maar bewaart de koppelingen voor hervatting. Verwijdering blijft 30 dagen herstelbaar. Een kopie die niet kan worden verwijderd, levert een opruimwaarschuwing op. Het verwijderen van een thread verwijdert haar technische status. Het model telt als één configuratie voor stickyberichten voor quota, ongeacht het aantal gekoppelde threads.
+
+Zowel bot- als webhookverzending wordt ondersteund. De webhook wordt in het bovenliggende kanaal beheerd en verstuurt naar de thread. Machtigingen worden in de werkelijke context gecontroleerd. Voor beheer van een stickybericht bij een serverbrede Auto Threads-configuratie moet je servereigenaar of beheerder zijn of **Server beheren** hebben. Toegang tot media blijft gekoppeld aan het oorspronkelijke kanaal. Een gekoppeld model heeft een vaste bestemming. Maak een andere configuratie om een andere Auto Threads-configuratie te kiezen of terug te keren naar een kanaal.
+
+Voor deze bestemming bestaat geen knop voor massale publicatie. Het Discord-paneel toont het model en verwijst voor beheer naar het dashboard.

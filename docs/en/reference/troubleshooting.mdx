@@ -1,0 +1,43 @@
+---
+title: Troubleshooting
+description: Diagnose the most common causes when a thread or configuration does not work.
+---
+
+## No thread is created
+
+1. Check that at least one channel or server-wide configuration is enabled in `/config autothreads`.
+2. Confirm that the message matches a channel configuration or, if none matches, a server-wide configuration. Priority determines the order within each scope.
+3. Review the [bot permissions](../getting-started/permissions).
+4. Use `/bot-info` to inspect service health.
+
+The Auto Threads operator manages gateway intents, not server administrators. If permissions are correct and the problem continues, send the `/bot-info` status to the operator.
+
+## Missing permissions
+
+Check channel-specific permissions, not only the server-level role. Add **Manage Messages** when invalid-message deletion is enabled.
+
+## Active-channel limit reached
+
+The limit counts distinct destinations. Each specific channel counts as one destination; all server-wide configurations together count as one destination. Existing destinations keep working and their configurations remain editable. To free a slot, disable or delete every active configuration in one destination, then add the new scope. An alternative in an established destination and a historical restore remain allowed.
+
+## Monthly thread limit reached
+
+The source message remains untouched and Auto Threads posts at most one notice per channel and day. The panel shows usage and the UTC reset date. Wait until the first day of the month at `00:00 UTC` or use access that removes this quota.
+
+## A domain replaces the page title
+
+The remote website may reject the request, respond too slowly, exceed the size limit, or return no usable HTML. Falling back to the domain is expected in these cases.
+
+## The panel was reloaded
+
+Another administrator probably changed the configuration. Auto Threads rejects stale actions to avoid overwriting recent state; continue from the refreshed panel.
+
+## A direct message is missing
+
+The author may have closed their direct messages. Configured deletion is independent and continues normally.
+
+## Remove a dashboard notification
+
+In the **Notifications** bell, choose **Delete notification** and confirm. This also works for **Discord failures** that cannot be rechecked. It removes the diagnostic for the whole server without fixing permissions or retrying the failed action. A new failure will create a new notification.
+
+You must retain management access to the server and affected channel. The bot does not need execution permissions to remove the diagnostic. If a new occurrence is reported during the operation, refresh the list before retrying: the new occurrence is preserved.

@@ -1,0 +1,20 @@
+---
+title: Command reference
+description: Find every public command and the context in which it is available.
+---
+
+| Command | Purpose | Member permission |
+| --- | --- | --- |
+| `/help` | Quick-start path, commands, and dashboard link | — |
+| `/dashboard` | Open this server's dashboard | —; the website checks access after sign-in |
+| `/ping` | Check bot latency and availability | No administrative permission |
+| `/bot-info` | Show statistics, service health, and technical versions | No administrative permission |
+| `/config server` | Choose the server language | Management or `/config` delegation |
+| `/config autothreads` | Create with a preset, review, pause, or resume a configuration | Management or `/config` delegation |
+| `/config autoreact` | Create a simple reaction in one channel or for a word across the server, then manage its status | Management or `/config` delegation; server-wide access for a word without a channel |
+| `/config sticky-message` | Create a bot-sent text sticky in a channel, then manage its status | Management or `/config` delegation |
+| `/thread rename` | Rename a thread created by Auto Threads | Depends on the channel policy |
+
+Buttons, selects, and modals apply the same controls as the initial command. An old panel therefore cannot bypass a permission that was removed afterward.
+
+Creating or managing an **Entire server** configuration, including a word-triggered reaction without a channel, requires server ownership, **Administrator**, or **Manage Server**. Explicit member or role delegation on `/config` can also grant access to settings available in Discord. A specific channel requires View Channel and Manage Channels, or View Channel with an explicit `/config` delegation. This delegation does not grant dashboard access: the website checks its own permissions after sign-in. See [permissions](../getting-started/permissions) for dashboard and webhook checks.

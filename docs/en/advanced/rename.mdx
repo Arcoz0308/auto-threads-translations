@@ -1,0 +1,26 @@
+---
+title: Rename a thread
+description: Decide who may rename threads created by Auto Threads.
+---
+
+## Available policies
+
+- **Disabled**: renaming through Auto Threads is unavailable;
+- **Moderators only**: only members allowed to manage threads may act;
+- **Moderators and author**: moderators and the source-message author may act.
+
+## Rename
+
+From the relevant thread, use:
+
+```text
+/thread rename
+```
+
+You can also use the rename button posted by the bot. The name is cleaned and limited to 100 characters.
+
+The author check uses a pseudonymized fingerprint tied to the thread. Their raw Discord identifier is not retained for this control.
+
+<Callout type="warn" title="Run the command inside the thread">
+The command rejects regular channels, uneditable archived threads, and threads that were not created by Auto Threads.
+</Callout>

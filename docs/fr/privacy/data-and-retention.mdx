@@ -1,0 +1,47 @@
+---
+title: Données et conservation
+description: Comprenez les données utilisées par Auto Threads, leur durée de conservation et les garanties appliquées.
+---
+
+## Contenu des messages
+
+Auto Threads utilise en mémoire le contenu strictement nécessaire pour appliquer la règle du salon et créer le fil. Les messages, URL, titres, noms de fichiers et pièces jointes ne sont pas ajoutés aux journaux ni à la télémétrie.
+
+Ce texte traité en mémoire inclut les textes visibles des embeds et les blocs Text Display des Components V2, y compris les instantanés explicitement transférés. Il sert aux conditions et au nommage configuré des fils sans conserver de copie. Une URL écrite dans ce texte peut être récupérée uniquement lorsqu’une règle de nommage atteinte utilise `{urlTitle}` ; les métadonnées d’images et d’avatars, les destinations de boutons et les identifiants de composants sont exclus.
+
+Les pièces jointes du mode Média ne sont jamais téléchargées. Leur type MIME, leur nom et les aperçus déjà fournis par Discord servent uniquement à déterminer si elles sont acceptées et à choisir un titre.
+
+Une configuration avancée peut conserver les IDs de rôles ou d’utilisateurs, les motifs regex et les usernames de webhooks saisis par un administrateur. Ces valeurs servent à appliquer les règles de filtrage et de nommage, peuvent apparaître dans un export demandé et ne sont jamais envoyées aux logs ou à Sentry. Un username webhook ne constitue pas une preuve d’identité.
+
+## Titres des URL
+
+Lorsqu’une règle de nommage atteinte utilise `{urlTitle}`, le premier lien HTTP ou HTTPS est récupéré en mémoire avec des limites de temps, de taille, de redirections et de type de contenu. Les adresses privées, locales et réservées sont bloquées. Le site reçoit l’URL demandée, y compris ses paramètres, et l’adresse IP du serveur Auto Threads. Aucun cookie, en-tête d’autorisation ni métadonnée Discord n’est ajouté à la requête.
+
+## Sticky messages et tableau de bord
+
+Le contenu Markdown ou JSON d’un message sticky ou d’accueil de fil, ses éventuelles URL et son profil webhook sont enregistrés comme configuration pour permettre sa republication. L’import volontaire d’un fichier JSON dans Discord télécharge ce fichier depuis le CDN Discord, avec une limite de 64 Kio et de 5 secondes.
+
+Les images importées volontairement dans l’éditeur (5 Mo maximum) sont converties localement en WebP sans métadonnées photo et conservées dans un stockage privé, sans IA. HEIC/HEIF, AVIF et TIFF sont acceptés. Une URL HTTPS permet d’utiliser une image plus grande. Les images externes de l’aperçu ne sont chargées qu’après activation de cette option.
+
+La connexion au tableau de bord conserve l’identité et l’avatar du compte Discord, des jetons OAuth chiffrés et une session dont le jeton est stocké sous forme de HMAC. La liste des serveurs gérables est consultée auprès de Discord et réutilisée pendant 15 secondes pour la navigation, dans un cache mémoire borné ; elle n’est pas enregistrée en base.
+
+## Conservation
+
+- images liées à une configuration : même durée que celle-ci, y compris sa récupération de 30 jours ;
+- imports inutilisés et identifiants de demandes d’envoi ponctuel : 24 heures ; les images d’un envoi réussi sont libérées si aucune configuration ne les utilise ;
+- traces techniques des fils et empreinte pseudonymisée de l’auteur : 30 jours ;
+- configuration autothreads supprimée : restauration pendant 30 jours ;
+- statistiques journalières et compteurs mensuels de quota agrégés : 13 mois ;
+- totaux agrégés : tant que le bot reste installé ;
+- configuration sticky active ou désactivée : conservée pendant l’installation ; restauration pendant 30 jours après suppression ;
+- session du tableau de bord : valable au maximum sept jours après la connexion ; sessions expirées supprimées par la purge quotidienne ;
+- compte OAuth sans session : supprimé avec ses jetons chiffrés après 30 jours d’inactivité, lors de la purge quotidienne ;
+- retrait du bot : indisponibilité immédiate, puis purge après 30 jours.
+
+Les tâches de suppression différée ne contiennent que les identifiants Discord nécessaires, une échéance et les informations de reprise. Elles ne contiennent aucun texte de message.
+
+Un compteur mensuel conserve uniquement le serveur, le début et la fin du mois UTC, les fils créés et les réservations en cours. Il ne contient aucun message, URL, prompt, pièce jointe ni identifiant utilisateur.
+
+## Documents de référence
+
+Consultez la [politique de confidentialité](/fr/privacy), les [conditions d’utilisation](/fr/terms) et la [liste des sous-traitants](/fr/subprocessors). Ces documents légaux prévalent sur ce résumé pratique.

@@ -1,0 +1,43 @@
+---
+title: Automatic reactions
+description: Add emojis to new messages matching your rules.
+---
+
+## Quick creation in Discord
+
+Run `/config autoreact` with an emoji and a channel to react to every new human message there. To react when a word appears anywhere in the server, provide a **word** and an emoji without a channel. The word must appear as a whole word: `cat` does not match `catalog`. Matching ignores case and preserves accents. The panel can then show, pause, or resume these configurations.
+
+The shortcut without a channel creates a server-wide rule: it requires Manage Server access or an explicit `/config` delegation covering that scope. Use `/dashboard` for word lists, custom conditions, several emojis, and other detailed settings. Discord delegation does not grant website access.
+
+## Quick setup in the dashboard
+
+1. Open **Automatic reactions**, then **Create**.
+2. Choose a name and destination: **All channels** or a specific channel. **All channels** is selected by default and covers the server.
+3. Choose matching messages using dedicated rules or a [detection rules](/en/docs/configuration/detection-profiles) profile.
+4. Choose up to ten reactions in display order, then save.
+
+**Expected result:** new accepted messages receive your chosen reactions. The list switch lets you activate or pause a configuration without opening the editor.
+
+## Choose emojis
+
+**Open emoji picker** opens a menu with search, categories, and server emojis. Select several emojis, then click **Done**. Click a selected emoji again to remove it. Custom emojis appear as images in the reaction preview. Search accepts French and English names. You can also paste an emoji or Discord code. All categories appear in one list; their icons jump to a section. Scrolling stays inside the menu without moving the page behind it.
+
+The menu uses the Unicode 17 catalog with French and English names and common shortcodes (such as `:thumbsup:`). It offers standard variants without a skin tone selector. Twemoji images are served by the site; newer emojis without an available image use your system’s rendering. The catalog loads only when the menu opens.
+
+## Permissions and scope
+
+To target one channel in a shared detector, add **Message in selected channel** to its advanced conditions, then choose the channel.
+
+The bot needs **View Channel**, **Read Message History** and **Add Reactions** in each target channel. **All channels** reaches only channels where the bot has these permissions. Creating a server-wide rule from the dashboard requires server owner, Administrator, or Manage Server access. Custom emojis must be available in the server and accessible to the bot.
+
+## Behavior
+
+Reactions apply to new messages only; older messages and message edits are not reprocessed. Multiple configurations can apply to a channel: all matching configurations contribute their reactions, without duplicates, up to twenty emojis per message overall.
+
+Messages rejected by an autothread trigger neither reactions nor sticky reposts, even when deletion is delayed. A message merely ignored by an autothread can still trigger other features. Messages produced by the bot or its webhooks do not trigger loops.
+
+Configurations can be paused, edited, deleted and restored for 30 days. Deleting a channel schedules AutoReact configurations targeting that channel for deletion; global rules stay active.
+
+See [Create a suggestions channel](/en/docs/advanced/suggestions-channel) to combine the features.
+
+If Discord rejects a reaction with code `10014`, the bot checks with Discord whether that custom emoji exists on the server. A confirmed absence creates an **Emoji deleted** alert in dashboard notifications, grouped by channel. Update the reactions in the affected rule and delete the notification once handled. The rule remains active and a new failure can recreate the alert. This check runs only after that failure. Other reactions continue processing.

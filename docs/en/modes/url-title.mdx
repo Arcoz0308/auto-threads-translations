@@ -1,0 +1,22 @@
+---
+title: URL title mode
+description: Create a thread from the first HTTP or HTTPS link and use the page title.
+---
+
+## Accepted message
+
+The message must contain at least one valid HTTP or HTTPS URL. Auto Threads uses the first link it finds.
+
+## Title resolution
+
+When a reached naming rule uses `{urlTitle}`, the bot fetches the page in memory, accepts only HTML or XHTML, and extracts its title. Every request has time, size, and redirect limits.
+
+With the **URL title** quick preset, if the page is unavailable or has no usable title, the next rule uses the domain and the bot reports that fallback inside the thread. With custom rules, Auto Threads tries the remaining rules, then the author’s name if none produces a title.
+
+## Message without a URL
+
+An invalid message follows the [rejected-message policy](../advanced/rejected-messages). Depending on your settings, it can be kept or deleted after a delay with a public warning.
+
+<Callout title="Link privacy">
+The URL, received page, and title are not stored or added to logs. The request still reveals the usual Auto Threads server network address to the remote website.
+</Callout>

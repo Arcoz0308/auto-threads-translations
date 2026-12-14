@@ -1,0 +1,5 @@
+{
+  "title": "Modes",
+  "defaultOpen": true,
+  "pages": ["author-name", "url-title", "media"]
+}

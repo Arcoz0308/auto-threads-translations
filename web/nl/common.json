@@ -1,0 +1,274 @@
+{
+  "accessibility": {
+    "homeLink": "Auto Threads — Startpagina",
+    "languageNavigation": "Taalkeuze",
+    "legalNavigation": "Bronnen en juridische informatie",
+    "mainNavigation": "Hoofdnavigatie",
+    "mobileNavigation": "Mobiele navigatie",
+    "skipToContent": "Naar hoofdinhoud gaan"
+  },
+  "brand": "Auto Threads",
+  "seo": {
+    "homeTitle": "Automatische Discord-threads",
+    "imageAlt": "Auto Threads — Automatische Discord-threads",
+    "imageTagline": "Automatische Discord-threads.\nOverzichtelijke gesprekken."
+  },
+  "guides": {
+    "title": "Stel automatische threads in op je Discord-server",
+    "description": "Installeer de bot, controleer de kanaalrechten en kies je berichtfilters en threadnamen.",
+    "install": "Auto Threads installeren",
+    "permissions": "Discord-machtigingen controleren",
+    "configuration": "Je eerste configuratie maken",
+    "troubleshooting": "Problemen bij het maken van threads oplossen",
+    "readGuide": "Lees de handleiding"
+  },
+  "dashboard": {
+    "configurationImport": {
+      "wizard": {
+        "messageInvalid": "Corrigeer het bericht voordat je verdergaat.",
+        "messageBusy": "Wacht tot het uploaden van het bericht is voltooid.",
+        "linkedThreadRequired": "Selecteer ook de Auto Threads-configuratie die bij elk stickybericht in threads hoort.",
+        "autothreadThreads": "Auto Threads-threads",
+        "allTextChannels": "Alle tekst- en aankondigingskanalen",
+        "rateLimited": "Te veel pogingen. Probeer het later opnieuw.",
+        "maxSelected": "Selecteer maximaal 50 configuraties.",
+        "stepsLabel": "Stappen",
+        "cancel": "Annuleren",
+        "replace": "Vervangen",
+        "features": {
+          "autothreads": "Threads",
+          "autoreact": "Reacties",
+          "stickyMessages": "Sticky Messages"
+        },
+        "title": "Configuraties importeren of exporteren",
+        "intro": "Gebruik een JSON-sjabloon om meerdere automatiseringen tegelijk in te stellen. Controleer elke configuratie voordat je die maakt.",
+        "steps": [
+          "Uploaden",
+          "Vragen",
+          "Controleren",
+          "Maken"
+        ],
+        "upload": "Een sjabloon plakken of uploaden",
+        "questions": "De vragen van het sjabloon beantwoorden",
+        "review": "Configuraties controleren",
+        "create": "Configuraties maken",
+        "next": "Verder",
+        "back": "Terug",
+        "required": "Dit antwoord is verplicht.",
+        "invalid": "Het sjabloon of de antwoorden zijn ongeldig. Controleer de velden en probeer het opnieuw.",
+        "select": "Selecteren…",
+        "none": "Geen configuraties beschikbaar voor deze selectie.",
+        "choose": "Kies welke configuraties je wilt maken",
+        "preview": "Berichtvoorbeeld",
+        "submit": "Geselecteerde configuraties maken",
+        "creating": "Maken…",
+        "success": "Configuraties gemaakt",
+        "again": "Dit sjabloon opnieuw gebruiken",
+        "againHelp": "Algemene antwoorden blijven bewaard. Kanaalantwoorden worden gewist zodat je nieuwe bestemmingen kunt kiezen.",
+        "export": "Bestaande configuraties exporteren",
+        "exportHelp": "Selecteer configuraties en download of kopieer een JSON-sjabloon. De export bevat alleen de geselecteerde onderdelen en hun gekoppelde detectieprofielen.",
+        "download": "JSON downloaden",
+        "copy": "JSON kopiëren",
+        "copied": "JSON gekopieerd",
+        "error": "Configuraties konden niet worden gemaakt. Controleer je antwoorden en probeer het opnieuw.",
+        "large": "Een sjabloon mag maximaal 64 KiB groot zijn.",
+        "noSelected": "Selecteer ten minste één configuratie.",
+        "noQuestions": "Dit sjabloon bevat geen vragen.",
+        "created": "Configuratie openen",
+        "selection": "Geselecteerd voor import",
+        "notSelected": "Deze configuratie overslaan",
+        "paused": "Nieuwe configuraties worden gepauzeerd opgeslagen. Controleer ze en activeer ze wanneer je klaar bent.",
+        "activate": "Activeren",
+        "activating": "Activeren…",
+        "active": "Actief",
+        "activateError": "Deze configuratie kon niet worden geactiveerd.",
+        "publish": "Open de editor voor stickyberichten om dit na activering te publiceren.",
+        "settings": "Alle instellingen",
+        "profiles": "Gedeelde detectieprofielen",
+        "exportMissing": "Sommige gekoppelde detectieprofielen waren niet beschikbaar. Deze exports gebruiken de effectieve detectieregels van elke configuratie afzonderlijk.",
+        "leave": "Deze import verlaten?",
+        "exportError": "De export kon niet worden voorbereid."
+      },
+      "examples": {
+        "heading": "Begin met een voorbeeld",
+        "description": "Kies een kant-en-klaar sjabloon en pas de antwoorden aan deze server aan.",
+        "search": "Voorbeelden zoeken",
+        "choose": "Dit voorbeeld gebruiken",
+        "loading": "Voorbeeld laden…",
+        "noResults": "Geen voorbeelden gevonden voor je zoekopdracht.",
+        "overwrite": "Je huidige JSON-concept vervangen door dit voorbeeld?",
+        "unavailable": "Dit voorbeeld kon niet worden geladen. Probeer het opnieuw.",
+        "oldBot": "Deze bot moet worden bijgewerkt of opnieuw gestart voordat hij configuraties kan importeren. Vraag de servereigenaar om hem bij te werken en probeer het daarna opnieuw.",
+        "orUpload": "Of upload je eigen JSON",
+        "uploadHelp": "Plak een sjabloon, kies een JSON-bestand of sleep er hieronder een naartoe. Er wordt pas bij de laatste stap iets gemaakt."
+      },
+      "drop": {
+        "prompt": "Sleep hier een JSON-bestand naartoe",
+        "browse": "Of druk op Enter om een bestand te kiezen",
+        "type": "Kies een .json-bestand.",
+        "multiple": "Kies slechts één JSON-bestand."
+      },
+      "catalog": {
+        "suggestions": {
+          "title": "Suggesties",
+          "description": "Maak threads van ideeën, voeg stemreacties toe en houd de richtlijnen zichtbaar."
+        },
+        "support": {
+          "title": "Hulp en vragen",
+          "description": "Maak voor elke vraag een thread met een persoonlijke welkomsttekst en optionele richtlijnen."
+        },
+        "showcase": {
+          "title": "Creaties delen",
+          "description": "Open voor elke creatie een thread en laat de community reageren."
+        }
+      }
+    },
+    "accessibility": {
+      "closeMenu": "Dashboardmenu sluiten",
+      "openMenu": "Dashboardmenu openen",
+      "serverNavigation": "Serverkeuze",
+      "settingsNavigation": "Navigatie door serverinstellingen",
+      "dashboardMenu": "Dashboardmenu",
+      "userNavigation": "Accountmenu"
+    },
+    "auth": {
+      "description": "Koppel je Discord-account om servers te beheren waarvoor je de machtiging Server beheren hebt.",
+      "expired": "Je Discord-sessie is verlopen. Meld je opnieuw aan om verder te gaan.",
+      "failed": "Aanmelden via Discord is niet voltooid. Je kunt het opnieuw proberen.",
+      "signIn": "Verder met Discord",
+      "title": "Aanmelden bij het dashboard"
+    },
+    "comingSoon": "Binnenkort beschikbaar.",
+    "errors": {
+      "back": "Terug naar servers",
+      "discordUnavailableDescription": "Discord beperkt tijdelijk de toegang tot je serverlijst. Wacht enkele seconden en probeer het opnieuw.",
+      "discordUnavailableTitle": "Discord is tijdelijk niet beschikbaar",
+      "forbiddenDescription": "Je hebt de machtiging Server beheren niet of deze server is niet meer beschikbaar.",
+      "forbiddenTitle": "Toegang geweigerd",
+      "installButton": "Auto Threads toevoegen",
+      "installDescription": "Installeer Auto Threads op deze server voordat je de statistieken en instellingen bekijkt.",
+      "installTitle": "Auto Threads is niet geïnstalleerd",
+      "rateLimitedDescription": "Er zijn te veel pagina's in korte tijd geladen. Wacht een minuut en probeer het opnieuw.",
+      "rateLimitedTitle": "Dashboard tijdelijk beperkt"
+    },
+    "general": {
+      "description": "Beheer de algemene voorkeuren voor {server}.",
+      "failed": "De wijziging kon niet worden opgeslagen.",
+      "languageHelp": "Gebruikt voor antwoorden en Discord-schermen van Auto Threads.",
+      "languageLabel": "Taal",
+      "languageTitle": "Servertaal",
+      "rateLimited": "Te veel wijzigingen. Probeer het zo opnieuw.",
+      "reset": "Herstellen",
+      "save": "Opslaan",
+      "saved": "De servertaal is opgeslagen.",
+      "section": "Servervoorkeuren",
+      "title": "Algemene instellingen",
+      "unsaved": "Let op: je hebt niet-opgeslagen wijzigingen."
+    },
+    "navigation": {
+      "autothreads": "Auto Threads",
+      "general": "Algemene instellingen",
+      "menu": "Overzicht",
+      "section": "Instellingen",
+      "stickyMessages": "Sticky Messages",
+      "detectionProfiles": "Detectieregels",
+      "autoreact": "Automatische reacties",
+      "configurationImport": "Importeren / Exporteren",
+      "sendMessage": "Een bericht verzenden"
+    },
+    "overview": {
+      "activeConfigurations": "Actieve configuraties",
+      "activeStickyMessages": "Sticky Messages",
+      "botInstalled": "Bot geïnstalleerd",
+      "failedLast30Days": "Fouten in 30 dagen",
+      "information": "Serverinformatie",
+      "language": "Taal",
+      "lastActivity": "Laatste activiteit",
+      "members": "Geschat aantal leden",
+      "never": "Geen",
+      "no": "Nee",
+      "subtitle": "Serveroverzicht",
+      "threadsCreated": "Gemaakte threads",
+      "threadsLast30Days": "Threads in de afgelopen 30 dagen",
+      "yes": "Ja"
+    },
+    "selector": {
+      "add": "Bot toevoegen",
+      "description": "Kies een Discord-server die je mag beheren.",
+      "empty": "Met dit account zijn geen beheerbare servers beschikbaar.",
+      "installed": "Dashboard openen",
+      "open": "Andere server kiezen",
+      "title": "Jouw servers"
+    },
+    "user": {
+      "signOut": "Afmelden"
+    }
+  },
+  "draft": "Concept — dit document moet vóór de publieke lancering worden voltooid en nagekeken.",
+  "footer": {
+    "support": "Supportserver",
+    "topggVote": "Stem op top.gg",
+    "documentation": "Documentatie",
+    "privacy": "Privacy",
+    "subprocessors": "Subverwerkers",
+    "terms": "Voorwaarden"
+  },
+  "features": {
+    "title": "Drie manieren om je kanalen overzichtelijk te houden",
+    "description": "Kies een bestemming, bepaal welke berichten een actie activeren en bekijk het verwachte resultaat.",
+    "threads": {
+      "title": "Automatische threads",
+      "description": "Open een thread voor elk geaccepteerd bericht en bepaal hoe die wordt genoemd."
+    },
+    "reactions": {
+      "title": "Automatische reacties",
+      "description": "Voeg gekozen emoji's toe aan nieuwe berichten die aan je regels voldoen."
+    },
+    "sticky": {
+      "title": "Sticky Messages",
+      "description": "Houd instructies zichtbaar onderaan een kanaal of in nieuwe Auto Threads-threads."
+    }
+  },
+  "hero": {
+    "cta": "Toevoegen aan Discord",
+    "dashboardCta": "Dashboard openen",
+    "description": "Maak automatisch Discord-threads in je tekst- en aankondigingskanalen. Kies welke berichten een thread openen en hoe die wordt genoemd.",
+    "title": "Houd elk gesprek overzichtelijk."
+  },
+  "legal": {
+    "englishFallback": "Dit document is beschikbaar in het Engels.",
+    "effectiveDate": "Ingangsdatum",
+    "labelSeparator": ": ",
+    "version": "Versie"
+  },
+  "modes": {
+    "alternatives": "Twee afzonderlijke keuzes: welke berichten een thread openen en hoe de titel wordt samengesteld. Hier zijn drie configuratievoorbeelden.",
+    "author": {
+      "description": "Accepteer elk gesprek en gebruik daarna de naam van de auteur als eerste regel of als terugvaloptie.",
+      "title": "Naam van de auteur"
+    },
+    "media": {
+      "description": "De thread vereist een toegestane bijlage of URL en haalt zijn titel uit de tekst, media of auteur.",
+      "title": "Media"
+    },
+    "separator": "of",
+    "title": "Filter berichten en kies daarna de titel",
+    "url": {
+      "description": "Vereis een link en noem de thread naar de paginatitel, het domein, de tekst of de auteur.",
+      "title": "Linktitel"
+    }
+  },
+  "navigation": {
+    "close": "Menu sluiten",
+    "dashboard": "Dashboard",
+    "documentation": "Documentatie",
+    "functioning": "Hoe het werkt",
+    "home": "Startpagina",
+    "menu": "Menu openen",
+    "privacy": "Privacy"
+  },
+  "stats": {
+    "servers": "servers",
+    "threadsCreated": "gemaakte threads"
+  }
+}

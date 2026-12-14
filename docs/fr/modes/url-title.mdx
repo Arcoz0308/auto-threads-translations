@@ -1,0 +1,22 @@
+---
+title: Mode Titre de l’URL
+description: Créez un fil depuis le premier lien HTTP ou HTTPS et utilisez le titre de la page.
+---
+
+## Message accepté
+
+Le message doit contenir au moins une URL HTTP ou HTTPS valide. Auto Threads utilise le premier lien trouvé.
+
+## Résolution du titre
+
+Lorsqu’une règle atteinte utilise `{urlTitle}`, le bot récupère la page en mémoire, accepte uniquement du contenu HTML ou XHTML et extrait son titre. Chaque requête est limitée en durée et en taille, et les redirections sont contrôlées.
+
+Avec le modèle rapide **Titre d’URL**, si la page est inaccessible ou ne fournit aucun titre exploitable, la règle suivante utilise le domaine et le bot signale ce repli dans le fil. Avec des règles personnalisées, Auto Threads essaie les règles suivantes, puis le nom de l’auteur si aucune ne produit de titre.
+
+## Message sans URL
+
+Un message non conforme suit la [politique des messages rejetés](../advanced/rejected-messages). Selon vos réglages, il peut être conservé ou supprimé après un délai avec un avertissement public.
+
+<Callout title="Confidentialité du lien">
+L’URL, la page reçue et le titre ne sont ni stockés ni ajoutés aux journaux. La requête révèle néanmoins au site distant l’adresse réseau habituelle du serveur Auto Threads.
+</Callout>

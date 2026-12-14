@@ -1,0 +1,36 @@
+---
+title: Créer un salon de suggestions
+description: Combinez autothreads, réactions automatiques et consignes sticky dans un salon Discord.
+---
+
+Un salon de suggestions est une utilisation possible des trois fonctionnalités. Il n’a pas de mode dédié ni de configuration spéciale.
+
+## 1. Préparer le salon et les règles
+
+Créez un salon texte, par exemple `#suggestions`. Dans **Règles de détection**, créez un profil nommé « Suggestions des membres » avec le preset **Messages avec du texte**. Laissez les messages automatisés désactivés. Vous pouvez ajouter une condition de rôle pour réserver les suggestions à certains membres.
+
+## 2. Ouvrir une discussion
+
+Créez une configuration **Autothreads** dans ce salon et sélectionnez ce profil. Choisissez le nommage par texte ou auteur et conservez les messages qui ne correspondent pas. S’il existe déjà des autothreads dans le salon, vérifiez leur priorité : la première correspondance gagne et une seule discussion est créée par message.
+
+## 3. Ajouter les votes
+
+Créez une configuration **Réactions automatiques** dans le même salon, avec le même profil. Ajoutez `👍` puis `👎`. Les membres pourront réagir au message original et expliquer leur choix dans son thread.
+
+Ces votes utilisent les réactions Discord : un membre peut choisir les deux emojis. Ce montage ne fournit ni vote exclusif, ni décompte applicatif, ni statut « acceptée/refusée ».
+
+## 4. Afficher les consignes
+
+Créez un **Sticky Message** dans ce salon et sélectionnez le même profil. Exemple :
+
+```text
+Partagez une suggestion par message.
+Votez avec 👍 ou 👎, puis utilisez le thread pour en discuter.
+Avant de publier, vérifiez qu’une idée similaire n’existe pas déjà.
+```
+
+Enregistrez, puis publiez une première copie si nécessaire. Les nouveaux messages correspondants feront remonter les consignes. Un message rejeté par un autothread ne provoque pas cette remontée, même s’il reste visible avant sa suppression.
+
+## Vérifier le résultat
+
+Publiez un message de test avec du texte : il doit recevoir les réactions, ouvrir un thread et faire remonter les consignes. Vérifiez aussi un message sans texte et un message d’un bot. Modifier le profil commun change les conditions des trois systèmes ; dupliquez-le si vous souhaitez ensuite un comportement différent pour l’un d’eux.

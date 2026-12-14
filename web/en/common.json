@@ -1,0 +1,274 @@
+{
+  "accessibility": {
+    "homeLink": "Auto Threads — Home",
+    "languageNavigation": "Language selection",
+    "legalNavigation": "Resources and legal information",
+    "mainNavigation": "Main navigation",
+    "mobileNavigation": "Mobile navigation",
+    "skipToContent": "Skip to main content"
+  },
+  "brand": "Auto Threads",
+  "seo": {
+    "homeTitle": "Automatic Discord threads",
+    "imageAlt": "Auto Threads — Automatic Discord threads",
+    "imageTagline": "Automatic Discord threads.\nOrganized conversations."
+  },
+  "guides": {
+    "title": "Set up automatic threads on your Discord server",
+    "description": "Install the bot, check channel permissions, and choose your message filters and thread names.",
+    "install": "Install Auto Threads",
+    "permissions": "Check Discord permissions",
+    "configuration": "Create your first configuration",
+    "troubleshooting": "Troubleshoot thread creation",
+    "readGuide": "Read the guide"
+  },
+  "dashboard": {
+    "configurationImport": {
+      "wizard": {
+        "messageInvalid": "Fix the message before continuing.",
+        "messageBusy": "Wait for the message upload to finish.",
+        "linkedThreadRequired": "Select the Auto Threads configuration linked to each thread sticky too.",
+        "autothreadThreads": "Auto Threads threads",
+        "allTextChannels": "All text and announcement channels",
+        "rateLimited": "Too many attempts. Try again later.",
+        "maxSelected": "Select at most 50 configurations.",
+        "stepsLabel": "Steps",
+        "cancel": "Cancel",
+        "replace": "Replace",
+        "features": {
+          "autothreads": "Threads",
+          "autoreact": "Reactions",
+          "stickyMessages": "Sticky messages"
+        },
+        "title": "Import or export configurations",
+        "intro": "Use a JSON template to set up several automations together. Review every configuration before creating it.",
+        "steps": [
+          "Upload",
+          "Questions",
+          "Review",
+          "Create"
+        ],
+        "upload": "Paste or upload a template",
+        "questions": "Answer the template questions",
+        "review": "Review configurations",
+        "create": "Create configurations",
+        "next": "Continue",
+        "back": "Back",
+        "required": "This answer is required.",
+        "invalid": "The template or answers are invalid. Check the fields and try again.",
+        "select": "Select…",
+        "none": "No configurations are available for this selection.",
+        "choose": "Choose which configurations to create",
+        "preview": "Message preview",
+        "submit": "Create selected configurations",
+        "creating": "Creating…",
+        "success": "Configurations created",
+        "again": "Use this template again",
+        "againHelp": "Common answers are kept. Channel answers are cleared so you can choose new destinations.",
+        "export": "Export existing configurations",
+        "exportHelp": "Select configurations, then download or copy a JSON template. The export includes only the selected items and their linked detection profiles.",
+        "download": "Download JSON",
+        "copy": "Copy JSON",
+        "copied": "JSON copied",
+        "error": "Could not create configurations. Review your answers and try again.",
+        "large": "Maximum template size is 64 KiB.",
+        "noSelected": "Select at least one configuration.",
+        "noQuestions": "This template has no questions.",
+        "created": "Open configuration",
+        "selection": "Selected for import",
+        "notSelected": "Skip this configuration",
+        "paused": "New configurations are saved paused. Review them, then activate each one when ready.",
+        "activate": "Activate",
+        "activating": "Activating…",
+        "active": "Active",
+        "activateError": "Could not activate this configuration.",
+        "publish": "Open the sticky message editor to publish it after activation.",
+        "settings": "All settings",
+        "profiles": "Shared detection profiles",
+        "exportMissing": "Some linked detection profiles were unavailable. Those exports use each configuration’s effective matching rules independently.",
+        "leave": "Leave this import?",
+        "exportError": "Could not prepare the export."
+      },
+      "examples": {
+        "heading": "Start with an example",
+        "description": "Choose a ready-made template, then tailor its answers to this server.",
+        "search": "Search examples",
+        "choose": "Use this example",
+        "loading": "Loading example…",
+        "noResults": "No examples match your search.",
+        "overwrite": "Replace your current JSON draft with this example?",
+        "unavailable": "Could not load this example. Try again.",
+        "oldBot": "This bot needs an update or restart before it can import configurations. Ask the server owner to update it, then try again.",
+        "orUpload": "Or bring your own JSON",
+        "uploadHelp": "Paste a template, choose a JSON file, or drop one below. Nothing is created until the final step."
+      },
+      "drop": {
+        "prompt": "Drop a JSON file here",
+        "browse": "Or press Enter to choose a file",
+        "type": "Choose a .json file.",
+        "multiple": "Choose only one JSON file."
+      },
+      "catalog": {
+        "suggestions": {
+          "title": "Suggestions",
+          "description": "Turn ideas into threads, add voting reactions, and keep the guidelines visible."
+        },
+        "support": {
+          "title": "Help / questions",
+          "description": "Create a thread for each question with a custom welcome and optional guidelines."
+        },
+        "showcase": {
+          "title": "Creation showcase",
+          "description": "Open a thread for each creation and let the community react."
+        }
+      }
+    },
+    "accessibility": {
+      "closeMenu": "Close dashboard menu",
+      "openMenu": "Open dashboard menu",
+      "serverNavigation": "Server selection",
+      "settingsNavigation": "Server settings navigation",
+      "dashboardMenu": "Dashboard menu",
+      "userNavigation": "Account menu"
+    },
+    "auth": {
+      "description": "Connect your Discord account to manage servers where you have the Manage Server permission.",
+      "expired": "Your Discord session has expired. Sign in again to continue.",
+      "failed": "Discord sign-in did not complete. You can safely try again.",
+      "signIn": "Continue with Discord",
+      "title": "Sign in to the dashboard"
+    },
+    "comingSoon": "Coming soon.",
+    "errors": {
+      "back": "Back to servers",
+      "discordUnavailableDescription": "Discord is temporarily limiting access to your server list. Wait a few seconds, then try again.",
+      "discordUnavailableTitle": "Discord is temporarily unavailable",
+      "forbiddenDescription": "You do not have the Manage Server permission, or this server is no longer available.",
+      "forbiddenTitle": "Access denied",
+      "installButton": "Add Auto Threads",
+      "installDescription": "Install Auto Threads on this server before viewing its statistics and settings.",
+      "installTitle": "Auto Threads is not installed",
+      "rateLimitedDescription": "Too many pages were loaded in a short time. Wait one minute before trying again.",
+      "rateLimitedTitle": "Dashboard temporarily limited"
+    },
+    "general": {
+      "description": "Manage the global preferences for {server}.",
+      "failed": "The change could not be saved.",
+      "languageHelp": "Used by Auto Threads responses and Discord interfaces.",
+      "languageLabel": "Language",
+      "languageTitle": "Server language",
+      "rateLimited": "Too many changes. Try again in a moment.",
+      "reset": "Reset",
+      "save": "Save",
+      "saved": "The server language has been saved.",
+      "section": "Server preferences",
+      "title": "General settings",
+      "unsaved": "Careful — you have unsaved changes."
+    },
+    "navigation": {
+      "autothreads": "Auto Threads",
+      "general": "General settings",
+      "menu": "Overview",
+      "section": "Settings",
+      "stickyMessages": "Sticky Messages",
+      "detectionProfiles": "Detection rules",
+      "autoreact": "Automatic reactions",
+      "configurationImport": "Import / Export",
+      "sendMessage": "Send a message"
+    },
+    "overview": {
+      "activeConfigurations": "Active configurations",
+      "activeStickyMessages": "Sticky messages",
+      "botInstalled": "Bot installed",
+      "failedLast30Days": "Failures in 30 days",
+      "information": "Server information",
+      "language": "Language",
+      "lastActivity": "Last activity",
+      "members": "Estimated members",
+      "never": "None",
+      "no": "No",
+      "subtitle": "Server overview",
+      "threadsCreated": "Threads created",
+      "threadsLast30Days": "Threads in the last 30 days",
+      "yes": "Yes"
+    },
+    "selector": {
+      "add": "Add the bot",
+      "description": "Choose a Discord server that you are allowed to manage.",
+      "empty": "No manageable server is available with this account.",
+      "installed": "Open dashboard",
+      "open": "Change server",
+      "title": "Your servers"
+    },
+    "user": {
+      "signOut": "Sign out"
+    }
+  },
+  "draft": "Draft — this document must be completed and reviewed before public launch.",
+  "footer": {
+    "support": "Support server",
+    "topggVote": "Vote on top.gg",
+    "documentation": "Documentation",
+    "privacy": "Privacy",
+    "subprocessors": "Subprocessors",
+    "terms": "Terms"
+  },
+  "features": {
+    "title": "Three ways to keep your channels organized",
+    "description": "Choose a destination, decide which messages trigger the action, then check the expected result.",
+    "threads": {
+      "title": "Automatic threads",
+      "description": "Open a thread for each accepted message and choose how it is named."
+    },
+    "reactions": {
+      "title": "Automatic reactions",
+      "description": "Add your chosen emojis to new messages that match your rules."
+    },
+    "sticky": {
+      "title": "Sticky Messages",
+      "description": "Keep instructions visible at the bottom of a channel or in new Auto Threads threads."
+    }
+  },
+  "hero": {
+    "cta": "Add to Discord",
+    "dashboardCta": "Open dashboard",
+    "description": "Automatically create Discord threads in your text and announcement channels. Choose which messages open a thread and how it is named.",
+    "title": "Keep every discussion neatly organized."
+  },
+  "legal": {
+    "englishFallback": "This document is available in English.",
+    "effectiveDate": "Effective date",
+    "labelSeparator": ": ",
+    "version": "Version"
+  },
+  "modes": {
+    "alternatives": "Two separate choices: which messages open a thread, and how its title is composed. Here are three configuration examples.",
+    "author": {
+      "description": "Accept each discussion, then use the author name as the first rule or as a fallback.",
+      "title": "Author name"
+    },
+    "media": {
+      "description": "The thread requires an allowed attachment or URL and takes its title from the text, media, or author.",
+      "title": "Media"
+    },
+    "separator": "or",
+    "title": "Filter messages, then choose the title",
+    "url": {
+      "description": "Require a link, then name the thread from the page title, domain, text, or author.",
+      "title": "Link title"
+    }
+  },
+  "navigation": {
+    "close": "Close menu",
+    "dashboard": "Dashboard",
+    "documentation": "Documentation",
+    "functioning": "How it works",
+    "home": "Home",
+    "menu": "Open menu",
+    "privacy": "Privacy"
+  },
+  "stats": {
+    "servers": "servers",
+    "threadsCreated": "threads created"
+  }
+}

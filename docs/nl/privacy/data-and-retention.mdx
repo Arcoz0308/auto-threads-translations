@@ -1,0 +1,47 @@
+---
+title: Gegevens en bewaartermijnen
+description: Lees welke gegevens Auto Threads gebruikt, hoelang ze worden bewaard en welke bescherming geldt.
+---
+
+## Berichtinhoud
+
+Auto Threads gebruikt alleen de inhoud die nodig is om de kanaalregel toe te passen en de thread te maken, uitsluitend in het geheugen. Berichten, URL's, titels, bestandsnamen en bijlagen komen niet in logs of telemetrie terecht.
+
+Deze tijdelijke tekst omvat zichtbare tekst in embeds en Components V2 Text Display-blokken, waaronder expliciet doorgestuurde momentopnamen. Tekst dient voor vergelijking en geconfigureerde threadnamen zonder een kopie op te slaan. Een URL in deze tekst kan alleen worden opgehaald als een gebruikte naamgevingsregel `{urlTitle}` bevat. Afbeeldings- en avatarmetadata, knopdoelen en componentidentificaties worden uitgesloten.
+
+Bijlagen in de Media-modus worden nooit gedownload. Hun MIME-type, bestandsnaam en voorbeelden die Discord al heeft geleverd, worden alleen gebruikt om te bepalen of ze worden geaccepteerd en om een titel te kiezen.
+
+Een geavanceerde configuratie kan door een beheerder ingevoerde rol- of gebruikers-ID's, reguliere expressies en webhookgebruikersnamen opslaan. Deze waarden worden gebruikt voor vergelijkings- en naamgevingsregels en kunnen in een aangevraagde export voorkomen. Ze worden nooit naar logs of Sentry gestuurd. Een webhookgebruikersnaam bewijst geen identiteit.
+
+## URL-titels
+
+Wanneer een gebruikte naamgevingsregel `{urlTitle}` bevat, wordt de eerste HTTP- of HTTPS-link tijdelijk opgehaald met limieten voor tijd, grootte, omleidingen en inhoudstype. Privé-, lokale en gereserveerde adressen worden geblokkeerd. De website ontvangt de aangevraagde URL, inclusief queryparameters, en het IP-adres van de Auto Threads-server. Het verzoek bevat geen cookie, autorisatieheader of Discord-metadata.
+
+## Sticky Messages en dashboard
+
+De Markdown- of JSON-inhoud van een stickybericht of welkomstbericht in een thread, eventuele URL's en het webhookprofiel worden als configuratie opgeslagen zodat het bericht opnieuw kan worden gepubliceerd. Bij vrijwillige import van een JSON-bestand in Discord wordt dat bestand van de Discord-CDN gedownload, met een limiet van 64 KiB en een time-out van vijf seconden.
+
+Bij aanmelding op het dashboard worden de identiteit en avatar van het Discord-account, versleutelde OAuth-tokens en een sessie opgeslagen. Het sessietoken wordt als HMAC opgeslagen. De lijst met beheerbare servers wordt bij Discord opgehaald en tijdens navigatie 15 seconden hergebruikt in een begrensde geheugencache. Ze wordt niet in de database opgeslagen.
+
+Afbeeldingen die je in de editor uploadt, tot 5 MB, waaronder HEIC/HEIF, AVIF en TIFF, worden lokaal zonder fotometadata naar WebP omgezet en privé opgeslagen, zonder AI. HTTPS-URL's ondersteunen grotere afbeeldingen. Externe voorbeelden worden pas na toestemming geladen.
+
+## Bewaartermijnen
+
+- afbeeldingen die een configuratie gebruikt: even lang als de configuratie, inclusief de herstelperiode van 30 dagen;
+- ongebruikte uploads en eenmalige aanvraagidentificaties: 24 uur; na succesvol verzenden worden afbeeldingen vrijgegeven tenzij een configuratie ze gebruikt;
+- technische threadsporen en de gepseudonimiseerde vingerafdruk van de auteur: 30 dagen;
+- verwijderde Auto Threads-configuratie: 30 dagen herstelbaar;
+- geaggregeerde dagelijkse statistieken en maandelijkse quotumtellers: 13 maanden;
+- geaggregeerde totalen: zolang de bot geïnstalleerd is;
+- actieve of uitgeschakelde configuratie voor stickyberichten: zolang de bot geïnstalleerd is; 30 dagen herstelbaar na verwijdering;
+- dashboardsessie: maximaal zeven dagen geldig na aanmelding; verlopen sessies worden bij de dagelijkse opschoning verwijderd;
+- OAuth-account zonder sessie: na 30 dagen inactiviteit met zijn versleutelde tokens verwijderd bij de dagelijkse opschoning;
+- verwijdering van de bot: onmiddellijk geen toegang meer, gevolgd door verwijdering na 30 dagen.
+
+Taken voor uitgestelde verwijdering bevatten alleen de noodzakelijke Discord-identificaties, een vervaldatum en informatie voor nieuwe pogingen. Ze bevatten geen berichttekst.
+
+Een maandteller bewaart alleen de server, de UTC-grenzen van de maand, gemaakte threads en openstaande reserveringen. Hij bevat geen bericht, URL, prompt, bijlage of gebruikers-ID.
+
+## Juridische documenten
+
+Lees het [privacybeleid](/nl/privacy), de [gebruiksvoorwaarden](/nl/terms) en de [lijst met subverwerkers](/nl/subprocessors). Die juridische documenten gaan boven deze praktische samenvatting.

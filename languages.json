@@ -1,0 +1,20 @@
+{
+  "en": {
+    "englishName": "English",
+    "nativeName": "English",
+    "status": "available",
+    "discordLocales": ["en-US", "en-GB"]
+  },
+  "fr": {
+    "englishName": "French",
+    "nativeName": "Français",
+    "status": "available",
+    "discordLocales": ["fr"]
+  },
+  "nl": {
+    "englishName": "Dutch",
+    "nativeName": "Nederlands",
+    "status": "available",
+    "discordLocales": ["nl"]
+  }
+}

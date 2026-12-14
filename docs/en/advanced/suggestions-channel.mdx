@@ -1,0 +1,36 @@
+---
+title: Create a suggestions channel
+description: Combine autothreads, automatic reactions and sticky instructions in a Discord channel.
+---
+
+A suggestions channel is one possible use of the three features. It has no dedicated mode or special configuration.
+
+## 1. Prepare the channel and rules
+
+Create a text channel such as `#suggestions`. Under **Detection rules**, create a profile named “Member suggestions” using **Messages with text**. Keep automated messages disabled. You can add a role condition to restrict submissions to certain members.
+
+## 2. Open a discussion
+
+Create an **Autothreads** configuration in the channel and select this profile. Choose text or author naming and keep messages that do not match. If the channel already has autothreads, check their priority: the first match wins and only one discussion is created per message.
+
+## 3. Add votes
+
+Create an **Automatic reactions** configuration in the same channel with the same profile. Add `👍` then `👎`. Members can react to the original message and explain their choice in its thread.
+
+Votes use Discord reactions: a member can select both emojis. This setup does not provide exclusive voting, application vote counts or accepted/rejected statuses.
+
+## 4. Show instructions
+
+Create a **Sticky Message** in the channel and select the same profile. For example:
+
+```text
+Share one suggestion per message.
+Vote with 👍 or 👎 and use the thread to discuss it.
+Check for similar ideas before posting.
+```
+
+Save, then publish a first copy if needed. New matching messages move the instructions to the bottom. Messages rejected by an autothread do not trigger reposts, even while waiting for deletion.
+
+## Check the result
+
+Post a text message: it should receive reactions, open a thread and move the instructions to the bottom. Also test a message without text and a bot message. Editing the shared profile changes the conditions for all three systems; duplicate it if you later want one feature to behave differently.

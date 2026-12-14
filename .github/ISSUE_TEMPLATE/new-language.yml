@@ -1,0 +1,45 @@
+name: New language
+description: Propose a new language or join the translators of one in progress.
+title: "[Language] "
+labels: [new language]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! Partial translations are welcome. See CONTRIBUTING.md, section "Add a new language", to get started.
+  - type: input
+    id: name
+    attributes:
+      label: Language
+      description: Its English and native names.
+      placeholder: German · Deutsch
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: BCP 47 code
+      placeholder: de, pt-BR, zh-Hant
+    validations:
+      required: true
+  - type: input
+    id: discord
+    attributes:
+      label: Discord locale
+      description: The matching code from https://discord.com/developers/docs/reference#locales, or "none".
+      placeholder: de
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: What do you plan to translate?
+      options:
+        - label: Discord bot (`bot/`)
+        - label: Website and dashboard (`web/`)
+        - label: Documentation (`docs/`)
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Terminology choices, other translators, questions.

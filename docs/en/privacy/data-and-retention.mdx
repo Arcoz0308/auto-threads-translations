@@ -1,0 +1,47 @@
+---
+title: Data and retention
+description: Understand which data Auto Threads uses, how long it is kept, and which safeguards apply.
+---
+
+## Message content
+
+Auto Threads uses only the content needed to apply the channel rule and create the thread, all in memory. Messages, URLs, titles, filenames, and attachments are not added to logs or telemetry.
+
+This in-memory text includes visible embed text and Components V2 Text Display blocks, including explicitly forwarded snapshots. Text is used for matching and configured thread names without storing a copy. A URL written in this text may be fetched only when a reached naming rule uses `{urlTitle}`; image/avatar metadata, button targets and component identifiers are excluded.
+
+Attachments in Media mode are never downloaded. Their MIME type, filename, and previews already provided by Discord are used only to decide whether they are accepted and to choose a title.
+
+An advanced configuration may store role or user IDs, regex patterns, and webhook usernames entered by an administrator. These values are used to apply matching and naming rules, may appear in a requested export, and are never sent to logs or Sentry. A webhook username is not proof of identity.
+
+## URL titles
+
+When a reached naming rule uses `{urlTitle}`, the first HTTP or HTTPS link is fetched in memory with limits on time, size, redirects, and content type. Private, local, and reserved addresses are blocked. The website receives the requested URL, including its query parameters, and the Auto Threads server’s IP address. No cookie, authorization header, or Discord metadata is added to the request.
+
+## Sticky messages and dashboard
+
+A sticky or thread-welcome message’s Markdown or JSON content, any URLs, and webhook profile are stored as configuration so it can be republished. Voluntarily importing a JSON file in Discord downloads that file from the Discord CDN, with a 64 KiB limit and a five-second timeout.
+
+Dashboard sign-in stores the Discord account identity and avatar, encrypted OAuth tokens, and a session whose token is stored as an HMAC. The manageable-server list is read from Discord and reused for 15 seconds during navigation in a bounded memory cache; it is not stored in the database.
+
+Images voluntarily uploaded in the editor (up to 5 MB), including HEIC/HEIF, AVIF and TIFF, are converted locally to WebP without photo metadata and stored privately without AI. HTTPS URLs support larger images. External previews load only after opt-in.
+
+## Retention
+
+- images used by configuration: same lifetime, including its 30-day recovery period;
+- unused uploads and one-off request identifiers: 24 hours; successful sends release images unless configuration uses them;
+- technical thread traces and the author’s pseudonymized fingerprint: 30 days;
+- deleted autothreads configuration: restorable for 30 days;
+- aggregated daily statistics and monthly quota counters: 13 months;
+- aggregated totals: while the bot remains installed;
+- active or disabled sticky configuration: kept while the bot remains installed; restorable for 30 days after deletion;
+- dashboard session: valid for at most seven days after sign-in; expired sessions removed by the daily purge;
+- OAuth account without a session: deleted with its encrypted tokens after 30 days of inactivity, during the daily purge;
+- bot removal: immediate unavailability, followed by deletion after 30 days.
+
+Delayed-deletion jobs contain only the necessary Discord identifiers, a due date, and retry information. They contain no message text.
+
+A monthly counter stores only the server, UTC month boundaries, created threads, and pending reservations. It contains no message, URL, prompt, attachment, or user identifier.
+
+## Reference documents
+
+Read the [privacy policy](/en/privacy), [terms of service](/en/terms), and [subprocessor list](/en/subprocessors). Those legal documents take precedence over this practical summary.

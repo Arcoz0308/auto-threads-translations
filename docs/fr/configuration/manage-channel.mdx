@@ -1,0 +1,106 @@
+---
+title: Gérer les configurations Auto Thread
+description: Organisez plusieurs configurations, leurs priorités, leur destination, leur nommage et leurs permissions.
+---
+
+Auto Threads, AutoReact, les stickys de salon et l’envoi de messages depuis le dashboard prennent en charge les **salons textuels et d’annonces**. Les règles globales couvrent les deux types. L’import/export JSON utilise les mêmes destinations. Un fil créé depuis une annonce conserve son sticky associé. Les salons forum, médias, vocaux et de conférence ne sont pas des destinations prises en charge ; Auto Threads ne crée pas de fils imbriqués.
+
+## Ouvrir le panneau de configuration
+
+Dans Discord, exécutez la commande suivante :
+
+```text
+/config autothreads
+```
+
+L’option facultative `configuration` permet de rechercher une configuration par son nom, son salon ou son identifiant, puis de l’ouvrir directement.
+
+<Callout title="Permissions requises">
+Pour une configuration de salon, vous devez pouvoir voir le salon et disposer de **Gérer les salons**, ou bénéficier d’une délégation explicite de la commande `/config`. Pour une configuration globale, il faut être propriétaire, administrateur, disposer de **Gérer le serveur** ou bénéficier de cette délégation. Elle se règle dans **Paramètres du serveur → Intégrations → Auto Threads → /config**, pour un membre ou un rôle. Elle ne donne pas accès au dashboard, qui exige d’être propriétaire, administrateur ou de disposer de **Gérer le serveur**.
+</Callout>
+
+Le même panneau permet de [créer une configuration simple](../getting-started/first-configuration), puis de la consulter, de la mettre en pause ou de la réactiver. Pour modifier les réglages détaillés, suivez le lien direct vers le dashboard affiché dans le panneau.
+
+## Choisir une configuration
+
+1. Parcourez la liste paginée puis sélectionnez une configuration par son nom.
+2. Le panneau affiche sa destination, son filtre, son état et sa priorité.
+3. Activez ou désactivez la configuration si nécessaire. Le lien du panneau ouvre son éditeur dans le dashboard.
+
+Un même salon peut posséder plusieurs configurations. Une configuration avancée peut aussi couvrir tous les salons textuels admissibles du serveur. Auto Threads essaie toujours les configurations du salon avant les configurations globales, chacune dans son ordre de priorité. La première qui correspond crée le fil dans le salon du message ; l’unicité du message source empêche tout doublon. Modifiez l’ordre dans le dashboard. Une configuration **Tout message** sert de fallback ; placez-la en dernier dans sa portée afin qu’elle ne masque pas les suivantes. Un rejet n’est appliqué qu’après l’échec de toutes les alternatives éligibles.
+
+## Règles de nommage
+
+Une configuration possède d’une à cinq règles ordonnées. Auto Threads utilise la première dont toutes les variables sont disponibles. Une variable absente fait essayer la règle suivante ; si aucune règle ne fonctionne, le nom de l’auteur sert de repli.
+
+| Variable | Valeur |
+| --- | --- |
+| `{firstLine}` | Première ligne non vide du message |
+| `{urlTitle}` | Titre de la première URL utilisable |
+| `{domain}` | Domaine de cette URL |
+| `{mediaFilename}` | Nom du fichier média utilisable |
+| `{displayName}` | Nom d’affichage de l’auteur |
+| `{username}` | Nom d’utilisateur Discord de l’auteur |
+| `{channelName}` | Nom du salon d’origine |
+| `{categoryName}` | Nom de sa catégorie, si elle existe |
+| `{guildName}` | Nom du serveur |
+| `{channelId}` | Identifiant du salon d’origine |
+| `{messageId}` | Identifiant du message source |
+| `{date}` | Date de création du message, `YYYY-MM-DD` en UTC |
+| `{time}` | Heure de création du message en UTC |
+
+Exemple : `[{channelName}] {displayName} — {firstLine}`. Le titre final est limité à 100 caractères par Discord.
+
+Les modèles rapides **Intelligent**, **Auteur**, **Première ligne**, **Titre d’URL** et **Texte puis média** permettent d’installer plusieurs règles en un clic. L’éditeur permet ensuite de les personnaliser.
+
+Si aucune règle ne produit de nom, le nom d’affichage de l’auteur, puis son username, sert de repli.
+
+## Consulter la configuration
+
+Le panneau Discord indique le filtre, son résumé lisible, le nommage et l’état actif. Les réglages médias et de rejet se trouvent dans le dashboard, respectivement sous **Réglages avancés** et **Suppression automatique**. Les contrôles sans effet pour le filtre choisi ne sont pas affichés.
+
+## Activer ou désactiver
+
+**Désactiver** arrête immédiatement la création de nouveaux fils mais conserve tous les réglages. **Activer** remet la même configuration en service. Les destinations actives sont actuellement illimitées par défaut. Si une limite est activée, toutes les configurations globales comptent ensemble comme une destination, et chaque salon distinct compte comme une destination.
+
+## Modifier
+
+Dans le dashboard, le filtre et le nommage restent indépendants. Vous pouvez renommer la configuration, changer son filtre sans perdre les règles, modifier manuellement jusqu’à cinq règles ou appliquer un modèle rapide. Le filtre Média expose aussi les types de pièces jointes et la politique des URL dans les réglages avancés.
+
+Le dashboard **Autothreads** ouvre le builder ET/OU/NON, les regex, rôles, utilisateurs et webhooks. Il permet également d’[importer ou exporter un ruleset portable](../advanced/matching-rulesets). Ces réglages avancés sont en lecture seule dans Discord.
+
+### Configurer depuis le dashboard
+
+La création est guidée en quatre étapes : **Salon**, **Déclenchement**, **Nom du fil** et **Vérification**. Un salon précis est proposé par défaut. Sous **Réglages avancés**, choisissez **Tout le serveur** pour couvrir les salons textuels admissibles ; cette portée exige d’être propriétaire, administrateur ou de posséder Gérer le serveur. Le bot vérifie ses permissions dans le salon réel avant chaque création. Pour modifier une configuration existante, l’onglet **Configuration** rassemble les choix essentiels. Les conditions personnalisées, le nommage détaillé, les médias, les permissions, l’ordre et l’import/export sont accessibles sous **Réglages avancés**. Ouvrir le formulaire ne remplace pas les règles personnalisées existantes ; leur remplacement par un modèle simple demande confirmation.
+
+L’onglet **Suppression automatique** reste directement accessible. Choisissez **Laisser le message**, **Avertir sans supprimer** ou **Supprimer automatiquement**. La suppression concerne uniquement les messages qu’aucune configuration active locale ou globale n’accepte. Le filtre **Tous les messages** ne permet pas d’activer le rejet. La première configuration éligible au rejet fournit les réglages de suppression ; les bots et webhooks ignorés par toutes les configurations sont également exclus du rejet. Un message automatisé autorisé par une configuration peut être rejeté si ses conditions ne correspondent pas. Vérifiez l’effet sur tous les salons concernés avant d’activer le rejet d’une règle globale.
+
+Le délai de suppression du message va de 0 à 86 400 secondes. L’avertissement public a son propre délai, d’au moins 60 secondes ; laissez ce champ vide pour le conserver. Vous pouvez personnaliser l’avertissement et demander une restitution par MP à l’auteur, sans stockage du contenu par Auto Threads. Les bots et webhooks ne reçoivent pas de MP. Le message d’origine ayant créé un fil n’est pas supprimé par cette option.
+
+**Changer de salon** ou de portée dans le dashboard déplace seulement cette configuration. Auto Threads vérifie votre permission Gérer les salons pour un salon précis et Gérer le serveur pour la portée globale ; les permissions du bot sont contrôlées dans le salon réel. Une délégation explicite de `/config` s’applique aux actions disponibles dans Discord, sans ouvrir l’accès web. En cas de limite de destinations atteinte, les configurations existantes restent modifiables et continuent à fonctionner, mais un déplacement vers une nouvelle destination est refusé. Ajouter une autre configuration dans une destination déjà établie reste autorisé.
+
+Si un autre administrateur modifie la configuration pendant que votre panneau est ouvert, Auto Threads refuse l’action périmée et recharge l’état actuel.
+
+Pour les filtres qui refusent les messages non conformes, le dashboard affiche un aperçu de l’avertissement public. Les variables comme `{user}` et `{delay}` utilisent des valeurs représentatives sans rien publier dans le salon.
+
+Le sélecteur de configuration occupe toute la largeur au-dessus du formulaire. Dans les réglages avancés, faites glisser les règles de nommage ou utilisez les flèches pour modifier leur ordre : la première règle qui produit un titre est utilisée. Vous pouvez copier ou télécharger le ruleset JSON, puis coller un JSON ou ouvrir un fichier (64 Kio maximum) pour l’importer dans le brouillon. Les identifiants de rôles et d’utilisateurs configurés peuvent figurer dans le fichier ; vérifiez-le avant de le partager.
+
+## Supprimer et restaurer
+
+La suppression se fait dans le dashboard et demande une confirmation explicite. Elle désactive immédiatement cette configuration, mais conserve ses réglages et sa destination historique pendant 30 jours. Pendant ce délai, sélectionnez-la à nouveau et utilisez **Restaurer**. La restauration historique reste possible même si le serveur est au-dessus d’une future limite.
+
+Après 30 jours, la configuration est définitivement purgée et doit être recréée.
+
+## Éditeur et messages automatiques
+
+Le même éditeur Components V2 sert aux messages sticky, aux messages d’accueil des futurs fils et à la page **Envoyer un message**. Ajoutez texte, conteneurs, sections, galeries, séparateurs et boutons lien. Insérez des mentions de rôles, de salons et les emojis du serveur. Les rôles utilisent leur couleur Discord dans les suggestions et l’aperçu. Dans le champ de rédaction, les mentions apparaissent en pastilles et les emojis personnalisés en images ; leurs codes Discord sont conservés dans le JSON et le presse-papiers. Les notifications de rôles sont désactivées par défaut et s’activent explicitement.
+
+Déplacez les blocs de haut en bas avec leur poignée à gauche, à la souris ou au clavier, ou avec les flèches à droite. Le glissement emporte le bloc entier et démarre uniquement depuis la poignée. Approchez la poignée du haut ou du bas de l’écran pour faire défiler la page. Déposez un bloc dans un conteneur ou dans la zone d’ajout principale pour l’en sortir ; le menu **Déplacer vers…** permet aussi ces déplacements au clavier. Le conteneur est supprimé automatiquement si vous déplacez son dernier élément ailleurs. Après un envoi réussi, une fenêtre **Message envoyé** propose un lien vers le message Discord. Les champs de texte grandissent automatiquement avec leur contenu. Le bouton **Ajouter** ouvre une liste compacte. Sélectionnez du texte pour afficher les options de mise en forme ; tapez `@`, `#` ou `:` pour afficher les suggestions de rôles, salons ou emojis. Annulez une modification avec Cmd/Ctrl+Z et rétablissez-la avec Cmd/Ctrl+Shift+Z. La couleur d’un conteneur est facultative : saisissez une valeur hexadécimale ou choisissez-la avec le carré de couleur. Effacer le champ retire la couleur. Les erreurs indiquent le bloc concerné et comment le corriger. Les nouveaux brouillons contiennent un court texte que vous pouvez remplacer. L’aperçu utilise le nom, l’avatar et la couleur de rôle du bot ; son badge vérifié est une simulation d’aperçu.
+
+Pendant un envoi ponctuel, quitter la page demande une confirmation, même si le message initial n’a pas été modifié. Choisissez **Attendre le résultat** pour conserver le suivi de l’envoi. Si vous quittez malgré l’envoi, vérifiez le salon Discord avant de réessayer : le message peut déjà avoir été publié.
+
+L’onglet **JSON** conserve les formats classiques sans constructeur d’embed, colore le contenu et met en forme le JSON valide collé. L’aperçu tient compte du profil webhook et laisse les images externes désactivées jusqu’à votre choix de les charger.
+
+Déposez une image dans la zone prévue, ou cliquez dessus pour choisir un fichier ou une URL. La description et l’option spoiler apparaissent après sélection. Importez une image de **5 Mo maximum (5 000 000 octets)**, y compris HEIC/HEIF, AVIF ou TIFF : elle est convertie automatiquement. Pour un fichier plus grand, utilisez une URL HTTPS. Les messages d’accueil peuvent être épinglés automatiquement ; **Renommer** et **Archiver** ont chacun leur politique, désactivée, modérateurs seulement, ou auteur et modérateurs. Ces réglages concernent les futurs messages. La page d’envoi ponctuel publie via le bot ou un webhook et fournit le lien du message.
+
+Un sticky peut aussi être lié à cette configuration pour apparaître et remonter dans chacun de ses nouveaux fils. Configurez-le dans **Sticky Messages**, destination **Fils d’une configuration Auto Threads**. [Configurer les stickys dans les fils](./sticky-message).

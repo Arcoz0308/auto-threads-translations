@@ -1,0 +1,19 @@
+---
+title: Bots en webhooks
+description: Sta automatische berichten pas toe nadat je de volledige automatiseringsketen hebt gecontroleerd.
+---
+
+Berichten van andere bots en webhooks worden standaard genegeerd. Je kunt ze per configuratie afzonderlijk toestaan via het dashboard **Auto Threads**.
+
+## Risico op lussen
+
+Een lus kan ontstaan wanneer een bot een bericht plaatst, Auto Threads een thread maakt en een andere automatisering een antwoord in het oorspronkelijke kanaal plaatst. Controleer de hele keten voordat je deze optie inschakelt.
+
+## Goede werkwijzen
+
+- Beperk toegestane webhooks tot het geconfigureerde kanaal.
+- Zorg dat automatiseringen niet op berichten van Auto Threads reageren.
+- Test met fictieve inhoud voordat je het kanaal openbaar maakt.
+- Schakel de optie meteen uit als één externe handeling meerdere threads oplevert.
+
+Unieke verwerking van een bronbericht voorkomt dubbele interne verwerking, maar kan niet voorkomen dat twee afzonderlijke automatiseringen elkaar blijven beantwoorden.

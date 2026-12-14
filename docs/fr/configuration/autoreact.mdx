@@ -1,0 +1,43 @@
+---
+title: Réactions automatiques
+description: Ajoutez des emojis aux nouveaux messages qui correspondent à vos règles.
+---
+
+## Création rapide dans Discord
+
+Lancez `/config autoreact` avec un emoji et un salon pour réagir à chaque nouveau message humain de ce salon. Pour réagir lorsqu’un mot apparaît dans tout le serveur, indiquez un **mot** et un emoji sans salon. Le mot doit apparaître entier : `chat` ne correspond pas à `chaton`. La recherche ignore les majuscules et conserve les accents. Le panneau permet ensuite de consulter, de mettre en pause ou de réactiver ces configurations.
+
+Le raccourci sans salon crée une règle de portée serveur : il exige le droit de gérer le serveur ou une délégation `/config` explicite couvrant cette portée. Utilisez `/dashboard` pour les listes de mots, conditions personnalisées, plusieurs emojis et autres réglages détaillés. Une délégation Discord ne donne pas accès au site.
+
+## Configuration rapide dans le dashboard
+
+1. Ouvrez **Réactions automatiques**, puis **Créer**.
+2. Choisissez un nom et la destination : **Tous les salons** ou un salon précis. **Tous les salons** est sélectionné par défaut et couvre le serveur.
+3. Définissez les messages concernés avec des règles dédiées ou un profil de [règles de détection](/fr/docs/configuration/detection-profiles).
+4. Choisissez jusqu’à dix réactions dans leur ordre d’affichage, puis enregistrez.
+
+**Résultat attendu :** les nouveaux messages acceptés reçoivent les réactions choisies. L’interrupteur de la liste permet d’activer ou de suspendre une configuration sans ouvrir l’éditeur.
+
+## Choisir les emojis
+
+**Ouvrir le sélecteur d’emojis** affiche un menu avec recherche, catégories et emojis du serveur. Sélectionnez plusieurs emojis puis cliquez sur **Terminer**. Cliquez à nouveau sur un emoji sélectionné pour le retirer. Les emojis personnalisés s’affichent en image dans l’aperçu des réactions. La recherche accepte les noms français et anglais. Vous pouvez également coller un emoji ou un code Discord. Toutes les catégories se suivent dans une seule liste ; leurs icônes permettent de rejoindre une section. Le scroll reste dans le menu sans faire défiler la page derrière.
+
+Le menu utilise le catalogue Unicode 17 avec recherche par noms français, anglais et codes usuels (`:thumbsup:`, par exemple). Il propose les variantes standard, sans sélecteur de ton de peau. Les images Twemoji sont servies par le site ; les emojis plus récents sans image disponible utilisent le rendu de votre système. Le catalogue est chargé uniquement à l’ouverture du menu.
+
+## Permissions et portée
+
+Pour cibler un seul salon dans un détecteur partagé, ajoutez **Message dans le salon sélectionné** dans ses conditions avancées, puis choisissez le salon.
+
+Le bot doit disposer de **Voir le salon**, **Voir les anciens messages** et **Ajouter des réactions** dans chaque salon ciblé. **Tous les salons** ne couvre que les salons où le bot dispose de ces permissions. La création d’une règle globale depuis le dashboard nécessite d’être propriétaire, administrateur ou de posséder **Gérer le serveur**. Les emojis personnalisés doivent être disponibles sur le serveur et accessibles au bot.
+
+## Comportement
+
+Les réactions concernent uniquement les nouveaux messages ; les anciennes publications et les modifications de messages ne sont pas retraitées. Plusieurs configurations peuvent viser le même salon : toutes les configurations correspondantes contribuent leurs réactions, sans doublon, dans une limite globale de vingt emojis par message.
+
+Les messages rejetés par un autothread ne déclenchent ni réactions ni remontée du sticky, même si leur suppression est différée. Un message simplement ignoré par l’autothread peut toujours déclencher les autres fonctionnalités. Les messages produits par le bot ou ses webhooks ne déclenchent pas de boucle.
+
+Vous pouvez mettre une configuration en pause, la modifier, la supprimer et la restaurer pendant 30 jours. Supprimer un salon programme également la suppression des configurations AutoReact qui le ciblent directement ; les règles globales restent actives.
+
+Pour combiner les fonctionnalités, consultez [Créer un salon de suggestions](/fr/docs/advanced/suggestions-channel).
+
+Si Discord refuse une réaction avec le code `10014`, le bot vérifie auprès de Discord l’existence de cet emoji personnalisé sur le serveur. Une absence confirmée crée une alerte **Emoji supprimé** dans les notifications du dashboard, regroupée par salon. Modifiez les réactions de la règle concernée et supprimez la notification lorsque vous l’avez traitée. La règle reste active et un nouvel échec peut recréer l’alerte. Cette vérification est déclenchée uniquement après cet échec. Les autres réactions continuent leur traitement.

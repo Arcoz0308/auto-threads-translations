@@ -1,0 +1,51 @@
+---
+title: Sticky messages
+description: Maintenir un message explicatif au bas d’un salon ou des nouveaux fils Auto Threads.
+---
+
+Utilisez `/config sticky-message` pour créer rapidement un sticky texte envoyé par le bot dans un salon, consulter son état et le mettre en pause ou le réactiver. Le dashboard permet de modifier le contenu, les déclencheurs et la livraison, et de le lier aux nouveaux fils d’une configuration Auto Threads. Chaque nouveau message humain admissible publie une nouvelle copie au bas du salon, puis supprime l’ancienne. Les bots, webhooks et copies sticky sont ignorés afin d’éviter toute boucle.
+
+## Configuration rapide dans le dashboard
+
+1. Ouvrez [le dashboard](/fr/dashboard), choisissez le serveur, puis **Sticky Messages** et créez une configuration.
+2. Choisissez un salon ou les nouveaux fils d’une configuration Auto Threads.
+3. Composez le message et définissez les messages qui déclenchent sa remontée.
+4. Vérifiez le résumé et enregistrez. Pour publier immédiatement une première copie dans un salon, utilisez ensuite **Publier / republier**.
+
+**Résultat attendu :** le sticky remonte après les messages admissibles. Pour la destination liée à Auto Threads, il apparaît dans les nouveaux fils uniquement ; il n’existe pas de publication en masse dans les anciens fils.
+
+## Création rapide dans Discord
+
+Dans `/config sticky-message`, choisissez un salon, créez un sticky texte et confirmez son contenu. La configuration est créée en pause : vérifiez le résumé puis utilisez **Activer**. Le bot publie le sticky au prochain message humain admissible ; cette activation n’envoie pas de copie immédiatement. Le panneau permet de consulter, de mettre en pause ou de réactiver la configuration, y compris si elle a ensuite été personnalisée dans le dashboard. Le lien du panneau ouvre directement l’éditeur complet.
+
+Le dashboard accepte également les messages enrichis, les embeds et les Components V2 statiques. Les mentions restent visibles mais ne déclenchent pas de notification par défaut. Ne fournissez jamais une URL de webhook à un builder externe : Auto Threads importe uniquement le JSON du message.
+
+## Profil personnalisé dans le dashboard
+
+Le bot envoie le sticky par défaut. Le dashboard permet de choisir un profil webhook avec pseudo et avatar HTTPS. Le membre qui configure le sticky et Auto Threads doivent tous deux posséder `ManageWebhooks` dans ce salon. Auto Threads crée et recrée le webhook, puis conserve son identifiant et le profil configuré, jamais son token. Le bot a également besoin de **Gérer les messages** pour retirer une ancienne copie si le webhook a disparu. La permission membre **Gérer les webhooks** est aussi requise pour désactiver ou supprimer un sticky utilisant ce webhook, ou repasser à l’envoi par le bot.
+
+L’identifiant de la dernière copie reste lié à la configuration tant que la configuration existe et que la copie n’est pas retirée. Un salon inactif peut donc reprendre proprement plusieurs mois plus tard sans recherche dans son historique.
+
+## Options du dashboard
+
+La page **Sticky messages** permet de composer un message avec le constructeur visuel ou en JSON, de régler le profil webhook et d’activer ou désactiver le sticky. L’aperçu du constructeur aide à vérifier le rendu attendu ; il ne publie rien dans Discord. Enregistrez les modifications avant de publier une copie avec **Publier / republier**.
+
+Pour déplacer un sticky existant, choisissez un autre salon et vérifiez l’avertissement indiquant le salon de départ et celui d’arrivée avant de sélectionner **Enregistrer et déplacer**. Un salon possédant déjà une configuration sticky, y compris une configuration supprimée mais encore restaurable, ne peut pas être choisi. Un sticky en pause le reste après le déplacement et n’est pas publié immédiatement.
+
+Le contenu configuré, les éventuelles URL d’images et le profil personnalisé sont enregistrés afin de republier le sticky. Évitez d’y inclure des secrets ou des données personnelles inutiles. La suppression retire la copie publiée et conserve la configuration pendant 30 jours pour permettre sa restauration, avant sa purge définitive.
+
+## Règles de déclenchement
+
+Dans le dashboard, vous pouvez lier un profil de règles de détection pour ne remonter les consignes qu’après les messages correspondants. Sans profil partagé, des règles dédiées sont éditables directement dans le formulaire ; elles correspondent par défaut à tous les messages humains admissibles. Vous pouvez les transformer en détecteur partagé depuis ce même formulaire. Un message rejeté par un autothread ne la déclenche jamais. Les déclenchements rapprochés sont regroupés ; ceux d’un message supprimé pendant l’attente sont annulés.
+
+## Sticky dans les fils Auto Threads
+
+Dans le dashboard **Sticky Messages**, choisissez la destination **Fils d’une configuration Auto Threads**, puis la configuration concernée. Une seule configuration sticky peut être liée à chaque configuration Auto Threads, y compris une configuration globale. Le sticky est publié dans chaque nouveau fil créé par la configuration gagnante, après son éventuel message d’accueil. L’accueil et ses boutons restent indépendants du sticky.
+
+Les messages admissibles écrits dans ce fil remontent ensuite sa propre copie. Dans les règles de détection d’un sticky de fil, la condition **Salon** compare le salon parent, et non l’identifiant du fil. Chaque fil conserve un état indépendant, repris après redémarrage ; les messages du bot et de ses webhooks ne provoquent pas de boucle. Les fils déjà créés avant l’activation ne sont pas ajoutés rétroactivement. Un fil archivé n’est jamais rouvert pour publier le sticky ; il peut reprendre lorsqu’un membre le rouvre et écrit un message admissible.
+
+Le contenu et les règles se modifient depuis le modèle sticky. Les fils déjà associés utilisent les nouveaux réglages à leur prochaine activité. Une désactivation retire les copies accessibles et conserve les associations pour la reprise ; la suppression reste récupérable pendant 30 jours. Une copie impossible à retirer produit un avertissement de nettoyage. La suppression d’un fil retire son état technique. Le modèle compte pour une seule configuration sticky dans le quota, quel que soit le nombre de fils associés.
+
+L’envoi par bot ou par webhook est disponible. Le webhook est géré dans le salon parent et publie dans le fil ; ses permissions sont vérifiées dans le contexte réel. Pour une configuration Auto Threads globale, la gestion est réservée au propriétaire, aux administrateurs et aux membres disposant de **Gérer le serveur**. Les contrôles d’accès aux médias restent liés au salon d’origine. La cible d’un modèle lié reste fixe : créez une autre configuration sticky pour cibler un autre Auto Threads ou revenir à un salon.
+
+Il n’existe pas de bouton de publication en masse pour cette destination. Le panneau Discord affiche le modèle et renvoie au dashboard pour le gérer.

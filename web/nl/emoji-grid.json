@@ -1,0 +1,22 @@
+{
+  "server": "Serveremoji's",
+  "list": "Emojilijst",
+  "remove": "Verwijderen",
+  "add": "Toevoegen",
+  "empty": "Geen emoji's in deze categorie.",
+  "insertTitle": "Emoji invoegen",
+  "chooseTitle": "Kies je emoji's",
+  "search": "Emoji's zoeken",
+  "open": "Emojikiezer openen",
+  "close": "Emojikiezer sluiten",
+  "insertHelp": "Kies een emoji om in de tekst in te voegen.",
+  "limit": "Limiet bereikt. Verwijder een reactie om een andere toe te voegen.",
+  "selectHelp": "Selecteer meerdere emoji's en rond daarna af.",
+  "categories": "Emojicategorieën",
+  "loadingEmojis": "Emoji's laden…",
+  "loadError": "De catalogus kon niet worden geladen.",
+  "retry": "Opnieuw proberen",
+  "noResults": "Geen emoji gevonden. Probeer een ander woord of plak direct een emoji.",
+  "loading": "Laden…",
+  "done": "Klaar"
+}

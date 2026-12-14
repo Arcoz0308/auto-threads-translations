@@ -1,0 +1,117 @@
+---
+title: Importer et exporter des configurations JSON
+description: Installer des modèles avec questions, variantes et matching partagé.
+---
+
+La page **Importation / Export** du dashboard installe des configurations Auto Threads, Sticky Messages et AutoReact ensemble. Elle utilise uniquement les salons existants. Les fichiers sont limités à 64 Kio ; la requête complète, réponses comprises, doit également rester sous cette limite. Une importation crée au plus 50 configurations.
+
+## Parcours
+
+1. Choisissez un exemple du navigateur intégré, déposez un fichier JSON ou collez son contenu.
+2. Répondez aux questions et remplacez les références Discord incompatibles.
+3. Vérifiez les configurations retenues, leur matching, leur nommage et les aperçus ; décochez celles à ignorer.
+4. Créez le groupe. Les configurations sont enregistrées **en pause**, sans publier de sticky.
+
+Les droits Discord et les ressources sont revérifiés côté serveur. Un échec de création annule les configurations et profils du groupe. Les configurations existantes ne sont pas écrasées : un sticky déjà présent dans un salon constitue un conflit, même s’il est en pause ou supprimé mais encore récupérable.
+
+Activez ensuite les configurations souhaitées. L’activation vérifie les quotas ; la publication d’un sticky est une opération Discord distincte dont l’échec n’annule pas l’import.
+
+**Réutiliser ce modèle** conserve les réponses communes et efface les choix de salon, pour recommencer dans un autre salon. Chaque import crée de nouvelles configurations ; il ne met pas à jour les précédentes.
+
+Les destinations fixes par salon du JSON deviennent automatiquement des questions avec le salon actuel comme valeur par défaut lorsqu’il est accessible. Une portée globale Auto Threads reste globale à l’export et à l’import : `"channelId": null` ne crée pas de question de salon. Les rôles et emojis indisponibles demandent un remplacement. Cela permet aussi de réutiliser un export simple dans un autre salon, sans ajouter de questions manuellement.
+
+## Export simple
+
+Sélectionnez les configurations à exporter, puis copiez ou téléchargez le JSON. Le fichier contient leurs réglages et les profils partagés nécessaires, sans questions générées. Ajoutez les questions et variantes manuellement.
+
+Un export peut contenir les messages configurés, URL, regex et identifiants Discord saisis par un administrateur. Vérifiez-le avant de le partager. Les secrets, tokens webhook, messages publiés et données d’exécution sont exclus. Les médias privés `asset://` ne sont pas transférés vers un autre serveur : remplacez-les ou réimportez-les.
+
+## Structure v1
+
+Le [schéma JSON](/schemas/config-template-v1.json) décrit le format `autothreads.config-template`, version `1` :
+
+- `questions` : liste des questions, dans leur ordre d’affichage.
+- `profiles` : profils de matching nommés localement dans le fichier.
+- `blocks` : groupes de configurations fixes ou variantes.
+- `name` et `description` : présentation facultative du modèle.
+
+```json
+{
+  "format": "autothreads.config-template",
+  "version": 1,
+  "name": "Votes",
+  "questions": [
+    { "id": "salon", "type": "channel", "label": "Salon", "required": true },
+    { "id": "votes", "type": "boolean", "label": "Ajouter les votes ?", "default": true }
+  ],
+  "profiles": {},
+  "blocks": [
+    {
+      "id": "votes",
+      "select": { "$answer": "votes" },
+      "variants": {
+        "false": null,
+        "true": {
+          "autoreact": {
+            "name": "Votes",
+            "channelId": { "$answer": "salon" },
+            "emojis": ["👍", "👎"]
+          }
+        }
+      }
+    }
+  ]
+}
+```
+
+`null` comme variante signifie ne créer aucune configuration. À l’intérieur d’une configuration Auto Threads, `"channelId": null` signifie **Tout le serveur** ; omettre `channelId` n’est pas valide. Une variante remplace le bloc complet ; il n’y a pas de fusion implicite. Une variante peut inclure `autothreads`, `autoreact` et `stickyMessages`, chacun sous forme d’un objet ou d’une liste d’objets.
+
+Un bloc fixe utilise `values` au lieu de `select` et `variants`. Ajoutez `when` pour inclure ce bloc uniquement sous une condition. Ne combinez pas `values` et `select` dans le même bloc.
+
+## Questions et conditions
+
+Types : `text`, `number`, `boolean`, `select`, `multiselect`, `channel`, `role`, `user`, `emoji`, `emojiList`, `message`. Une question `user` attend l’identifiant d’un membre du serveur, y compris un bot.
+
+Propriétés facultatives : `description`, `required`, `default`, `min`, `max`, `visibleWhen`. `min` et `max` bornent un nombre, la longueur d’un texte ou le nombre d’éléments d’une liste. Les choix définissent `options: [{ "value": "simple", "label": "Simple" }]`.
+
+Une question conditionnelle doit référencer uniquement des questions placées avant elle. Cela empêche les dépendances circulaires. Une question masquée ne bloque pas le formulaire et sa réponse est ignorée. Un bloc retenu qui dépend d’une réponse absente doit être corrigé ou conditionné.
+
+Conditions disponibles :
+
+```json
+{ "question": "votes", "equals": true }
+```
+
+```json
+{ "all": [{ "question": "mode", "equals": "avance" }, { "question": "options", "includes": "sticky" }] }
+```
+
+`any` exprime OU, `not` inverse une condition, et `{ "question": "texte", "present": true }` vérifie la présence d’une réponse. Les variantes acceptent une question `select` ou `boolean` ; pour un booléen, utilisez les clés `"true"` et `"false"`.
+
+## Réponses et matching partagé
+
+`{ "$answer": "salon" }` remplace une valeur entière par une réponse, y compris dans un arbre de matching ou de nommage. Les références ne sont pas interpolées à l’intérieur de chaînes. Les variables de nommage, telles que `{displayName}`, `{channelName}`, `{categoryName}`, `{guildName}`, `{channelId}`, `{messageId}`, `{date}`, `{time}` et `{capture.numero}`, restent disponibles. Le nom de catégorie peut manquer : dans ce cas, Auto Threads essaie la règle de nommage suivante.
+
+Définissez un profil dans `profiles`, puis liez-le avec :
+
+```json
+{ "detectionProfileId": { "$profile": "suggestions" } }
+```
+
+Un profil contient `name`, `matchingDefinition` et éventuellement `allowAutomatedMessages`. Seuls les profils utilisés par les configurations sélectionnées sont créés. Sans profil, chaque configuration conserve ses règles indépendantes.
+
+## Modèles téléchargeables
+
+Les messages permanents et les accueils personnalisés des exemples utilisent Components V2 par défaut et s’ouvrent dans l’éditeur visuel.
+
+- [Suggestions](/examples/fr/suggestions-template.json) : sticky personnalisable, autothread et variantes de votes partageant un matching.
+- [Entraide et questions](/examples/fr/support-template.json) : un fil par question, accueil personnalisé, consignes et réaction facultatifs.
+- [Galerie de créations](/examples/fr/showcase-template.json) : détection d’images et vidéos, fils, réactions et message permanent facultatifs.
+
+Les regex sont évaluées avec RE2. Vous pouvez ajouter des regex et du nommage personnalisé à ces modèles. L’import ne lance aucun code et ne crée aucun salon.
+
+## Référence d’un sticky vers Auto Threads
+
+Le format accepte une destination sticky par salon ou par configuration Auto Threads. Pour la seconde, `stickyMessages.threadConfigId` porte un marqueur `$autothread` dont la valeur est la clé logique de la configuration : identifiant du bloc suivi de `:autothreads`, et de `:n` pour le n-ième élément lorsque le bloc contient plusieurs configurations. Le salon du sticky est absent ou nul. La configuration Auto Threads référencée doit faire partie de la sélection importée ; elle est créée avant le sticky, quel que soit l’ordre des blocs.
+
+À l’export, le dashboard inclut le parent sélectionné et remplace son UUID par cette référence portable. Les états par fil, messages publiés et webhooks sont exclus du fichier. Les anciens modèles de sticky ciblant un salon restent compatibles.

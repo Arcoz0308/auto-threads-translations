@@ -1,0 +1,51 @@
+---
+title: Sticky messages
+description: Keep an explanatory message at the bottom of a channel or new Auto Threads threads.
+---
+
+Use `/config sticky-message` to create a bot-sent text sticky in a channel, review its status, and pause or resume it. The dashboard edits content, triggers, and delivery and can also target new threads from an Auto Threads configuration. Every eligible human message posts a fresh copy at the bottom of the channel and then deletes the previous copy. Bots, webhooks, and sticky copies are ignored to prevent loops.
+
+## Quick setup in the dashboard
+
+1. Open [the dashboard](/en/dashboard), choose your server, then **Sticky Messages** and create a configuration.
+2. Choose a channel or new threads from an Auto Threads configuration.
+3. Compose the message and choose which messages trigger reposting.
+4. Check the summary and save. To publish a first copy immediately in a channel, then use **Publish / republish**.
+
+**Expected result:** the sticky moves to the bottom after eligible messages. With an Auto Threads destination, it appears only in new threads; there is no bulk publication in existing threads.
+
+## Quick creation in Discord
+
+In `/config sticky-message`, choose a channel, create a text sticky, and confirm its content. The configuration starts paused: review the summary, then select **Enable**. The bot publishes it after the next eligible human message; enabling it does not immediately send a copy. The panel can show, pause, or resume the configuration even if it was later customized in the dashboard. Its link opens the full editor directly.
+
+The dashboard also supports rich messages, embeds, and static Components V2. Mentions remain visible but do not send notifications by default. Never provide a webhook URL to an external builder: Auto Threads imports only the message JSON.
+
+## Custom profile in the dashboard
+
+The bot sends the sticky by default. In the dashboard you can choose webhook delivery with a custom username and HTTPS avatar. Both the configuring member and Auto Threads must have `ManageWebhooks` in that channel. Auto Threads creates and recreates the webhook, storing its identifier and configured profile, never its token. The bot also needs **Manage Messages** to remove an old copy if the webhook has disappeared. The member also needs **Manage Webhooks** to disable or delete a sticky using that webhook, or switch back to bot delivery.
+
+The latest-copy identifier remains attached to the configuration while the configuration exists and the copy has not been removed. An inactive channel can therefore resume cleanly months later without searching its history.
+
+## Dashboard options
+
+The **Sticky messages** page lets you compose a message with the visual builder or JSON, set the webhook profile, and enable or disable the sticky. The builder preview helps check the expected appearance; it does not publish anything to Discord. Save your changes before publishing a copy with **Publish / republish**.
+
+To move an existing sticky, select another channel and review the source and destination warning before choosing **Save and move**. Channels that already have a sticky configuration, including a deleted configuration that can still be restored, cannot be selected. A paused sticky stays paused after the move and is not published immediately.
+
+The configured content, any image URLs, and the custom profile are stored so the sticky can be republished. Avoid including secrets or unnecessary personal data. Deletion removes the published copy and retains the configuration for 30 days so it can be restored, before permanent purging.
+
+## Trigger rules
+
+In the dashboard, you can link detection rules to repost instructions only after matching messages. Without a shared profile, edit dedicated rules directly in the form; they default to all eligible human messages. You can promote them into a shared detector from that same form. A message rejected by an autothread never triggers it. Nearby triggers are coalesced; triggers deleted while waiting are cancelled.
+
+## Stickies in Auto Threads threads
+
+In the **Sticky Messages** dashboard, choose **Threads from an Auto Threads configuration**, then select the configuration. Each Auto Threads configuration can have one linked sticky, including a server-wide configuration. The sticky is published in every new thread created by the winning configuration, after its optional welcome message. The welcome and its management buttons remain separate.
+
+Eligible messages in the thread then move its own copy to the bottom. In a thread sticky’s detection rules, the **Channel** condition compares the parent channel rather than the thread identifier. Each thread has independent state that survives restarts; messages from the bot and its managed webhooks do not trigger loops. Threads created before activation are not adopted retroactively. An archived thread is never reopened to publish a sticky; it can resume when a member reopens it and sends an eligible message.
+
+Edit content and rules on the sticky model. Already associated threads use the new settings on their next activity. Disabling removes reachable copies while retaining associations for resuming; deletion remains recoverable for 30 days. A copy that cannot be removed produces a cleanup warning. Deleting a thread removes its technical state. The model counts as one sticky configuration for quotas, regardless of the number of associated threads.
+
+Both bot and webhook delivery are supported. The webhook is managed in the parent channel and sends into the thread; permissions are checked in the actual context. Managing a sticky for a server-wide Auto Threads configuration requires being the server owner, an administrator, or having **Manage Server**. Media access remains tied to the original channel. A linked model has a fixed target: create another sticky configuration to target a different Auto Threads configuration or return to a channel.
+
+There is no bulk-publish button for this destination. The Discord panel shows the model and links to the dashboard to manage it.

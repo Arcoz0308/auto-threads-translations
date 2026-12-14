@@ -1,0 +1,38 @@
+---
+title: Gedeelde detectieregels
+description: Hergebruik dezelfde voorwaarden voor threads, reacties en stickyberichten.
+---
+
+## Regels maken
+
+Open op het dashboard **Detectieregels** en kies **Maken**. Geef het profiel een beschrijvende naam en kies de berichten: alle berichten, tekst, links of media. **Geavanceerde voorwaarden** biedt dezelfde EN/OF/NIET-groepen, reguliere expressies, rollen en gebruikers als Auto Threads.
+
+Een profiel hoort bij één server. Het bevat geen kanaal, reacties, threadnamen of inhoud van stickyberichten. Die instellingen horen bij elke afzonderlijke configuratie.
+
+## Op woorden reageren
+
+Kies **Een woord of woordenlijst** en voer per regel een woord of uitdrukking in, of scheid ze met komma's. Eén overeenkomst volstaat. De vergelijking negeert hoofdletters en behoudt accenten. **Hele woorden vergelijken** voorkomt dat `cat` overeenkomt met `catalog`. Schakel dit uit om een deel van een woord te vinden. Je kunt maximaal 19 vermeldingen van elk 500 tekens invoeren. Deze regels zijn bruikbaar voor alle drie de functies en kunnen net als andere voorwaarden worden geïmporteerd of geëxporteerd.
+
+## Vanuit regels van een configuratie
+
+Kies in de editors voor Auto Threads, Automatische reacties of Sticky Messages **Gedeelde regels maken van deze instellingen**. De naam wordt vooraf ingevuld. **Aanmaken en selecteren** kopieert de huidige voorwaarden en het bot- en webhookbeleid, inclusief niet-opgeslagen lokale wijzigingen. Naamgeving en acties blijven bij de configuratie.
+
+De detector verschijnt meteen in de gedeelde bibliotheek. Sla de configuratie op om de koppeling te bevestigen. Als je de wijzigingen aan die configuratie annuleert, blijft de nieuwe detector beschikbaar.
+
+## Delen of kopiëren
+
+Selecteer een bestaande detector om configuraties gesynchroniseerd te houden. Bij wijzigingen aan gedeelde regels worden alle betrokken configuraties getoond. Je moet elk kanaal mogen beheren. **Gebruikt door** bevat links naar die configuraties.
+
+**Een onafhankelijke kopie gebruiken** ontkoppelt de gedeelde detector in alle drie de functies en behoudt de werkende voorwaarden en het bot- en webhookbeleid. Specifieke regels horen alleen bij die configuratie en verschijnen niet in de gedeelde bibliotheek. **Dupliceren** maakt een afzonderlijke gedeelde detector.
+
+**Nieuwe gedeelde detector maken** opent een editor binnen het huidige formulier. Sla na **Aanmaken en selecteren** de configuratie op om de koppeling te bevestigen. Nieuwe configuraties gebruiken standaard specifieke regels voor geschikte berichten van leden.
+
+Een detector kan niet worden verwijderd zolang een configuratie ernaar verwijst, ook niet wanneer die configuratie is verwijderd maar nog binnen de herstelperiode van 30 dagen valt.
+
+## Import en export
+
+**Regels importeren of exporteren** kopieert of downloadt een `autothreads.ruleset`-bestand van versie 1 met `matching`, tot 64 KiB. Parameters voor rollen en gebruikers moeten aan de doelserver worden gekoppeld. Import wijzigt alleen het concept totdat je opslaat.
+
+Naamgeving blijft specifiek voor Auto Threads en kan nog steeds vanuit de editor worden overgedragen. Algemene toestemming voor bots en webhooks is een profielinstelling die je na import afzonderlijk moet controleren. Berichten van Auto Threads blijven uitgesloten om lussen te voorkomen.
+
+De vermeldingen onder **Gebruikt door** openen rechtstreeks de bijbehorende configuratie voor threads, automatische reacties of stickyberichten. Voor het verlaten van de editor met niet-opgeslagen profielwijzigingen is bevestiging nodig.

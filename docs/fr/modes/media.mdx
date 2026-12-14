@@ -1,0 +1,29 @@
+---
+title: Mode Média
+description: Exigez une pièce jointe ou une URL autorisée indépendamment des règles de nommage.
+---
+
+## Sources acceptées
+
+Vous pouvez activer séparément les catégories suivantes :
+
+- images ;
+- vidéos ;
+- audio ;
+- autres fichiers.
+
+Images et vidéos sont sélectionnées par défaut. Au moins une catégorie de pièce jointe ou une politique URL doit rester active.
+
+## Politiques des URL
+
+- **URL désactivées** : seules les pièces jointes comptent ;
+- **URL média strictes** : accepte une extension média reconnue ou un aperçu image/vidéo déjà fourni par Discord ;
+- **Toutes les URL** : accepte tout lien HTTP ou HTTPS valide.
+
+La vérification d’une URL stricte ne contacte pas le site externe.
+
+## Nommage indépendant
+
+Le filtre Média détermine seulement si le fil est créé. Son nom utilise les mêmes règles ordonnées que les autres filtres. Le modèle rapide Média installe `{firstLine}`, `{mediaFilename}`, `{urlTitle}`, `{domain}` puis `{displayName}`.
+
+Les pièces jointes sont classées depuis leur type MIME, avec l’extension du nom de fichier comme repli. Leur contenu n’est jamais téléchargé ni analysé.

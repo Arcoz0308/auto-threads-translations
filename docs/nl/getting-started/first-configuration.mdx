@@ -1,0 +1,43 @@
+---
+title: Automatische Discord-threads configureren
+description: Kies een Discord-kanaal, filter geschikte berichten en stel naamgevingsregels voor automatische threads in.
+---
+
+## Configureren via het dashboard
+
+1. Open het [dashboard](/nl/dashboard), kies je server en vervolgens **Auto Threads**.
+2. Maak een configuratie aan en kies het kanaal.
+3. Bepaal **welke berichten een thread openen** en **hoe de thread wordt genoemd**. Het filter bepaalt of een bericht wordt geaccepteerd. De naamgevingsregels vormen de titel van de geaccepteerde thread.
+4. Controleer de samenvatting en maak de configuratie aan. Wijzigingen worden pas toegepast nadat je ze opslaat.
+
+Open een configuratie vanuit de lijst om deze te bewerken. Met de schakelaar in de lijst kun je haar activeren of pauzeren zonder de editor te openen. Tabbladen bewaren je concept. Als je de pagina verlaat met niet-opgeslagen wijzigingen, kun je in een bevestiging kiezen om door te gaan met bewerken.
+
+## Configureren via Discord
+
+### Snel aanmaken vanuit het paneel
+
+Voer deze opdracht uit in Discord:
+
+```text
+/config autothreads
+```
+
+Met dit paneel kun je een eenvoudige configuratie maken, bestaande configuraties bekijken en ze pauzeren of hervatten. Open voor aangepaste voorwaarden of naamgeving het dashboard via de link in het paneel of met `/dashboard`.
+
+### Een kanaal configureren
+
+1. Start het snel aanmaken en kies het tekstkanaal.
+2. Kies een aanmaakprofiel: **Elk bericht**, **Niet-lege tekst**, **URL** of **Media**.
+3. Controleer de samenvatting en bevestig het aanmaken. Daarna kun je voorwaarden, naamgeving en de volgorde van alternatieven op het dashboard aanpassen.
+
+Je kunt meerdere alternatieven voor hetzelfde kanaal maken. Hun prioriteit beheer je op het dashboard.
+
+<Callout title="Actieve kanalen tijdens de bèta">
+Het aantal actieve kanalen is momenteel standaard onbeperkt. Dit beleid kan veranderen: Auto Threads garandeert niet dat gratis toegang onbeperkt blijft. Een toekomstige limiet wordt aangekondigd en gedocumenteerd voordat deze ingaat.
+</Callout>
+
+Een toekomstige limiet telt afzonderlijke bestemmingen, geen configuraties. Een specifiek kanaal telt als één bestemming. Eén of meer serverbrede configuraties tellen samen als één bestemming. Bestaande bestemmingen blijven werken en bewerkbaar. Alleen een nieuwe bestemming of een verplaatsing kan worden geblokkeerd.
+
+Verstuur een passend bericht in het kanaal. De bot maakt een openbare thread en plaatst een kort bericht dat aangeeft welk filter is gebruikt.
+
+Kies **Hele server** bij de geavanceerde instellingen op het dashboard om één configuratie op alle geschikte tekstkanalen van de server toe te passen. Hiervoor moet je eigenaar zijn of de machtiging **Beheerder** of **Server beheren** hebben. Configuraties voor specifieke kanalen krijgen altijd voorrang.

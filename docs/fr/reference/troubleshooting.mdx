@@ -1,0 +1,43 @@
+---
+title: Dépannage
+description: Identifiez les causes les plus fréquentes lorsqu’un fil ou une configuration ne fonctionne pas.
+---
+
+## Aucun fil n’est créé
+
+1. Vérifiez qu’au moins une configuration du salon ou du serveur est activée dans `/config autothreads`.
+2. Confirmez que le message respecte une configuration du salon ou, à défaut, une configuration globale. Dans chaque portée, les priorités déterminent l’ordre.
+3. Contrôlez les [permissions du bot](../getting-started/permissions).
+4. Utilisez `/bot-info` pour consulter l’état des services.
+
+Les intents sont gérés par l’exploitant d’Auto Threads, pas par les administrateurs de serveurs. Si les permissions sont correctes et que le problème persiste, transmettez l’état fourni par `/bot-info` à l’exploitant.
+
+## Permissions manquantes
+
+Contrôlez les permissions propres au salon, pas seulement celles du rôle au niveau du serveur. Pour la suppression des rejets, ajoutez **Gérer les messages**.
+
+## Limite de salons atteinte
+
+La limite porte sur les destinations distinctes. Chaque salon précis compte pour une destination ; toutes les configurations globales du serveur comptent ensemble pour une seule destination. Les destinations existantes continuent à fonctionner et leurs configurations restent modifiables. Pour libérer une place, désactivez ou supprimez toutes les configurations actives d’une destination ; ajoutez ensuite la nouvelle portée. Une alternative dans une destination déjà établie et une restauration historique restent permises.
+
+## Limite mensuelle de fils atteinte
+
+Le message source reste intact et Auto Threads publie au maximum une notice par salon et par jour. Le panneau indique la consommation et la date de remise à zéro UTC. Attendez le premier jour du mois à `00:00 UTC` ou utilisez un accès qui lève ce quota.
+
+## Le domaine remplace le titre d’une page
+
+Le site distant peut refuser la requête, répondre trop lentement, dépasser la taille autorisée ou ne pas fournir de HTML exploitable. Le repli vers le domaine est alors le comportement attendu.
+
+## Le panneau a été rechargé
+
+Un autre administrateur a probablement modifié la configuration. Auto Threads rejette les actions périmées pour éviter d’écraser l’état récent ; recommencez depuis le panneau actualisé.
+
+## Un message privé n’arrive pas
+
+L’auteur peut avoir fermé ses messages privés. La suppression configurée reste indépendante et continue normalement.
+
+## Retirer une notification du dashboard
+
+Dans la cloche **Notifications**, choisissez **Supprimer la notification** puis confirmez. Cette action est disponible aussi pour les **Échecs Discord** qui ne peuvent pas être revérifiés. Elle retire le diagnostic pour tout le serveur, sans corriger les permissions ni relancer l’action échouée. Un nouvel échec fera apparaître une nouvelle notification.
+
+Vous devez conserver les droits de gestion du serveur et du salon concerné. Les permissions d’exécution du bot ne sont pas nécessaires pour retirer le diagnostic. Si une nouvelle occurrence est signalée pendant l’opération, actualisez la liste avant de réessayer : cette nouvelle occurrence est conservée.

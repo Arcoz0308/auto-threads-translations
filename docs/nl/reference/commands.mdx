@@ -1,0 +1,20 @@
+---
+title: Opdrachtenoverzicht
+description: Bekijk alle openbare opdrachten en waar je ze kunt gebruiken.
+---
+
+| Opdracht | Doel | Machtiging van het lid |
+| --- | --- | --- |
+| `/help` | Snel aan de slag, opdrachten en dashboardlink | — |
+| `/dashboard` | Open het dashboard van deze server | —; de website controleert de toegang na het aanmelden |
+| `/ping` | Controleer vertraging en beschikbaarheid van de bot | Geen beheerdersmachtiging |
+| `/bot-info` | Toon statistieken, servicestatus en technische versies | Geen beheerdersmachtiging |
+| `/config server` | Kies de servertaal | Beheermachtigingen of delegatie voor `/config` |
+| `/config autothreads` | Maak een configuratie met een instelling, bekijk, pauzeer of hervat haar | Beheermachtigingen of delegatie voor `/config` |
+| `/config autoreact` | Maak een eenvoudige reactie voor één kanaal of een woord op de hele server en beheer de status | Beheermachtigingen of delegatie voor `/config`; serverbrede toegang voor een woord zonder kanaal |
+| `/config sticky-message` | Maak een stickybericht met tekst van de bot in een kanaal en beheer de status | Beheermachtigingen of delegatie voor `/config` |
+| `/thread rename` | Hernoem een thread van Auto Threads | Afhankelijk van het kanaalbeleid |
+
+Knoppen, keuzelijsten en formulieren gebruiken dezelfde controles als de oorspronkelijke opdracht. Een oud paneel kan een later ingetrokken machtiging dus niet omzeilen.
+
+Voor het maken of beheren van een configuratie voor de **Hele server**, inclusief een woordreactie zonder kanaal, moet je eigenaar zijn of de machtiging **Beheerder** of **Server beheren** hebben. Een expliciete delegatie aan een lid of rol voor `/config` kan ook toegang geven tot instellingen die in Discord beschikbaar zijn. Voor een specifiek kanaal zijn **Kanaal bekijken** en **Kanalen beheren** nodig, of **Kanaal bekijken** met een expliciete delegatie voor `/config`. Deze delegatie geeft geen toegang tot het dashboard. De website controleert na het aanmelden haar eigen machtigingen. Zie [machtigingen](../getting-started/permissions) voor controles op het dashboard en voor webhooks.

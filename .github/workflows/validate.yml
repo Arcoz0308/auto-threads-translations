@@ -1,0 +1,28 @@
+name: Validate translations
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/validate.mjs
+      - name: Check translation progress table
+        run: node scripts/progress.mjs --warn
+      - name: Compile documentation MDX
+        run: |
+          mdx_dir="${RUNNER_TEMP}/locales-mdx"
+          npm install --prefix "$mdx_dir" --ignore-scripts --no-save --package-lock=false @mdx-js/mdx@3.1.1
+          cp scripts/check-mdx.mjs "$mdx_dir/check-mdx.mjs"
+          cp -R docs "$mdx_dir/docs"
+          node "$mdx_dir/check-mdx.mjs" "$mdx_dir/docs"

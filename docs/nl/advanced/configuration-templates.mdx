@@ -1,0 +1,117 @@
+---
+title: JSON-configuraties importeren en exporteren
+description: Installeer sjablonen met vragen, varianten en gedeelde vergelijkingsregels.
+---
+
+Op de dashboardpagina **Importeren / Exporteren** kun je configuraties voor Auto Threads, Sticky Messages en AutoReact samen installeren, uitsluitend met bestaande kanalen. Bestanden mogen maximaal 64 KiB groot zijn. Het volledige verzoek, inclusief antwoorden, moet ook binnen die limiet passen. Eén import maakt maximaal 50 configuraties aan.
+
+## Werkwijze
+
+1. Kies een ingebouwd voorbeeld, sleep een JSON-bestand naar het venster of plak de inhoud.
+2. Beantwoord de vragen en vervang Discord-verwijzingen die niet passen.
+3. Controleer de geselecteerde configuraties, vergelijkingsregels, naamgeving en berichtvoorbeelden. Vink onderdelen uit die je wilt overslaan.
+4. Maak de groep aan. Configuraties worden **gepauzeerd** opgeslagen, zonder een stickybericht te publiceren.
+
+De server controleert Discord-machtigingen en bronnen opnieuw. Als het aanmaken mislukt, worden de profielen en configuraties van de hele groep teruggedraaid. Bestaande configuraties worden nooit overschreven. Een kanaal met een bestaand stickybericht geeft ook een conflict als dat bericht is gepauzeerd of na verwijdering nog herstelbaar is.
+
+Activeer daarna de gewenste configuraties. Bij activering worden quota gecontroleerd. Het publiceren van een stickybericht is een afzonderlijke Discord-handeling. Een mislukte publicatie draait de import niet terug.
+
+**Dit sjabloon opnieuw gebruiken** behoudt algemene antwoorden en wist de kanaalkeuzes zodat je het in een ander kanaal kunt installeren. Elke import maakt nieuwe configuraties en werkt eerdere configuraties niet bij.
+
+Vaste kanaalbestemmingen in JSON worden automatisch vragen. Als het huidige kanaal toegankelijk is, wordt het als standaard gebruikt. Een serverbreed Auto Threads-bereik blijft bij export en import serverbreed. `"channelId": null` maakt geen kanaalvraag. Niet-beschikbare rollen en emoji's moeten worden vervangen. Zo kun je ook een eenvoudige export in een ander kanaal gebruiken zonder zelf vragen toe te voegen.
+
+## Eenvoudige export
+
+Selecteer configuraties en kopieer of download JSON. Het bestand bevat hun instellingen en vereiste gedeelde profielen, zonder automatisch gemaakte vragen. Voeg vragen en varianten handmatig toe.
+
+Een export kan geconfigureerde berichten, URL's, regexen en Discord-ID's bevatten die een beheerder heeft opgegeven. Controleer het bestand vóór delen. Geheimen, webhooktokens, ID's van gepubliceerde berichten en uitvoeringsgegevens worden uitgesloten. Privémedia met `asset://` worden niet naar een andere server overgebracht. Vervang ze of upload ze opnieuw.
+
+## Structuur van versie 1
+
+Het [JSON-schema](/schemas/config-template-v1.json) beschrijft `autothreads.config-template`, versie `1`:
+
+- `questions`: vragen in weergavevolgorde.
+- `profiles`: vergelijkingsprofielen met identificaties die alleen binnen het bestand gelden.
+- `blocks`: vaste configuratiegroepen of varianten.
+- Optionele `name` en `description`: presentatie van het sjabloon.
+
+```json
+{
+  "format": "autothreads.config-template",
+  "version": 1,
+  "name": "Stemmen",
+  "questions": [
+    { "id": "channel", "type": "channel", "label": "Kanaal", "required": true },
+    { "id": "votes", "type": "boolean", "label": "Stemmen toevoegen?", "default": true }
+  ],
+  "profiles": {},
+  "blocks": [
+    {
+      "id": "votes",
+      "select": { "$answer": "votes" },
+      "variants": {
+        "false": null,
+        "true": {
+          "autoreact": {
+            "name": "Stemmen",
+            "channelId": { "$answer": "channel" },
+            "emojis": ["👍", "👎"]
+          }
+        }
+      }
+    }
+  ]
+}
+```
+
+Een variant met `null` maakt geen configuratie aan. Binnen een Auto Threads-configuratie betekent `"channelId": null` **Hele server**. `channelId` weglaten is ongeldig. Een variant vervangt het hele blok zonder impliciete samenvoeging. Elke variant kan `autothreads`, `autoreact` en `stickyMessages` bevatten, als object of als lijst van objecten.
+
+Een vast blok gebruikt `values` in plaats van `select` en `variants`. Voeg `when` toe om het voorwaardelijk op te nemen. Een blok kan `values` en `select` niet combineren.
+
+## Vragen en voorwaarden
+
+Typen: `text`, `number`, `boolean`, `select`, `multiselect`, `channel`, `role`, `user`, `emoji`, `emojiList`, `message`. Een `user`-vraag vraagt de ID van een serverlid, ook als dat een bot is.
+
+Optionele eigenschappen: `description`, `required`, `default`, `min`, `max`, `visibleWhen`. `min` en `max` begrenzen een getal, tekstlengte of lijstlengte. Keuzes definiëren `options: [{ "value": "simple", "label": "Eenvoudig" }]`.
+
+Voorwaardelijke zichtbaarheid mag alleen naar eerdere vragen verwijzen om cycli te voorkomen. Verborgen vragen blokkeren het formulier niet en hun antwoorden worden genegeerd. Een geselecteerd blok dat afhankelijk is van een ontbrekend antwoord moet worden gecorrigeerd of een voorwaarde krijgen.
+
+Beschikbare voorwaarden:
+
+```json
+{ "question": "votes", "equals": true }
+```
+
+```json
+{ "all": [{ "question": "mode", "equals": "advanced" }, { "question": "options", "includes": "sticky" }] }
+```
+
+`any` betekent OF, `not` keert een voorwaarde om en `{ "question": "text", "present": true }` controleert of er een antwoord is. Varianten accepteren een `select`- of `boolean`-vraag. Booleaanse varianten gebruiken de sleutels `"true"` en `"false"`.
+
+## Antwoorden en gedeelde vergelijkingsregels
+
+`{ "$answer": "channel" }` vervangt een volledige waarde door een antwoord, ook binnen vergelijkings- of naamgevingsbomen. Verwijzingen worden niet binnen tekstwaarden ingevuld. Naamgevingsvariabelen zoals `{displayName}`, `{channelName}`, `{categoryName}`, `{guildName}`, `{channelId}`, `{messageId}`, `{date}`, `{time}` en `{capture.number}` blijven beschikbaar. Als een categorienaam ontbreekt, probeert Auto Threads de volgende naamgevingsregel.
+
+Definieer een profiel in `profiles` en koppel het met:
+
+```json
+{ "detectionProfileId": { "$profile": "suggestions" } }
+```
+
+Een profiel bevat `name`, `matchingDefinition` en optioneel `allowAutomatedMessages`. Alleen profielen die geselecteerde configuraties gebruiken, worden gemaakt. Zonder profiel houdt elke configuratie onafhankelijke regels.
+
+## Downloadbare voorbeelden
+
+Voorbeelden van stickyberichten en aangepaste welkomstberichten in threads gebruiken standaard Components V2 en openen in de visuele editor.
+
+- [Suggesties](/examples/nl/suggestions-template.json): een aangepast stickybericht, automatische threads en stemvarianten met gedeelde vergelijkingsregels.
+- [Hulp en vragen](/examples/nl/support-template.json): één thread per vraag, een aangepast welkom, optionele richtlijnen en een vriendelijke reactie.
+- [Creatieve bijdragen](/examples/nl/showcase-template.json): vergelijking van afbeeldingen en video's, threads, optionele reacties en een stickybericht.
+
+Regexen gebruiken RE2. Je kunt regexen en aangepaste naamgeving aan deze sjablonen toevoegen. Imports voeren geen code uit en maken geen kanalen aan.
+
+## Vanuit een stickybericht verwijzen naar Auto Threads
+
+Het formaat ondersteunt een stickybericht voor een kanaal of een Auto Threads-configuratie. Voor die laatste bevat `stickyMessages.threadConfigId` een `$autothread`-markering met de logische configuratiesleutel: de blokidentificatie gevolgd door `:autothreads`, en door `:n` voor het n-de item wanneer een blok meerdere configuraties bevat. Het sticky-kanaal ontbreekt of is null. De betrokken Auto Threads-configuratie moet deel uitmaken van de importselectie. Ze wordt vóór het stickybericht gemaakt, ongeacht de blokvolgorde.
+
+Bij export neemt het dashboard de geselecteerde bovenliggende configuratie op en vervangt haar UUID door de overdraagbare verwijzing. Status per thread, gepubliceerde berichten en webhooks blijven uitgesloten. Bestaande sjablonen voor stickyberichten in kanalen blijven compatibel.

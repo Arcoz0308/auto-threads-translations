@@ -1,0 +1,274 @@
+{
+  "accessibility": {
+    "homeLink": "Auto Threads — Accueil",
+    "languageNavigation": "Choix de la langue",
+    "legalNavigation": "Ressources et informations légales",
+    "mainNavigation": "Navigation principale",
+    "mobileNavigation": "Navigation mobile",
+    "skipToContent": "Aller au contenu principal"
+  },
+  "brand": "Auto Threads",
+  "seo": {
+    "homeTitle": "Fils Discord automatiques",
+    "imageAlt": "Auto Threads — Fils Discord automatiques",
+    "imageTagline": "Des fils Discord automatiques.\nDes discussions organisées."
+  },
+  "guides": {
+    "title": "Configurez les fils automatiques de votre serveur Discord",
+    "description": "Installez le bot, vérifiez les permissions des salons et choisissez vos filtres de messages et noms de fils.",
+    "install": "Installer Auto Threads",
+    "permissions": "Vérifier les permissions Discord",
+    "configuration": "Créer votre première configuration",
+    "troubleshooting": "Résoudre les problèmes de création de fils",
+    "readGuide": "Lire le guide"
+  },
+  "dashboard": {
+    "configurationImport": {
+      "wizard": {
+        "messageInvalid": "Corrigez le message avant de continuer.",
+        "messageBusy": "Attendez la fin de l’import du média.",
+        "linkedThreadRequired": "Sélectionnez aussi la configuration Auto Threads liée à chaque sticky de fil.",
+        "autothreadThreads": "Fils Auto Threads",
+        "allTextChannels": "Tous les salons textuels et d’annonces",
+        "rateLimited": "Trop de tentatives. Réessayez plus tard.",
+        "maxSelected": "Sélectionnez au maximum 50 configurations.",
+        "stepsLabel": "Étapes",
+        "cancel": "Annuler",
+        "replace": "Remplacer",
+        "features": {
+          "autothreads": "Fils",
+          "autoreact": "Réactions",
+          "stickyMessages": "Messages épinglés"
+        },
+        "title": "Importer ou exporter des configurations",
+        "intro": "Utilisez un modèle JSON pour configurer plusieurs automatisations. Vérifiez chaque configuration avant sa création.",
+        "steps": [
+          "Importer",
+          "Questions",
+          "Vérifier",
+          "Créer"
+        ],
+        "upload": "Coller ou importer un modèle",
+        "questions": "Répondre aux questions du modèle",
+        "review": "Vérifier les configurations",
+        "create": "Créer les configurations",
+        "next": "Continuer",
+        "back": "Retour",
+        "required": "Cette réponse est obligatoire.",
+        "invalid": "Le modèle ou les réponses sont invalides. Vérifiez les champs et réessayez.",
+        "select": "Sélectionner…",
+        "none": "Aucune configuration pour cette sélection.",
+        "choose": "Choisissez les configurations à créer",
+        "preview": "Aperçu du message",
+        "submit": "Créer les configurations sélectionnées",
+        "creating": "Création…",
+        "success": "Configurations créées",
+        "again": "Réutiliser ce modèle",
+        "againHelp": "Les réponses communes sont conservées. Les salons sont effacés pour choisir de nouvelles destinations.",
+        "export": "Exporter des configurations existantes",
+        "exportHelp": "Sélectionnez des configurations, puis téléchargez ou copiez un modèle JSON. L’export contient seulement les éléments choisis et leurs profils de détection liés.",
+        "download": "Télécharger le JSON",
+        "copy": "Copier le JSON",
+        "copied": "JSON copié",
+        "error": "Création impossible. Vérifiez vos réponses et réessayez.",
+        "large": "Taille maximale du modèle : 64 Kio.",
+        "noSelected": "Sélectionnez au moins une configuration.",
+        "noQuestions": "Ce modèle ne contient aucune question.",
+        "created": "Ouvrir la configuration",
+        "selection": "Sélectionnée pour l’import",
+        "notSelected": "Ignorer cette configuration",
+        "paused": "Les nouvelles configurations sont enregistrées en pause. Vérifiez-les, puis activez-les une par une.",
+        "activate": "Activer",
+        "activating": "Activation…",
+        "active": "Active",
+        "activateError": "Activation impossible pour cette configuration.",
+        "publish": "Ouvrez l’éditeur du message épinglé pour le publier après l’activation.",
+        "settings": "Tous les paramètres",
+        "profiles": "Profils de détection partagés",
+        "exportMissing": "Certains profils de détection liés étaient indisponibles. Ces exports utilisent les règles effectives de chaque configuration séparément.",
+        "leave": "Quitter cet import ?",
+        "exportError": "Impossible de préparer l’export."
+      },
+      "examples": {
+        "heading": "Commencer avec un exemple",
+        "description": "Choisissez un modèle prêt à l’emploi, puis adaptez ses réponses à ce serveur.",
+        "search": "Rechercher un exemple",
+        "choose": "Utiliser cet exemple",
+        "loading": "Chargement de l’exemple…",
+        "noResults": "Aucun exemple ne correspond à votre recherche.",
+        "overwrite": "Remplacer votre brouillon JSON actuel par cet exemple ?",
+        "unavailable": "Impossible de charger cet exemple. Réessayez.",
+        "oldBot": "Ce bot doit être mis à jour ou redémarré avant de pouvoir importer des configurations. Demandez au propriétaire du serveur de le mettre à jour, puis réessayez.",
+        "orUpload": "Ou importer votre JSON",
+        "uploadHelp": "Collez un modèle, choisissez un fichier JSON ou déposez-le ci-dessous. Rien n’est créé avant la dernière étape."
+      },
+      "drop": {
+        "prompt": "Déposez un fichier JSON ici",
+        "browse": "Ou choisissez un fichier avec Entrée",
+        "type": "Sélectionnez un seul fichier .json.",
+        "multiple": "Sélectionnez un seul fichier JSON."
+      },
+      "catalog": {
+        "suggestions": {
+          "title": "Boîte à idées",
+          "description": "Transformez les idées en fils, ajoutez des réactions de vote et gardez les consignes visibles."
+        },
+        "support": {
+          "title": "Entraide / questions",
+          "description": "Créez un fil par question avec un accueil personnalisable et des consignes facultatives."
+        },
+        "showcase": {
+          "title": "Galerie de créations",
+          "description": "Ouvrez un fil pour chaque création et laissez la communauté réagir."
+        }
+      }
+    },
+    "accessibility": {
+      "closeMenu": "Fermer le menu du dashboard",
+      "openMenu": "Ouvrir le menu du dashboard",
+      "serverNavigation": "Choix du serveur",
+      "settingsNavigation": "Navigation des paramètres du serveur",
+      "dashboardMenu": "Menu du dashboard",
+      "userNavigation": "Menu du compte"
+    },
+    "auth": {
+      "description": "Connectez votre compte Discord pour gérer les serveurs où vous disposez de la permission Gérer le serveur.",
+      "expired": "Votre session Discord a expiré. Reconnectez-vous pour continuer.",
+      "failed": "La connexion Discord n’a pas abouti. Vous pouvez réessayer en toute sécurité.",
+      "signIn": "Continuer avec Discord",
+      "title": "Connexion au dashboard"
+    },
+    "comingSoon": "Bientôt disponible.",
+    "errors": {
+      "back": "Retour aux serveurs",
+      "discordUnavailableDescription": "Discord limite temporairement la lecture de vos serveurs. Patientez quelques secondes, puis réessayez.",
+      "discordUnavailableTitle": "Discord est temporairement indisponible",
+      "forbiddenDescription": "Vous ne disposez pas de la permission Gérer le serveur, ou ce serveur n’est plus accessible.",
+      "forbiddenTitle": "Accès refusé",
+      "installButton": "Ajouter Auto Threads",
+      "installDescription": "Installez Auto Threads sur ce serveur avant d’accéder à ses statistiques et paramètres.",
+      "installTitle": "Auto Threads n’est pas installé",
+      "rateLimitedDescription": "Trop de pages ont été chargées en peu de temps. Patientez une minute avant de réessayer.",
+      "rateLimitedTitle": "Dashboard temporairement limité"
+    },
+    "general": {
+      "description": "Gérez les préférences globales de {server}.",
+      "failed": "La modification n’a pas pu être enregistrée.",
+      "languageHelp": "Utilisée par les réponses et les interfaces Discord d’Auto Threads.",
+      "languageLabel": "Langue",
+      "languageTitle": "Langue du serveur",
+      "rateLimited": "Trop de modifications. Réessayez dans un instant.",
+      "reset": "Réinitialiser",
+      "save": "Enregistrer",
+      "saved": "La langue du serveur a été enregistrée.",
+      "section": "Préférences du serveur",
+      "title": "Paramètres généraux",
+      "unsaved": "Attention, vos modifications ne sont pas enregistrées."
+    },
+    "navigation": {
+      "autothreads": "Auto Threads",
+      "general": "Paramètres généraux",
+      "menu": "Vue d’ensemble",
+      "section": "Paramètres",
+      "stickyMessages": "Sticky Messages",
+      "detectionProfiles": "Règles de détection",
+      "autoreact": "Réactions automatiques",
+      "configurationImport": "Importation / Export",
+      "sendMessage": "Envoyer un message"
+    },
+    "overview": {
+      "activeConfigurations": "Configurations actives",
+      "activeStickyMessages": "Sticky messages",
+      "botInstalled": "Bot installé",
+      "failedLast30Days": "Échecs sur 30 jours",
+      "information": "Informations du serveur",
+      "language": "Langue",
+      "lastActivity": "Dernière activité",
+      "members": "Membres estimés",
+      "never": "Aucune",
+      "no": "Non",
+      "subtitle": "Vue d’ensemble du serveur",
+      "threadsCreated": "Fils créés",
+      "threadsLast30Days": "Fils sur les 30 derniers jours",
+      "yes": "Oui"
+    },
+    "selector": {
+      "add": "Ajouter le bot",
+      "description": "Choisissez un serveur Discord que vous êtes autorisé à gérer.",
+      "empty": "Aucun serveur administrable n’est disponible avec ce compte.",
+      "installed": "Ouvrir le dashboard",
+      "open": "Changer de serveur",
+      "title": "Vos serveurs"
+    },
+    "user": {
+      "signOut": "Se déconnecter"
+    }
+  },
+  "draft": "Brouillon — ce document doit être complété et validé avant le lancement public.",
+  "footer": {
+    "support": "Serveur de support",
+    "topggVote": "Voter sur top.gg",
+    "documentation": "Documentation",
+    "privacy": "Confidentialité",
+    "subprocessors": "Sous-traitants",
+    "terms": "Conditions"
+  },
+  "features": {
+    "title": "Trois façons de garder vos salons organisés",
+    "description": "Choisissez une destination, définissez quels messages déclenchent l’action, puis vérifiez le résultat attendu.",
+    "threads": {
+      "title": "Fils automatiques",
+      "description": "Ouvrez un fil pour chaque message accepté et choisissez comment le nommer."
+    },
+    "reactions": {
+      "title": "Réactions automatiques",
+      "description": "Ajoutez les emojis choisis aux nouveaux messages qui correspondent à vos règles."
+    },
+    "sticky": {
+      "title": "Sticky Messages",
+      "description": "Gardez vos consignes visibles au bas d’un salon ou dans les nouveaux fils Auto Threads."
+    }
+  },
+  "hero": {
+    "cta": "Ajouter à Discord",
+    "dashboardCta": "Ouvrir le dashboard",
+    "description": "Créez automatiquement des fils Discord dans vos salons textuels et d’annonces. Choisissez quels messages ouvrent un fil et comment le nommer.",
+    "title": "Vos discussions, automatiquement bien rangées."
+  },
+  "legal": {
+    "englishFallback": "Ce document est disponible en anglais.",
+    "effectiveDate": "Entrée en vigueur",
+    "labelSeparator": " : ",
+    "version": "Version"
+  },
+  "modes": {
+    "alternatives": "Deux choix distincts : quels messages ouvrent un fil, puis comment son titre est composé. Voici trois exemples de configuration.",
+    "author": {
+      "description": "Acceptez chaque discussion, puis utilisez le nom de l’auteur comme première règle ou comme repli.",
+      "title": "Nom de l’auteur"
+    },
+    "media": {
+      "description": "Le fil exige une pièce jointe ou une URL autorisée et choisit son titre depuis le texte, le média ou l’auteur.",
+      "title": "Média"
+    },
+    "separator": "ou",
+    "title": "Filtrez les messages, puis choisissez le titre",
+    "url": {
+      "description": "Exigez un lien, puis nommez le fil avec le titre de la page, le domaine, le texte ou l’auteur.",
+      "title": "Titre du lien"
+    }
+  },
+  "navigation": {
+    "close": "Fermer le menu",
+    "dashboard": "Dashboard",
+    "documentation": "Documentation",
+    "functioning": "Fonctionnement",
+    "home": "Accueil",
+    "menu": "Ouvrir le menu",
+    "privacy": "Confidentialité"
+  },
+  "stats": {
+    "servers": "serveurs",
+    "threadsCreated": "fils créés"
+  }
+}

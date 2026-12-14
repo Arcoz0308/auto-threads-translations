@@ -1,0 +1,52 @@
+---
+title: Vereiste machtigingen
+description: Geef beheerders en de bot alleen de machtigingen die ze nodig hebben.
+---
+
+## Toegang tot opdrachten en panelen
+
+Leden kunnen standaard configuraties beheren in kanalen die zij kunnen **Bekijken** en **Beheren**. De eigenaar en leden met **Beheerder** of **Server beheren** kunnen ook het bereik **Hele server** en de servertaal beheren. Alleen **Server beheren** geeft geen toegang tot configuraties in privékanalen of kanalen die het lid niet mag beheren.
+
+Een beheerder kan beheer delegeren via **Serverinstellingen → Integraties → Auto Threads → /config** door een lid of rol expliciet voor die opdracht toe te staan. Zo kan iemand zichtbare kanalen configureren zonder **Kanalen beheren**, plus globale instellingen die in Discord beschikbaar zijn. Algemene toestemming voor de applicatie, `@everyone` of een kanaal is geen beheerdersdelegatie.
+
+Beperkingen voor leden, rollen en kanalen in Discord worden bij elke opdracht, knop en elk formulier opnieuw gecontroleerd. Instellingen specifiek voor `/config` vervangen applicatie-instellingen voor hetzelfde doel. Andere beperkingen blijven gelden. Het intrekken van een delegatie of rol trekt ook toegang tot bestaande panelen in. Kan de huidige bevoegdheid niet worden gecontroleerd, dan wordt de handeling geweigerd en kun je het opnieuw proberen. Zonder standaardbeperking in Discord kan `/config` zichtbaar zijn in de opdrachtenlijst, ook voor leden die geen configuraties mogen beheren.
+
+Een kanaalbeperking voor een opdracht bepaalt waar het paneel kan worden gebruikt. Geconfigureerde kanalen moeten voor het lid altijd zichtbaar zijn. Lijsten en paginering verbergen configuraties buiten diens toegang. Voor gebruik of verwijdering van een webhook is daarnaast **Webhooks beheren** nodig in de betreffende kanalen, ook voor gedelegeerden.
+
+## Botmachtigingen per handeling
+
+| Handeling | Vereiste machtigingen |
+| --- | --- |
+| Een thread maken van een nieuw bericht | **Kanaal bekijken**, **Openbare threads maken** |
+| Een welkomstbericht of stickybericht in een thread sturen | **Kanaal bekijken**, **Berichten in threads versturen** voor verzending door de bot |
+| Een melding of bericht in een kanaal sturen | **Kanaal bekijken**, **Berichten versturen** voor verzending door de bot |
+| Een beheerde webhook gebruiken | **Kanaal bekijken**, **Webhooks beheren** |
+| Embeds of geïmporteerde media als bot versturen | **Links insluiten** voor embeds; **Bestanden bijvoegen** voor uploads |
+| Een welkomstbericht vastmaken | **Berichten vastmaken** |
+| Een afgewezen bericht van een lid verwijderen | **Berichten beheren** |
+| Automatische reacties toevoegen | **Kanaal bekijken**, **Berichtgeschiedenis lezen**, **Reacties toevoegen** |
+| Het activerende bericht van een stickybericht controleren | **Berichtgeschiedenis lezen** in het kanaal of de thread |
+
+Machtigingen worden in het werkelijke kanaal gecontroleerd voor lokale en globale configuraties. **Threads beheren** is niet nodig om een thread te maken of een door de bot gemaakte thread te hernoemen of archiveren. Toegang voor auteur en moderator volgt nog steeds het ingestelde beleid.
+
+Ontbrekende machtigingen voor welkom, vastmaken, webhooks of reacties verhinderen het maken van een thread niet. Als verwijderen niet mogelijk is, blijft het bericht staan en belooft de standaardmelding geen verwijdering. Voor het verwijderen van eigen botberichten of het gebruiken van een webhooktoken is **Berichten beheren** niet nodig. Die machtiging kan wel nodig zijn om een oude webhookkopie op te ruimen die anders niet bereikbaar is.
+
+## Dashboard en automatiseringen stoppen
+
+Voor het dashboard moet je eigenaar zijn of **Beheerder** of **Server beheren** hebben. Het dashboard controleert afzonderlijk **Kanaal bekijken** en **Kanalen beheren** voor lokale configuraties, en **Server beheren** voor globale configuraties. Een Discord-delegatie voor `/config` geeft geen toegang tot het dashboard.
+
+Een bevoegde beheerder kan een automatisering uitschakelen of verwijderen, ook als de bot zijn uitvoeringsmachtigingen heeft verloren. Opruimen van Discord-kopieën wordt afzonderlijk geprobeerd. Als dit mislukt, moet je ze mogelijk handmatig verwijderen. De kanaal- en webhookmachtigingen van de gebruiker worden nog steeds gecontroleerd.
+
+## Intent voor berichtinhoud
+
+De bot heeft de bevoorrechte intent **Message Content** nodig om tekst, links en bijlagen van nieuwe berichten te onderzoeken. De beheerder van Auto Threads schakelt deze in het Discord Developer Portal in. Serverbeheerders beheren intents niet.
+
+<Callout type="warn" title="Controleer machtigingen per kanaal">
+Een rol kan een machtiging op serverniveau toestaan terwijl een kanaaloverride deze weigert. Controleer altijd de uitzonderingen van het kanaal dat je configureert.
+</Callout>
+
+## Een fout begrijpen en machtigingen opnieuw controleren
+
+De knop **Incidenten** in `/config` en het meldingencentrum op het dashboard tonen recente fouten per kanaal en handeling, inclusief het aantal voorvallen en de datum van de laatste fout. Bekende vereiste machtigingen worden expliciet genoemd. Als Discord te weinig informatie levert om de oorzaak te bepalen, blijft de diagnose onzeker.
+
+**Machtigingen opnieuw controleren** bekijkt de huidige toegang van de bot en beheerder. **Machtigingen hersteld** gaat alleen over toegang: eerdere verwijderingen en verzendingen worden niet opnieuw uitgevoerd. Als Discord niet beschikbaar is, blijft het incident ongewijzigd. Incidenten verlopen 30 dagen na het laatste voorval en bevatten geen berichtinhoud.

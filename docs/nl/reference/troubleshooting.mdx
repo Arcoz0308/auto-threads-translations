@@ -1,0 +1,43 @@
+---
+title: Problemen oplossen
+description: Vind veelvoorkomende oorzaken als een thread of configuratie niet werkt.
+---
+
+## Er wordt geen thread gemaakt
+
+1. Controleer of in `/config autothreads` minstens één configuratie voor een kanaal of de hele server is ingeschakeld.
+2. Controleer of het bericht overeenkomt met een kanaalconfiguratie of, als geen daarvan overeenkomt, met een serverbrede configuratie. De prioriteit bepaalt de volgorde binnen elk bereik.
+3. Controleer de [machtigingen van de bot](../getting-started/permissions).
+4. Gebruik `/bot-info` om de servicestatus te bekijken.
+
+De beheerder van Auto Threads regelt de gateway-intents, niet de serverbeheerders. Zijn de machtigingen juist en blijft het probleem bestaan, stuur dan de status uit `/bot-info` naar de beheerder van Auto Threads.
+
+## Ontbrekende machtigingen
+
+Controleer de machtigingen per kanaal en niet alleen de rol op serverniveau. Voeg **Berichten beheren** toe wanneer verwijdering van ongeldige berichten is ingeschakeld.
+
+## Limiet voor actieve kanalen bereikt
+
+De limiet telt afzonderlijke bestemmingen. Elk specifiek kanaal telt als één bestemming. Alle serverbrede configuraties tellen samen als één bestemming. Bestaande bestemmingen blijven werken en hun configuraties blijven bewerkbaar. Schakel voor een vrije plaats alle actieve configuraties van één bestemming uit of verwijder ze. Voeg daarna het nieuwe bereik toe. Een alternatief binnen een bestaande bestemming en het herstellen van een oude configuratie blijven toegestaan.
+
+## Maandelijkse threadlimiet bereikt
+
+Het bronbericht blijft onaangeroerd en Auto Threads plaatst maximaal één melding per kanaal per dag. Het paneel toont het gebruik en de resetdatum in UTC. Wacht tot de eerste dag van de maand om `00:00 UTC` of gebruik toegang zonder dit quotum.
+
+## Een domein vervangt de paginatitel
+
+De externe website kan het verzoek weigeren, te traag reageren, de groottelimiet overschrijden of geen bruikbare HTML teruggeven. In die gevallen wordt de domeinnaam gebruikt.
+
+## Het paneel is opnieuw geladen
+
+Waarschijnlijk heeft een andere beheerder de configuratie gewijzigd. Auto Threads weigert verouderde handelingen om recente wijzigingen niet te overschrijven. Ga verder vanuit het vernieuwde paneel.
+
+## Een privébericht ontbreekt
+
+De auteur kan privéberichten hebben uitgeschakeld. Geconfigureerde verwijdering staat hier los van en gaat gewoon door.
+
+## Een dashboardmelding verwijderen
+
+Kies **Melding verwijderen** bij het belpictogram **Meldingen** en bevestig. Dit werkt ook voor **Discord-fouten** die niet opnieuw gecontroleerd kunnen worden. De diagnose verdwijnt voor de hele server, maar de machtigingen worden niet hersteld en de mislukte handeling wordt niet opnieuw geprobeerd. Een nieuwe fout maakt een nieuwe melding.
+
+Je moet beheermachtigingen voor de server en het betrokken kanaal behouden. De bot heeft geen uitvoeringsmachtigingen nodig om de diagnose te verwijderen. Meldt zich tijdens de handeling een nieuw voorval, vernieuw de lijst dan voordat je het opnieuw probeert. Het nieuwe voorval blijft bewaard.

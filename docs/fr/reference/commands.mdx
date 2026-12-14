@@ -1,0 +1,20 @@
+---
+title: Référence des commandes
+description: Retrouvez les commandes publiques disponibles et leur contexte d’utilisation.
+---
+
+| Commande | Utilisation | Permission membre |
+| --- | --- | --- |
+| `/help` | Parcours rapide, commandes et lien vers le dashboard | — |
+| `/dashboard` | Ouvrir le dashboard du serveur | — ; le site vérifie les droits après connexion |
+| `/ping` | Vérifier la latence et la disponibilité du bot | Aucune permission administrative |
+| `/bot-info` | Afficher les statistiques, l’état des services et les versions techniques | Aucune permission administrative |
+| `/config server` | Choisir la langue du serveur | Gestion ou délégation `/config` |
+| `/config autothreads` | Créer une configuration par preset, consulter, mettre en pause ou réactiver | Gestion ou délégation `/config` |
+| `/config autoreact` | Créer une réaction simple dans un salon ou pour un mot dans tout le serveur, puis gérer son état | Gestion ou délégation `/config` ; portée serveur autorisée pour le mot sans salon |
+| `/config sticky-message` | Créer un sticky texte envoyé par le bot dans un salon, puis gérer son état | Gestion ou délégation `/config` |
+| `/thread rename` | Renommer un fil créé par Auto Threads | Selon la politique du salon |
+
+Les boutons, sélecteurs et modales d’un panneau appliquent les mêmes contrôles que la commande initiale. Un panneau ancien ne permet donc pas de contourner une permission retirée entre-temps.
+
+La création et la gestion d’une configuration **Tout le serveur**, notamment une réaction « mot + emoji » sans salon, exigent d’être propriétaire du serveur, de disposer de **Administrateur** ou de **Gérer le serveur**. Une délégation explicite d’un membre ou rôle sur `/config` peut également donner accès aux réglages disponibles dans Discord. La configuration d’un salon précis exige de pouvoir le voir et le gérer, ou de pouvoir le voir avec une délégation `/config`. Cette délégation ne donne pas accès au dashboard : celui-ci exige ses propres droits après connexion. Consultez les [permissions](../getting-started/permissions) pour les contrôles du dashboard et des webhooks.

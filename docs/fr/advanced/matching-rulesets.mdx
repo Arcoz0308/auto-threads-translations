@@ -1,0 +1,67 @@
+---
+title: Matching avancé et rulesets portables
+description: Combinez ET, OU, NON, regex, rôles, utilisateurs et webhooks, puis importez ou exportez ces règles.
+---
+
+## Ouvrir le builder
+
+Dans le dashboard, ouvrez **Autothreads**, sélectionnez une configuration puis la section **Conditions du message**. Les filtres Tout message, Texte, URL et Média restent des raccourcis : choisir un raccourci remplace l’arbre courant par sa condition équivalente. Discord conserve les presets et le cycle de vie simple, mais l’édition avancée se fait uniquement dans le dashboard.
+
+Un arbre contient au maximum 20 conditions ou groupes sur 4 niveaux. Un groupe **ET** exige tous ses enfants ; un groupe **OU** en exige au moins un. **NON** inverse une condition ou un groupe. Les configurations d’un salon sont évaluées avant celles du serveur, avec des alternatives ordonnées dans chaque portée : la première correspondance gagne. La condition **Salon** peut limiter une règle globale à certains salons.
+
+Le builder ajoute les conditions courantes à la racine. L’import JSON permet d’écrire des groupes imbriqués plus élaborés, par exemple un rôle précis ET soit un préfixe de ticket, soit un webhook reconnu.
+
+## Contenu des messages
+
+Les conditions Texte et les regex ciblant le contenu lisent le texte principal, les textes des embeds (auteur, titre, description, noms et valeurs des champs, pied de page) et les blocs Text Display des Components V2, y compris dans les sections et conteneurs. Ces parties sont réunies par des sauts de ligne dans l’ordre d’affichage. Un message explicitement transféré inclut aussi le texte de son instantané ; une réponse n’inclut pas le message auquel elle répond.
+
+Auto Threads, AutoReact et Sticky Messages utilisent ce même texte, ainsi que le nommage basé sur le contenu et les URL écrites dans ce texte. Les URL d’images et d’avatars, les destinations de boutons, les identifiants de composants et les métadonnées de fichiers sont exclus. Les bots et webhooks doivent toujours être autorisés par les règles ; ce contenu enrichi ne les active pas automatiquement. Le format des imports et exports JSON reste identique.
+
+## Regex accessibles
+
+Une condition regex choisit explicitement sa cible : contenu, username auteur, nom d’affichage ou username webhook. Les modes **contient**, **égal à**, **commence par**, **finit par** et **mot entier** échappent le texte automatiquement et ignorent la casse par défaut.
+
+Le mode **Avancé** utilise RE2 en Unicode, avec options de casse et de lignes multiples. Les lookahead, lookbehind et backreferences ne sont pas disponibles. Un motif invalide est refusé avant enregistrement.
+
+<Callout title="Les noms de webhooks ne sont pas une identité">
+Un username de webhook peut changer, être partagé ou être imité par un autre webhook. Utilisez ce filtre pour orienter une automatisation, jamais pour accorder une permission ou protéger une action sensible. Préférez le mode **égal à** lorsque le nom attendu est fixe.
+</Callout>
+
+Les bots et webhooks restent bloqués par défaut. Une condition utilisateur visant précisément un bot, ou une condition positive sur le username d’un webhook, l’autorise seulement lorsque cette branche de l’arbre réussit. Cette exception est indiquée dans le panneau.
+
+## Nommage par captures
+
+Dans **Nom du fil**, ajoutez une règle de nommage regex. La règle inspecte le contenu ou une identité et construit le titre avec des captures numérotées ou nommées :
+
+```text
+Expression : ticket-(?<numero>\d+)
+Nom : Ticket {capture.numero} · {displayName}
+```
+
+Les règles simples et regex partagent la même liste de cinq replis. Une regex sans correspondance ou avec une capture absente passe à la règle suivante. Le repli final reste nom d’affichage, username, puis `Discussion`.
+
+## Importer et exporter
+
+Vous pouvez exporter `matching` et `naming` dans un bundle `autothreads.ruleset` version 1. L’éditeur expert accepte jusqu’à 64 Kio de JSON, résout les paramètres demandés dans le navigateur puis remplace uniquement les sections présentes dans le brouillon. Rien n’est enregistré avant le bouton **Enregistrer**.
+
+Les exports normaux conservent les IDs Discord. Pour un modèle portable, remplacez une référence littérale par un paramètre :
+
+```json
+{
+  "$schema": "https://autothreads.arcoz.dev/schemas/ruleset-v1.json",
+  "format": "autothreads.ruleset",
+  "version": 1,
+  "parameters": {
+    "moderatorRole": { "type": "discord-role", "description": "Rôle autorisé" }
+  },
+  "matching": {
+    "root": {
+      "type": "condition",
+      "condition": "ROLE",
+      "reference": { "kind": "parameter", "name": "moderatorRole" }
+    }
+  }
+}
+```
+
+Auto Threads bloque les paramètres non résolus et les IDs absents du serveur. Le [JSON Schema public](https://autothreads.arcoz.dev/schemas/ruleset-v1.json) permet à AutoReact ou à un autre outil de valider le même fichier sans dépendre de Discord ou de Prisma.

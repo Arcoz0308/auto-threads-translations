@@ -1,0 +1,608 @@
+{
+  "commandMetadata": {
+    "dashboard": "Open het dashboard om je server te configureren",
+    "autoReactWord": "Woord of zin waarop in elk kanaal wordt gereageerd",
+    "autoReactEmoji": "Kies een emoji voor je snelle reactie",
+    "autoReactChannel": "Beperk je snelle reactie tot dit kanaal",
+    "setup": "Stel een automatische thread in voor je server",
+    "setupChannel": "Tekst- of aankondigingskanaal om in te stellen",
+    "stickyMessage": "Beheer je Sticky Messages in tekst- en aankondigingskanalen",
+    "stickyChannel": "Tekst- of aankondigingskanaal om in te stellen of vooraf te selecteren",
+    "config": "Configureer Auto Threads voor je server",
+    "configServer": "Configureer Auto Threads voor deze server",
+    "configAutothread": "Beheer je automatische threadconfiguraties",
+    "configAutoReact": "Bekijk reacties of maak een automatische reactie",
+    "configAutothreadChoice": "Kies de te openen configuratie",
+    "thread": "Beheer je huidige Auto Threads-thread",
+    "threadRename": "Hernoem je huidige Auto Threads-thread",
+    "threadRenameName": "Nieuwe naam voor je thread",
+    "botInfo": "Toon statistieken en info over Auto Threads",
+    "ping": "Laat zien hoe snel de bot reageert",
+    "help": "Ontdek wat Auto Threads doet en bezoek de site"
+  },
+  "installerWelcome": {
+    "title": "Bedankt dat je Auto Threads aan **{{- guild}}** hebt toegevoegd! 🧵",
+    "intro": "Stel automatische threads, reacties en Sticky Messages in via het dashboard van je server.",
+    "steps": "Gebruik voor een snelle setup in Discord /config autothreads, /config autoreact of /config sticky-message. Geavanceerde regels en berichtopmaak vind je in het dashboard.",
+    "dashboard": "Configureer mijn server",
+    "documentation": "Documentatie",
+    "privacy": "Privacy"
+  },
+  "autocomplete": {
+    "configurationCount": "{{count}} configuratie(s)",
+    "configured": "geconfigureerd",
+    "notConfigured": "niet geconfigureerd"
+  },
+  "ping": {
+    "title": "🏓 Pong!",
+    "latency": "Latentie: `{{ms}}ms`",
+    "refresh": "Vernieuwen"
+  },
+  "help": {
+    "title": "Auto Threads",
+    "intro": "Configureer je server via het dashboard of maak een eenvoudige automatisering met /config.",
+    "commands": "Opdrachten",
+    "management": "Beheer",
+    "website": "Website en handleidingen",
+    "dashboard": "Serverdashboard"
+  },
+  "autoReactQuick": {
+    "customTrigger": "Aangepaste voorwaarden (zie dashboard).",
+    "edit": "Bewerken in dashboard",
+    "panelTitle": "Automatische reacties",
+    "panelIntro": "Pauzeer of hervat hier een reactie. Maak er een met /config autoreact en een emoji plus een kanaal of woord. Bewerk de details in het dashboard: {{url}}",
+    "pause": "Pauzeren",
+    "resume": "Hervatten",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "noSimple": "Er zijn nog geen toegankelijke reacties geconfigureerd.",
+    "name": "Snelle reactie",
+    "invalid": "Kies een emoji en daarnaast een woord of een kanaal. Het woord mag maximaal 500 tekens lang zijn en de emoji moet geldig zijn.",
+    "confirmTitle": "Bevestig deze automatische reactie",
+    "confirmDescription": "Reageer met {{emoji}} op {{trigger}} in {{channel}}. Alleen menselijke berichten worden meegenomen.\nHet dashboard is beschikbaar voor gedetailleerdere regels.",
+    "allChannels": "alle kanalen",
+    "wordTrigger": "berichten die het hele woord “{{word}}” bevatten (hoofdletterongevoelig)",
+    "anyMessage": "elk bericht",
+    "confirm": "Aanmaken en activeren",
+    "expired": "Deze configuratie is verlopen. Voer /config autoreact opnieuw uit.",
+    "created": "De automatische reactie is actief. Gebruik het dashboard om het aan te passen.",
+    "failed": "De reactie kon niet worden aangemaakt. Controleer je machtigingen en probeer het opnieuw.",
+    "overview": "Beheer reacties in het dashboard: {{url}}\nSnelle setup: voer /config autoreact uit met een emoji en kanaal, of emoji en woord voor elk kanaal."
+  },
+  "botInfo": {
+    "title": "Informatie over Auto Threads",
+    "intro": "Botstatistieken en technische status.",
+    "links": {
+      "title": "Handige links",
+      "website": "Website en documentatie",
+      "dashboard": "Serverdashboard",
+      "support": "Supportserver",
+      "topggVote": "Stem op top.gg"
+    },
+    "stats": {
+      "title": "Botstatistieken",
+      "guilds": "- Discord-servers: `{{value}}`",
+      "visibleMembers": "- Geschatte leden (niet exact): `{{value}}`",
+      "threadsCreated": "- Totaal aangemaakte threads: `{{value}}`",
+      "uptime": "- Bedrijfstijd: `{{duration}}`",
+      "gatewayLatency": "- Discord-latentie: `{{ms}} ms`"
+    },
+    "services": {
+      "title": "Servicestatus",
+      "website": "- Website: {{status}}",
+      "database": "- Database: {{status}}"
+    },
+    "status": {
+      "up": "🟢 operationeel",
+      "down": "🔴 niet beschikbaar"
+    },
+    "stack": {
+      "title": "Technische stack"
+    }
+  },
+  "guildDeparture": {
+    "notification": "Server verlaten · ongeveer {{value}} leden",
+    "smallNotification": "Server verlaten · minder dan 10 leden",
+    "unknownNotification": "Server verlaten · aantal leden onbekend"
+  },
+  "guildArrival": {
+    "unavailable": "niet beschikbaar",
+    "small": "minder dan 10",
+    "notification": "Nieuwe server · ongeveer {{value}} leden",
+    "smallNotification": "Nieuwe server · minder dan 10 leden",
+    "unknownNotification": "Nieuwe server · aantal leden niet beschikbaar"
+  },
+  "privacy": {
+    "urlRequired": "{{- user}}, dit kanaal vereist een HTTP(S)-URL. Je bericht wordt {{delay}} verwijderd.",
+    "urlRequiredKept": "{{- user}}, dit kanaal vereist een HTTP(S)-URL. Je bericht is niet verwijderd.",
+    "mediaRequired": "{{- user}}, dit kanaal vereist toegestane media. Je bericht wordt {{delay}} verwijderd.",
+    "mediaRequiredKept": "{{- user}}, dit kanaal vereist toegestane media. Je bericht is niet verwijderd.",
+    "textRequired": "{{- user}}, dit kanaal vereist tekst. Je bericht wordt {{delay}} verwijderd.",
+    "textRequiredKept": "{{- user}}, dit kanaal vereist een bericht met tekst. Je bericht is niet verwijderd.",
+    "dmFailure": "⚠️ Ik kon de inhoud niet terugsturen in een direct bericht.",
+    "dmIntroUrl": "Je bericht in **{{- guild}}** · **#{{- channel}}** heeft geen thread gemaakt omdat een HTTP(S)-URL vereist is. Hier is de inhoud:",
+    "dmIntroMedia": "Je bericht in **{{- guild}}** · **#{{- channel}}** heeft geen thread gemaakt omdat toegestane media vereist zijn. Dit was de inhoud:",
+    "dmIntroText": "Je bericht in **{{- guild}}** · **#{{- channel}}** heeft geen thread gemaakt omdat tekst vereist is. Hier is de inhoud:",
+    "dmAttachments": "Bijlagen:",
+    "emptyContent": "*(Bericht zonder tekst)*",
+    "delay": {
+      "immediately": "onmiddellijk",
+      "never": "nooit",
+      "hours_one": "in {{count}} uur",
+      "hours_other": "in {{count}} uur",
+      "minutes_one": "in {{count}} minuut",
+      "minutes_other": "in {{count}} minuten",
+      "seconds_one": "in {{count}} seconde",
+      "seconds_other": "in {{count}} seconden"
+    }
+  },
+  "threads": {
+    "welcome": "Deze thread is automatisch gemaakt met het filter **{{matcher}}**.",
+    "urlFallback": "⚠️ De paginatitel kon niet worden opgehaald. Daarom is de domeinnaam gebruikt.",
+    "quotaReached": "⚠️ Deze server heeft zijn maandelijkse threadlimiet bereikt. Het bericht is niet gewijzigd. Een beheerder kan in {{cmdConfigAutothreads}} zien wanneer de limiet wordt gereset.",
+    "matchers": {
+      "ANY": "elk bericht",
+      "TEXT": "tekst",
+      "URL": "URL",
+      "MEDIA": "media",
+      "CUSTOM": "geavanceerde matching"
+    }
+  },
+  "threadRename": {
+    "button": "Hernoemen",
+    "success": "De thread is hernoemd naar **{{name}}**.",
+    "modal": {
+      "title": "Thread hernoemen",
+      "description": "Kies een duidelijke naam die de discussie beschrijft. Discord staat maximaal 100 tekens toe.",
+      "name": "Nieuwe naam",
+      "nameDescription": "Spaties en Unicode-tekens blijven behouden. Regeleinden worden verwijderd."
+    },
+    "errors": {
+      "threadOnly": "Deze actie moet binnen een thread worden uitgevoerd.",
+      "forbidden": "Je mag deze thread niet hernoemen via Auto Threads.",
+      "invalidName": "De voorgestelde naam is leeg of ongeldig."
+    }
+  },
+  "threadArchive": {
+    "button": "Archiveren",
+    "success": "Deze thread is gearchiveerd.",
+    "errors": {
+      "threadOnly": "Deze actie kan alleen binnen een thread worden uitgevoerd.",
+      "forbidden": "Je hebt geen toestemming om deze thread via Auto Threads te archiveren."
+    }
+  },
+  "sticky": {
+    "quickTitle": "Een eenvoudig stickybericht maken",
+    "quickContent": "Tekst die in het kanaal getoond moet worden",
+    "quickCreated": "Het stickybericht is gepauzeerd opgeslagen. Controleer dit overzicht en kies Inschakelen om te beginnen. Het bericht wordt geplaatst na het volgende overeenkomende bericht.",
+    "quickDashboardOnly": "Bewerk inhoud, levering, profielen en herstel via het dashboard.",
+    "threadTarget": "Threads van {{name}}",
+    "threadTargetUnknown": "Auto Threads-configuratie",
+    "threadManageOnDashboard": "Beheer stickyberichten in threads via het dashboard: {{url}}",
+    "title": "Sticky Messages",
+    "intro": "Houd een uitlegbericht zichtbaar onderaan een tekst- of aankondigingskanaal. Berichten van mensen verplaatsen het naar beneden; bots en webhooks worden genegeerd.",
+    "empty": "Er is nog geen stickybericht geconfigureerd.",
+    "more": "…en nog {{count}} configuratie(s).",
+    "selectPrompt": "Kies een tekst- of aankondigingskanaal om het stickybericht te maken of te beheren.",
+    "notConfigured": "Dit kanaal heeft nog geen stickybericht.",
+    "deleted": "Dit stickybericht is verwijderd en kan nog 30 dagen worden hersteld.",
+    "channelPlaceholder": "Kies een tekst- of aankondigingskanaal",
+    "summary": "Ingeschakeld: **{{enabled}}** · Levering: **{{delivery}}** · Formaat: **{{format}}**",
+    "contentTitle": "Inhoud",
+    "contentHelp": "Open de editor en gebruik precies één bron: Markdown-tekst, geplakte JSON of één JSON-bestand. Bronnen combineren is niet toegestaan. Vermeldingen en meldingen zijn altijd uitgeschakeld.",
+    "buildersHelp": "**Optionele visuele editors:** gebruik [Discohook](https://discohook.app/) voor klassieke embeds of [DWEEB](https://dweeb.faizo.net/) voor statische Components V2. Exporteer de JSON en plak of upload die via **Inhoud bewerken**. Geef deze diensten nooit een webhook-URL.",
+    "deliveryTitle": "Leveringsmethode",
+    "deliveryHelp": "Kies of Auto Threads of een door Auto Threads beheerde webhook het bericht plaatst. Er wordt geen webhook-token opgeslagen.",
+    "profileTitle": "Webhookprofiel",
+    "profileHelp": "Pas de naam en avatar aan die de beheerde webhook toont. Dit geldt alleen wanneer je berichten via een webhook plaatst.",
+    "profileStatus": "Huidige naam: **{{username}}** · Avatar: **{{avatar}}**",
+    "lifecycleTitle": "Levenscyclus",
+    "lifecycleHelp": "Uitschakelen verwijdert de huidige kopie. Een verwijderde configuratie kan nog 30 dagen worden hersteld.",
+    "deleteConfirm": "Het stickybericht voor {{- channel}} verwijderen? De configuratie kan nog 30 dagen worden hersteld.",
+    "delivery": {
+      "BOT": "Auto Threads-bot",
+      "WEBHOOK": "beheerde webhook"
+    },
+    "formats": {
+      "TEXT": "gewone tekst",
+      "JSON": "JSON"
+    },
+    "values": {
+      "yes": "ja",
+      "no": "nee",
+      "defaultWebhookName": "Auto Threads",
+      "defaultAvatar": "standaard",
+      "customAvatar": "aangepast"
+    },
+    "actions": {
+      "create": "Stickybericht maken",
+      "editContent": "Inhoud bewerken",
+      "preview": "Berichtvoorbeeld",
+      "send": "Bericht verzenden",
+      "useBot": "Bot gebruiken",
+      "useWebhook": "Webhook gebruiken",
+      "profile": "Webhookprofiel",
+      "enable": "Inschakelen",
+      "disable": "Uitschakelen",
+      "delete": "Verwijderen",
+      "restore": "Herstellen",
+      "confirmDelete": "Verwijdering bevestigen",
+      "cancel": "Annuleren"
+    },
+    "sent": "Het stickybericht is verzonden.",
+    "cleanupWarning": "Sommige Discord-kopieën konden niet worden verwijderd. De configuratie is opgeslagen; controleer deze berichten handmatig.",
+    "changesSaved": "De configuratie van het stickybericht is bijgewerkt.",
+    "contentModal": {
+      "title": "Inhoud van het stickybericht",
+      "instructions": "Kies precies één invoer: Markdown, geplakte JSON of een JSON-bestand. Laat de andere twee leeg.",
+      "textLabel": "Markdown-tekst (optioneel)",
+      "textDescription": "Maximaal 2.000 tekens. Laat leeg bij gebruik van JSON.",
+      "jsonLabel": "Plak JSON (optioneel)",
+      "jsonDescription": "Klassieke embeds of statische Components V2, maximaal 4.000 tekens.",
+      "fileLabel": "JSON-bestand (optioneel)",
+      "fileDescription": "Klassieke embeds of statische Components V2, maximaal 64 KiB."
+    },
+    "profileModal": {
+      "title": "Webhookprofiel voor stickyberichten",
+      "username": "Aangepaste gebruikersnaam",
+      "usernameDescription": "Optioneel, maximaal 80 tekens.",
+      "avatar": "HTTPS-avatar-URL",
+      "avatarDescription": "Optionele URL van een openbare afbeelding via HTTPS."
+    },
+    "errors": {
+      "contentChoice": "Gebruik precies één bron: Markdown-tekst, geplakte JSON of één JSON-bestand.",
+      "payload": "De payload is ongeldig, niet ondersteund of groter dan 64 KiB.",
+      "profile": "De gebruikersnaam van de webhook of de HTTPS-URL van de avatar is ongeldig.",
+      "permissions": "Auto Threads mist de vereiste machtigingen voor deze leveringsmodus.",
+      "manageChannels": "Je hebt in dit kanaal de machtiging Kanalen beheren nodig om het stickybericht in te stellen.",
+      "manageWebhooks": "Je hebt in dit kanaal de machtiging Webhooks beheren nodig om berichten via een webhook te plaatsen.",
+      "channel": "Dit tekst- of aankondigingskanaal is niet beschikbaar.",
+      "limit": "Deze server heeft de limiet voor kanalen met stickyberichten bereikt.",
+      "generic": "De configuratie van het stickybericht kon niet worden gewijzigd."
+    }
+  },
+  "incidents": {
+    "title": "Incidenten met machtigingen",
+    "description": "Recente fouten in kanalen die je kunt bekijken. Opnieuw controleren verifieert de huidige machtigingen van de bot en voert eerdere acties niet opnieuw uit.",
+    "open": "Incidenten bekijken",
+    "empty": "Geen recente incidenten in kanalen die je kunt bekijken.",
+    "resolved": "Machtigingen hersteld",
+    "deleteNotReplayed": "Het betreffende bericht is niet automatisch verwijderd. De machtigingscontrole probeert die verwijdering niet opnieuw.",
+    "back": "Terug naar configuraties",
+    "recheck": "Opnieuw controleren",
+    "ready": "De vereiste machtigingen zijn nu aanwezig. Het incident is opgelost; de eerdere actie is niet herhaald.",
+    "stillMissing": "De bot mist nog steeds: {{permissions}}.",
+    "unavailable": "De controle is niet beschikbaar of de precieze oorzaak is onbekend. Probeer het later opnieuw.",
+    "required": "Vereiste machtigingen: {{permissions}}",
+    "permissions": {
+      "ViewChannel": "Kanaal bekijken",
+      "ManageMessages": "Berichten beheren",
+      "CreatePublicThreads": "Openbare threads maken",
+      "SendMessages": "Berichten versturen",
+      "SendMessagesInThreads": "Berichten in threads versturen",
+      "EmbedLinks": "Links insluiten",
+      "AttachFiles": "Bestanden bijvoegen",
+      "ReadMessageHistory": "Berichtgeschiedenis lezen",
+      "AddReactions": "Reacties toevoegen",
+      "PinMessages": "Berichten vastmaken",
+      "ManageWebhooks": "Webhooks beheren",
+      "MentionEveryone": "@everyone, @here en alle rollen vermelden"
+    },
+    "lastSeen": "{{count}} keer gezien · laatst: {{date}} UTC",
+    "actions": {
+      "CREATE_THREAD": "Thread maken",
+      "DELETE_MESSAGE": "Bericht verwijderen",
+      "SEND_MESSAGE": "Bericht versturen",
+      "ADD_REACTION": "Reactie toevoegen",
+      "PIN_MESSAGE": "Bericht vastmaken",
+      "MANAGE_WEBHOOK": "Webhook beheren"
+    },
+    "codes": {
+      "MISSING_PERMISSIONS": "Ontbrekende machtigingen",
+      "DISCORD_FAILURE": "Discord-fout; exacte oorzaak moet worden gecontroleerd",
+      "EMOJI_DELETED": "Aangepaste emoji verwijderd van de server"
+    }
+  },
+  "config": {
+    "quickCreate": "Maak een eenvoudige Auto Threads-regel",
+    "quickDashboardOnly": "Pas naamgeving, voorwaarden, prioriteit, reikwijdte en verwijdering aan in het dashboard.",
+    "globalScope": "Alle kanalen",
+    "scopeHelp": "Geavanceerd: een algemene regel geldt voor alle geschikte tekst- en aankondigingskanalen. Kanaalregels worden eerst uitgevoerd. Algemene regels tellen samen als één kanaal voor de quota. Een algemene afwijzing kan al deze kanalen treffen.",
+    "title": "Auto Threads-configuratie",
+    "dashboardLink": "[Open deze pagina op de website]({{url}})",
+    "intro": "Selecteer een tekst- of aankondigingskanaal en pas vervolgens het gedrag aan.",
+    "server": {
+      "title": "Serverconfiguratie",
+      "intro": "Kies de taal die Auto Threads in deze server gebruikt.",
+      "currentLocale": "Huidige taal: **{{locale}}**"
+    },
+    "autothread": {
+      "title": "Automatische threads beheren",
+      "intro": "Bekijk je regels en maak hier een eenvoudige aan. Gebruik het dashboard voor gedetailleerde instellingen. [Lees de gids]({{docsUrl}})."
+    },
+    "locales": {
+      "fr": "Français",
+      "en": "English",
+      "nl": "Nederlands"
+    },
+    "empty": "Er is nog geen kanaal geconfigureerd.",
+    "emptyManage": "Er zijn nog geen regels. Selecteer 'Maak een eenvoudige Auto Threads-regel' om je eerste kanaal toe te voegen.",
+    "more": "…en nog {{count}} configuratie(s).",
+    "page": "Pagina {{page}} van {{count}}",
+    "previousPage": "Vorige",
+    "nextPage": "Volgende",
+    "selectPrompt": "Kies een configuratie om het menu te openen. Meerdere configuraties kunnen hetzelfde kanaal gebruiken.",
+    "notConfigured": "Dit kanaal heeft nog geen Auto Threads-configuratie.",
+    "useSetupCommand": "Selecteer 'Maak een eenvoudige Auto Threads-regel' om een kanaal en een voorinstelling te kiezen.",
+    "deletedConfig": "Deze configuratie is verwijderd en kan nog 30 dagen worden hersteld.",
+    "channelPlaceholder": "Kies een tekst- of aankondigingskanaal",
+    "configPlaceholder": "Kies een configuratie",
+    "moveChannelPlaceholder": "Verplaats naar een ander kanaal",
+    "monthlyQuota": "Threads deze maand: **{{count}} / {{limit}}** · UTC reset: **{{reset}}**",
+    "configurationMenuIntro": "Kies de categorie die je wilt bewerken. Elke pagina toont alleen de relevante instellingen.",
+    "overviewTitle": "Overzicht",
+    "overviewNamingRules": "Naamgevingsregels, op volgorde",
+    "overview": {
+      "creationSummary": "Filter: **{{matcher}}** · Als het niet matcht: **{{nonMatch}}**",
+      "permissionsSummary": "Hernoemen: **{{policy}}** · Geautomatiseerde berichten: **{{automated}}**",
+      "identitySummary": "Status: **{{status}}** · Prioriteit: **P{{priority}}** · Kanaal: {{channel}}"
+    },
+    "fallbackMasksFollowing": "Deze terugvalregel voor elk bericht verbergt configuraties met een lagere prioriteit in hetzelfde kanaal. Verplaats hem omlaag zodat die eerst aan bod komen.",
+    "matcherPlaceholder": "Kies het filter voor threadaanmaak",
+    "nonMatchPlaceholder": "Wanneer een bericht niet overeenkomt",
+    "namingPresetPlaceholder": "Kies een snelle voorinstelling voor de naam",
+    "namingPresetTitle": "Snelle voorinstellingen voor namen",
+    "namingPresetIntro": "Een voorinstelling vervangt de huidige regels door een samenhangende lijst. Bronnen worden van links naar rechts geprobeerd totdat er een beschikbare naam wordt gevonden.",
+    "automatedPlaceholder": "Kies hoe bots en webhooks worden afgehandeld",
+    "policyPlaceholder": "Kies wie de naam kan wijzigen",
+    "mediaTypesPlaceholder": "Kies bijlagetypen",
+    "mediaUrlPlaceholder": "Kies het URL-beleid",
+    "mediaTitlePlaceholder": "Kies de titelbron",
+    "matchers": {
+      "ANY": "Elk bericht",
+      "TEXT": "Niet-lege tekst",
+      "URL": "URL",
+      "MEDIA": "Media",
+      "CUSTOM": "Geavanceerde matching"
+    },
+    "matcherDescriptions": {
+      "ANY": "Maakt een thread voor elk in aanmerking komend bericht.",
+      "TEXT": "Vereist niet-lege tekst, zelfs naast een URL of bestand.",
+      "URL": "Vereist ten minste één geldige HTTP- of HTTPS-URL.",
+      "MEDIA": "Vereist een toegestane bijlage of media-URL.",
+      "CUSTOM": "Combineert lokale voorwaarden met AND, OR en NOT."
+    },
+    "matcherRules": {
+      "summary": "**Geaccepteerd:** {{accepted}}\n**Afgewezen:** {{rejected}}\n**Beschikbare instellingen:** {{configurable}}",
+      "ANY": {
+        "accepted": "Elk in aanmerking komend Discord-bericht, met of zonder tekst, een URL of een bestand.",
+        "rejected": "Geen enkel in aanmerking komend bericht; de actie is altijd Negeren.",
+        "configurable": "Naamgeving, hernoemen en bots/webhooks."
+      },
+      "TEXT": {
+        "accepted": "Elk bericht met ten minste één tekstteken; URL's en bestanden mogen worden opgenomen.",
+        "rejected": "Berichten zonder tekst.",
+        "configurable": "Actie bij geen match, naamgeving, hernoemen en bots/webhooks."
+      },
+      "URL": {
+        "accepted": "Elk bericht dat ten minste één geldige HTTP(S)-URL bevat; tekst en bestanden blijven toegestaan.",
+        "rejected": "Berichten zonder een geldige HTTP(S)-URL.",
+        "configurable": "Actie bij geen match, naamgeving, hernoemen en bots/webhooks."
+      },
+      "MEDIA": {
+        "accepted": "Berichten met een toegestane bijlage of een URL die door het mediabeleid wordt geaccepteerd; tekst is optioneel.",
+        "rejected": "Berichten zonder toegestane media.",
+        "configurable": "Bestandstypen, URL-beleid, actie bij geen match, naamgeving, hernoemen en bots/webhooks."
+      },
+      "CUSTOM": {
+        "accepted": "Berichten die aan de geavanceerde voorwaarden voldoen.",
+        "rejected": "Berichten waarvoor de voorwaarden niet gelden.",
+        "configurable": "Voorwaarden met AND/OR/NOT, regex, rollen, gebruikers, webhooks en import/export."
+      }
+    },
+    "nonMatch": {
+      "IGNORE": "Negeren",
+      "REJECT": "Afwijzen"
+    },
+    "namingPresets": {
+      "SMART": "Slim",
+      "AUTHOR": "Auteur",
+      "TEXT": "Eerste regel",
+      "URL": "URL-titel",
+      "MEDIA": "Tekst dan media"
+    },
+    "namingPresetDescriptions": {
+      "SMART": "Tekst, URL-titel, mediabestandsnaam, domein en vervolgens de auteursnaam.",
+      "AUTHOR": "Weergavenaam van de auteur, gevolgd door de Discord-gebruikersnaam.",
+      "TEXT": "Eerste regel van het bericht en vervolgens de auteursnaam.",
+      "URL": "Eerste URL-titel, domein en vervolgens de auteursnaam.",
+      "MEDIA": "Tekst, mediabestandsnaam, URL-titel, domein en vervolgens auteur."
+    },
+    "automated": {
+      "BLOCKED": "Bots en webhooks blokkeren",
+      "ALLOWED": "Bots en webhooks toestaan"
+    },
+    "status": {
+      "enabled": "Ingeschakeld",
+      "disabled": "Uitgeschakeld"
+    },
+    "mediaTypes": {
+      "IMAGE": "Afbeeldingen",
+      "VIDEO": "Video's",
+      "AUDIO": "Audio",
+      "OTHER": "Andere bestanden"
+    },
+    "mediaUrls": {
+      "DISABLED": "URL's uitgeschakeld",
+      "STRICT": "Alleen media-URL's",
+      "FREE": "Alle URL's"
+    },
+    "mediaTitles": {
+      "TEXT": "Tekst, dan media",
+      "MEDIA": "Media, dan auteur",
+      "AUTHOR": "Naam van de auteur"
+    },
+    "policies": {
+      "DISABLED": "Uitgeschakeld",
+      "MODS_ONLY": "Alleen moderators",
+      "MODS_AND_AUTHOR": "Moderators en auteur"
+    },
+    "details": "Ingeschakeld: **{{enabled}}** · Filter: **{{matcher}}** · Geen match: **{{nonMatch}}**\nHernoemen: **{{policy}}** · Bots/webhooks: **{{automated}}**",
+    "sections": {
+      "creationTitle": "Threadaanmaak",
+      "creationIntro": "Deze instellingen bepalen of een nieuw bericht een thread opent. Ze bepalen niet de naam ervan.",
+      "matcherLabel": "Berichtfilter",
+      "matcherHelp": "Huidige voorwaarde: {{description}}",
+      "nonMatchLabel": "Als een bericht niet matcht",
+      "nonMatchHelp": "Negeren stuurt geen reactie en slaat geen sporen op. Afwijzen past het geconfigureerde bericht en verwijderingsbeleid toe.",
+      "mediaTypesLabel": "Geaccepteerde bijlagen",
+      "mediaTypesHelp": "Kies welke categorieën een bericht geldig maken voor het Media-filter.",
+      "mediaUrlLabel": "URL's geaccepteerd als media",
+      "mediaUrlHelp": "De strenge controle gebruikt alleen de bestandsextensie of de Discord-voorvertoning en bezoekt de website nooit.",
+      "namingTitle": "Threadnaam",
+      "namingIntro": "Regels worden in volgorde geprobeerd. De eerste regel waarvoor alle variabelen beschikbaar zijn, bepaalt de threadnaam.\n\nVariabelen: {displayName}, {username}, {firstLine}, {urlTitle}, {domain}, {mediaFilename}, {channelName}, {categoryName}, {guildName}, {channelId}, {messageId}, {date}, {time}. De datum en tijd van het bericht worden in UTC weergegeven.",
+      "presetLabel": "Snelle voorinstelling",
+      "presetHelp": "Past een samenhangende reeks regels toe. Je kunt deze daarna aanpassen met de onderstaande knop.",
+      "organizationTitle": "Identiteit en status",
+      "permissionsTitle": "Machtigingen en automatiseringen",
+      "renameLabel": "Wie mag hernoemen",
+      "renameHelp": "Bepaalt wie de hernoemknop van Auto Threads in de thread kan gebruiken.",
+      "automatedLabel": "Bots en webhooks",
+      "automatedHelp": "Standaard uitgeschakeld om lussen tussen automatiseringen te voorkomen.",
+      "lifecycleTitle": "Identiteit en status",
+      "identityTitle": "Identiteit en status",
+      "identityIntro": "Beheer de configuratienaam, kanaal, prioriteit en activatie op één plek.",
+      "statusLabel": "Status:",
+      "priorityLabel": "Prioriteit:",
+      "lifecycleHelp": "Uitschakelen pauzeert threadaanmaak zonder instellingen te verliezen.",
+      "deleteHelp": "Verwijderen schakelt de configuratie onmiddellijk uit en houdt deze 30 dagen lang hersteldbaar."
+    },
+    "setupFlow": {
+      "defaults": "Titel: {{naming}}. Berichten die niet overeenkomen blijven ongewijzigd, zonder afwijzing of automatische verwijdering. Bots en webhooks zijn uitgesloten. Moderators en de auteur kunnen threads hernoemen.",
+      "title": "Een configuratie aanmaken",
+      "intro": "Volg de drie stappen hieronder. Er wordt pas iets opgeslagen na je definitieve bevestiging. [Open de startersgids]({{docsUrl}}).",
+      "step1Title": "Stap 1 van 3 — Kies het kanaal",
+      "step1Description": "Kies het tekst- of aankondigingskanaal waarin elk overeenkomend bericht een thread mag openen.",
+      "channelPlaceholder": "Kies een tekst- of aankondigingskanaal",
+      "chooseChannelFirst": "Begin met het selecteren van een kanaal. De filterkeuze verschijnt hierna.",
+      "selectedChannel": "Geselecteerd kanaal: {{channel}}",
+      "existingCount": "Dit kanaal heeft al {{count}} configuratie(s). De nieuwe regel wordt toegevoegd.",
+      "alreadyConfigured": "Dit kanaal heeft al een configuratie.",
+      "manageExisting": "Gebruik {{cmdConfigAutothreads}} om het te bekijken, bewerken of herstellen.",
+      "step2Title": "Stap 2 van 3 — Kies geaccepteerde berichten",
+      "step2Description": "Kies een eenvoudig filter. Het dashboard biedt gedetailleerde regels en naamgeving.",
+      "matcherPlaceholder": "Kies een aanmaakfilter",
+      "chooseMatcherNext": "Selecteer een filter om het te bekijken en door te gaan.",
+      "selectedMatcher": "Geselecteerd filter: **{{matcher}}** — {{description}}",
+      "step3Title": "Stap 3 van 3 — Bevestigen",
+      "step3Description": "Maak en activeer deze regel met de aanbevolen titel en machtigingen. Berichten van bots zijn uitgesloten. Je kunt alles daarna aanpassen in het dashboard.",
+      "continue": "Aanmaken en activeren"
+    },
+    "namingRulesSummary": "Naamgevingsregels: {{rules}}",
+    "authorTemplate": "Naamsjabloon: `{{template}}`",
+    "deletePolicy": {
+      "title": "Beleid voor verwijderen",
+      "summary": "Afgewezen berichten: **{{deleteDelay}}** · Melding: **{{noticeDelay}}** · Terugsturen via DM: **{{dm}}**",
+      "disabled": "uitgeschakeld",
+      "afterSeconds": "na {{seconds}}s",
+      "never": "nooit",
+      "deleteEnabledLabel": "Afgewezen berichten verwijderen (ja/nee)",
+      "deleteEnabledDescription": "Schakelt het automatisch verwijderen van het afgewezen bronbericht in.",
+      "deleteDelayLabel": "Vertraging bronbericht",
+      "deleteDelayDescription": "Een duur van 0s tot 24h, bijvoorbeeld 30s, 5m of 2h.",
+      "noticeTemplateLabel": "Openbare melding",
+      "noticeTemplateDescription": "Optioneel. Beschikbare variabelen: {user} en {delay}.",
+      "noticeDelayLabel": "Zichtbaarheid van melding",
+      "noticeDelayDescription": "Van 60s tot 24h, of “nooit”. De melding blijft minimaal 60s zichtbaar.",
+      "dmEnabledLabel": "Via DM terugsturen (ja/nee)",
+      "dmEnabledDescription": "Stuurt de tekst en links naar bijlagen terug naar de auteur."
+    },
+    "values": {
+      "yes": "ja",
+      "no": "nee"
+    },
+    "actions": {
+      "enable": "Inschakelen",
+      "disable": "Uitschakelen",
+      "namingRules": "Naamgevingsregels",
+      "renameConfig": "Configuratie hernoemen",
+      "editCreation": "Threadaanmaak bewerken",
+      "editNaming": "Naamgeving bewerken",
+      "editPermissions": "Machtigingen bewerken",
+      "editIdentity": "Identiteit en status bewerken",
+      "editNamingRules": "Naamgevingsregels bewerken",
+      "quickNamingPreset": "Een snelle voorinstelling toepassen",
+      "backToNaming": "Terug naar naamgeving",
+      "creation": "Aanmaak en filters",
+      "naming": "Threadnaam",
+      "organization": "Organisatie",
+      "permissions": "Auteurs en machtigingen",
+      "lifecycle": "Status en verwijdering",
+      "backToList": "Terug naar configuraties",
+      "back": "Terug naar overzicht",
+      "moveUp": "Omhoog verplaatsen",
+      "moveDown": "Omlaag verplaatsen",
+      "deletePolicy": "Beleid voor verwijderen",
+      "previewMessage": "Berichtvoorbeeld",
+      "allowAutomated": "Bots/webhooks toestaan",
+      "blockAutomated": "Bots/webhooks blokkeren",
+      "delete": "Verwijderen",
+      "restore": "Herstellen",
+      "confirmDelete": "Verwijdering bevestigen",
+      "cancel": "Annuleren",
+      "setupAny": "Elk bericht",
+      "setupText": "Tekst",
+      "setupUrl": "URL instellen",
+      "setupMedia": "Media instellen",
+      "globalScope": "Geavanceerd: alle kanalen"
+    },
+    "deleteConfirm": "De configuratie voor {{- channel}} verwijderen? Deze blijft 30 dagen herstelbaar.",
+    "templateSaved": "Het sjabloon voor auteursnamen is opgeslagen. Het paneel kan opnieuw worden geopend met {{cmdConfigAutothreads}}.",
+    "templateModal": {
+      "title": "Naamgevingsregels",
+      "label": "Regel"
+    },
+    "nameModal": {
+      "title": "Configuratie hernoemen",
+      "label": "Configuratienaam"
+    },
+    "setup": {
+      "authorTitle": "Auteursnaam instellen",
+      "authorDescription": "Maakt een thread voor elk nieuw bericht dat in aanmerking komt en gebruikt de identiteit van de auteur om de titel te genereren.",
+      "textTitle": "Tekstfilter instellen",
+      "textDescription": "Maakt een thread wanneer een bericht tekst bevat, zelfs naast een URL of bijlage.",
+      "urlTitle": "URL-titel instellen",
+      "urlDescription": "Maakt een thread van de eerste URL in het bericht. Het domein wordt gebruikt als de paginatitel niet beschikbaar is.",
+      "mediaTitle": "Mediamodus instellen",
+      "mediaDescription": "Maakt alleen een thread wanneer er een toegestane bijlage of URL aanwezig is.",
+      "mediaAttachments": "Geaccepteerde bijlagen",
+      "mediaAttachmentsDescription": "Afbeeldingen en video's zijn standaard ingeschakeld. URL's kun je later in het paneel instellen.",
+      "mediaTitleLabel": "Titelbron",
+      "template": "Auteursnaamsjabloon",
+      "templateDescription": "Bijv. {channelName} · {displayName}. Zie de variabelenlijst in het paneel Naamgeving.",
+      "policy": "Hernoembeleid",
+      "policyDescription": "Bepaalt wie de thread via Auto Threads mag hernoemen.",
+      "automated": "Bots en webhooks toestaan",
+      "automatedDescription": "Standaard uitgeschakeld om automatiseringsloops te voorkomen."
+    },
+    "templateEditDescription": "Definieer maximaal vijf geordende regels. De eerste regel waarvan alle variabelen beschikbaar zijn, wordt gebruikt.",
+    "errors": {
+      "forbidden": "Je hebt toegang nodig om een kanaal te beheren, de machtiging Server beheren of een expliciete /config-machtiging.",
+      "manageGuild": "Je hebt de machtiging Server beheren of een expliciete /config-machtiging nodig.",
+      "targetManageChannels": "Je moet het geselecteerde kanaal kunnen bekijken en beheren, of een expliciete /config-machtiging hebben.",
+      "targetUnavailable": "Het geselecteerde tekst- of aankondigingskanaal is niet beschikbaar.",
+      "limit": "Deze server heeft zijn limiet voor actieve kanalen bereikt.",
+      "botPermissions": "Auto Threads mist de vereiste machtigingen in dit kanaal.",
+      "channelUnavailable": "Dit tekst- of aankondigingskanaal bestaat niet meer of is niet toegankelijk voor Auto Threads.",
+      "template": "Voeg 1 tot 5 regels van maximaal 100 tekens toe en gebruik alleen toegestane variabelen.",
+      "mediaSource": "Schakel ten minste één bijlagetype of URL-beleid in.",
+      "name": "Kies een naam tussen 1 en 80 tekens, zonder besturingskarakters.",
+      "deletePolicy": "Het verwijderbeleid is ongeldig. Voor het bronbericht geldt een vertraging van 0s tot 24h. De openbare melding blijft 60s tot 24h zichtbaar of verloopt “nooit”.",
+      "alreadyExists": "Een andere beheerder heeft deze configuratie zojuist gemaakt of gewijzigd. De huidige staat is herladen.",
+      "stale": "De configuratie is gewijzigd nadat dit paneel werd geopend. De huidige staat is herladen.",
+      "ruleset": "De regelset is ongeldig, te complex, niet compatibel met RE2 of verwijst naar iets dat op deze server ontbreekt.",
+      "dashboardOnly": "Pas configuraties aan of verwijder ze in het dashboard: {{url}}. Voor webtoegang moet je servereigenaar of beheerder zijn, of de machtiging Server beheren hebben. Een /config-machtiging geeft geen toegang tot de website.",
+      "generic": "Deze configuratie kon niet worden gewijzigd. Probeer het opnieuw of controleer het kanaal."
+    }
+  }
+}

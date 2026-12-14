@@ -1,0 +1,71 @@
+{
+  "incidents": {
+    "title": "Incidents de permissions et Discord",
+    "description": "Les échecs récents des actions du bot dans les salons auxquels vous avez accès.",
+    "empty": "Aucun incident récent dans les salons accessibles.",
+    "unavailable": "Impossible de charger les incidents pour le moment. Réessayez plus tard.",
+    "forbidden": "Vous n’avez plus accès à ces incidents. Actualisez le dashboard.",
+    "rateLimited": "Trop d’actions. Réessayez plus tard.",
+    "missing": "Permissions toujours manquantes",
+    "ready": "Permissions rétablies. Les anciennes actions ne seront pas relancées.",
+    "checkUnavailable": "Vérification momentanément impossible. L’état de l’incident reste inchangé.",
+    "remove": "Supprimer la notification",
+    "removing": "Suppression…",
+    "confirmRemove": "Supprimer ce diagnostic pour tout le serveur ? Cela ne corrige pas les permissions et ne relance aucune action. Un nouvel échec créera une notification.",
+    "removed": "Notification supprimée pour le serveur.",
+    "changed": "Cette notification a changé ou a déjà été retirée depuis l’affichage. Actualisez la liste avant de la supprimer.",
+    "removeUnavailable": "Suppression impossible pour le moment. La notification est conservée ; réessayez.",
+    "recheck": "Revérifier les permissions",
+    "checking": "Vérification…",
+    "retryLoad": "Actualiser",
+    "active": "À corriger",
+    "discordStatus": "Échec Discord",
+    "resolved": "Permissions rétablies",
+    "occurrences": "occurrence(s)",
+    "latest": "Dernier échec",
+    "channel": "Salon",
+    "channelId": "Identifiant du salon",
+    "required": "Permissions nécessaires",
+    "discordFailure": "Discord a signalé un échec. La cause exacte et le résultat final de l’action ne peuvent pas être confirmés ici.",
+    "emojiDeleted": "Emoji supprimé. Discord a confirmé qu’un emoji personnalisé utilisé par AutoReact est absent du serveur. Modifiez les réactions de la règle concernée. La règle reste active et un nouvel échec peut recréer cette notification.",
+    "notReplayed": "La suppression n’a pas pu être effectuée. Une vérification ne relancera pas la suppression de cet ancien message.",
+    "unknownPermission": "Permission Discord requise",
+    "action": {
+      "CREATE_THREAD": "Créer un fil",
+      "DELETE_MESSAGE": "Supprimer un message",
+      "SEND_MESSAGE": "Envoyer un message",
+      "ADD_REACTION": "Ajouter une réaction",
+      "PIN_MESSAGE": "Épingler un message",
+      "MANAGE_WEBHOOK": "Gérer un webhook"
+    },
+    "permission": {
+      "ViewChannel": "Voir le salon",
+      "ManageMessages": "Gérer les messages",
+      "CreatePublicThreads": "Créer des fils publics",
+      "SendMessages": "Envoyer des messages",
+      "SendMessagesInThreads": "Envoyer des messages dans les fils",
+      "EmbedLinks": "Intégrer des liens",
+      "AttachFiles": "Joindre des fichiers",
+      "ReadMessageHistory": "Voir les anciens messages",
+      "AddReactions": "Ajouter des réactions",
+      "PinMessages": "Épingler des messages",
+      "ManageWebhooks": "Gérer les webhooks",
+      "MentionEveryone": "Mentionner @everyone, @here et tous les rôles"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "close": "Fermer les notifications",
+    "refresh": "Actualiser",
+    "refreshing": "Actualisation…",
+    "unavailable": "Notifications momentanément indisponibles",
+    "count": "incident(s) à corriger",
+    "empty": "Aucun incident à corriger",
+    "description": "Ouvrir ce panneau n’efface aucun incident. Vous pouvez supprimer une notification pour le serveur ; un nouvel échec la fera réapparaître."
+  },
+  "confirmation": {
+    "cancel": "Annuler",
+    "remove": "Supprimer",
+    "confirm": "Confirmer"
+  }
+}

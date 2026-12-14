@@ -1,0 +1,32 @@
+---
+title: Auto Threads documentation
+description: Install the bot, configure channels, and control automatic thread creation.
+---
+
+Auto Threads creates a thread from every accepted new message in the channels you configure. Each channel can have several configurations, each with a creation filter and one to five ordered naming rules.
+
+## Choose a feature
+
+- **Automatic threads**: [create your first configuration](/en/docs/getting-started/first-configuration), then choose accepted messages and the thread name.
+- **Automatic reactions**: [add emojis](/en/docs/configuration/autoreact) to new matching messages.
+- **Sticky Messages**: [keep instructions visible](/en/docs/configuration/sticky-message) in a channel or new threads.
+
+## Recommended path
+
+1. [Install Auto Threads](/en/docs/getting-started/install) on your server.
+2. [Check its permissions](/en/docs/getting-started/permissions) in the relevant channels.
+3. [Create your first configuration](/en/docs/getting-started/first-configuration).
+4. Then choose naming rules such as [Author name](/en/docs/modes/author-name), [URL title](/en/docs/modes/url-title), or fallbacks suited to [Media](/en/docs/modes/media).
+
+<Callout title="Activation after confirmation">
+In Discord, selecting a channel in the panel does not create any data: submit the modal to activate the configuration. In the dashboard, use the create or save button. Changes remain a draft until saved.
+</Callout>
+
+## Important principles
+
+- The bot ignores automated messages by default to avoid loops.
+- A message that has already been processed never creates two threads.
+- URL and Media modes can delete invalid messages according to a configurable policy.
+- A deleted configuration can be restored for 30 days.
+
+Use the [command reference](/en/docs/reference/commands) or [troubleshooting guide](/en/docs/reference/troubleshooting) when you need a specific action.

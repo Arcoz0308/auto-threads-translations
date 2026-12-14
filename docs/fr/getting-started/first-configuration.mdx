@@ -1,0 +1,43 @@
+---
+title: Configurer les fils Discord automatiques
+description: Choisissez un salon Discord, filtrez les messages acceptés et définissez les règles de nommage de vos fils automatiques.
+---
+
+## Configurer depuis le dashboard
+
+1. Ouvrez le [dashboard](/fr/dashboard), choisissez votre serveur, puis **Auto Threads**.
+2. Créez une configuration et choisissez le salon concerné.
+3. Définissez **quels messages ouvrent un fil**, puis **comment le nommer**. Le filtre décide si un message est accepté ; les règles de nommage composent le titre du fil accepté.
+4. Vérifiez le résumé et créez la configuration. Les modifications ne sont appliquées qu’après enregistrement.
+
+Pour modifier une configuration, ouvrez-la depuis la liste. L’interrupteur de la liste permet de l’activer ou de la mettre en pause sans ouvrir l’éditeur. Les onglets conservent votre brouillon ; si vous quittez avec des modifications non enregistrées, une confirmation vous permet de continuer l’édition.
+
+## Configurer depuis Discord
+
+### Créer rapidement depuis le panneau
+
+Dans Discord, exécutez :
+
+```text
+/config autothreads
+```
+
+Ce panneau permet de créer une configuration simple, de consulter celles du serveur et de les mettre en pause ou de les réactiver. Pour une condition ou un nommage personnalisé, ouvrez le dashboard depuis le lien du panneau ou avec `/dashboard`.
+
+### Configurer un salon
+
+1. Lancez la création rapide et sélectionnez le salon texte à configurer.
+2. Choisissez un preset de création : **Tout message**, **Texte non vide**, **URL** ou **Média**.
+3. Vérifiez le résumé et confirmez la création. Le dashboard permet ensuite d’ajuster les règles, le titre et l’ordre des alternatives.
+
+Vous pouvez créer plusieurs alternatives pour le même salon. Elles sont évaluées selon leur priorité, réglable dans le dashboard.
+
+<Callout title="Salons actifs pendant la bêta">
+Les salons actifs sont actuellement illimités par défaut. Cette politique peut évoluer : Auto Threads ne garantit pas que l’accès gratuit restera illimité. Si une limite est instaurée, elle sera annoncée et documentée avant son application.
+</Callout>
+
+Une future limite comptera les destinations distinctes, pas le nombre de configurations. Un salon précis compte pour une destination ; une ou plusieurs configurations couvrant tout le serveur comptent ensemble pour une destination. Les destinations déjà établies continueront à fonctionner et resteront modifiables ; seul l’ajout d’une nouvelle destination ou un déplacement pourra être bloqué.
+
+Envoyez ensuite un message conforme dans le salon. Le bot crée un fil public et y publie un court message indiquant le filtre utilisé.
+
+Pour appliquer une même configuration à tous les salons textuels admissibles du serveur, choisissez la portée **Tout le serveur** dans les réglages avancés du dashboard. Cette option est réservée au propriétaire, aux administrateurs et aux membres disposant de **Gérer le serveur**. Les configurations propres au salon sont toujours essayées en premier.

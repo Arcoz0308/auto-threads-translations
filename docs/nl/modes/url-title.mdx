@@ -1,0 +1,22 @@
+---
+title: Modus URL-titel
+description: Maak een thread op basis van de eerste HTTP- of HTTPS-link en gebruik de paginatitel.
+---
+
+## Geaccepteerd bericht
+
+Het bericht moet minstens één geldige HTTP- of HTTPS-URL bevatten. Auto Threads gebruikt de eerste gevonden link.
+
+## De titel bepalen
+
+Wanneer een naamgevingsregel `{urlTitle}` gebruikt, haalt de bot de pagina tijdelijk op, accepteert alleen HTML of XHTML en leest de titel. Voor elk verzoek gelden limieten voor tijd, grootte en omleidingen.
+
+Met de snelle instelling **URL-titel** gebruikt de volgende regel de domeinnaam wanneer de pagina niet beschikbaar is of geen bruikbare titel heeft. De bot meldt deze terugval in de thread. Met aangepaste regels probeert Auto Threads de overige regels en daarna de auteursnaam als geen enkele regel een titel oplevert.
+
+## Bericht zonder URL
+
+Een ongeldig bericht volgt het [beleid voor afgewezen berichten](../advanced/rejected-messages). Afhankelijk van de instellingen kan het blijven staan of na een vertraging met een openbare waarschuwing worden verwijderd.
+
+<Callout title="Privacy van links">
+De URL, ontvangen pagina en titel worden niet opgeslagen of gelogd. Het verzoek onthult wel het gebruikelijke netwerkadres van de Auto Threads-server aan de externe website.
+</Callout>

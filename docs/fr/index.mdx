@@ -1,0 +1,32 @@
+---
+title: Documentation Auto Threads
+description: Installez le bot, configurez vos salons et maîtrisez la création automatique de fils.
+---
+
+Auto Threads crée un fil à partir de chaque nouveau message accepté dans les salons que vous configurez. Chaque salon peut avoir plusieurs configurations, chacune avec un filtre de création et d’une à cinq règles ordonnées de nommage.
+
+## Choisir une fonctionnalité
+
+- **Fils automatiques** : [créer une première configuration](/fr/docs/getting-started/first-configuration), puis choisir les messages acceptés et le nom du fil.
+- **Réactions automatiques** : [ajouter des emojis](/fr/docs/configuration/autoreact) aux nouveaux messages correspondants.
+- **Sticky Messages** : [garder des consignes visibles](/fr/docs/configuration/sticky-message) dans un salon ou les nouveaux fils.
+
+## Parcours recommandé
+
+1. [Installez Auto Threads](/fr/docs/getting-started/install) sur votre serveur.
+2. [Vérifiez ses permissions](/fr/docs/getting-started/permissions) dans les salons concernés.
+3. [Créez une première configuration](/fr/docs/getting-started/first-configuration).
+4. Choisissez ensuite vos règles de nommage, par exemple [Nom de l’auteur](/fr/docs/modes/author-name), [Titre de l’URL](/fr/docs/modes/url-title) ou les replis adaptés au [Média](/fr/docs/modes/media).
+
+<Callout title="Activation après validation">
+Dans Discord, la sélection d’un salon dans le panneau ne crée aucune donnée : validez la modale pour activer la configuration. Dans le dashboard, utilisez le bouton de création ou d’enregistrement. Les changements restent un brouillon tant qu’ils ne sont pas enregistrés.
+</Callout>
+
+## Principes importants
+
+- Le bot ignore les messages automatisés par défaut afin d’éviter les boucles.
+- Un message déjà traité ne crée jamais deux fils.
+- Les modes URL et Média peuvent supprimer les messages non conformes selon une politique configurable.
+- Une configuration supprimée reste restaurable pendant 30 jours.
+
+Consultez la [référence des commandes](/fr/docs/reference/commands) ou le [guide de dépannage](/fr/docs/reference/troubleshooting) lorsque vous cherchez une action précise.

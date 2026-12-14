@@ -1,0 +1,27 @@
+{
+  "name": "@autothreads/locales",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Community-editable Auto Threads translations for the Discord bot, website and documentation.",
+  "license": "MIT",
+  "exports": {
+    "./package.json": "./package.json",
+    "./bot/*": "./bot/*",
+    "./web/*": "./web/*"
+  },
+  "files": [
+    "bot",
+    "docs",
+    "languages.json",
+    "web"
+  ],
+  "scripts": {
+    "validate": "node scripts/validate.mjs && node scripts/check-mdx.mjs && node scripts/progress.mjs --warn",
+    "progress": "node scripts/progress.mjs"
+  },
+  "devDependencies": {
+    "@mdx-js/mdx": "catalog:",
+    "react": "catalog:"
+  }
+}

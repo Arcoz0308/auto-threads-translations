@@ -1,0 +1,26 @@
+---
+title: Renommer un fil
+description: Définissez qui peut renommer les fils créés par Auto Threads.
+---
+
+## Politiques disponibles
+
+- **Désactivé** : le renommage via Auto Threads est indisponible ;
+- **Modérateurs uniquement** : seuls les membres autorisés à gérer les fils peuvent agir ;
+- **Modérateurs et auteur** : les modérateurs et l’auteur du message source peuvent agir.
+
+## Renommer
+
+Depuis le fil concerné, utilisez :
+
+```text
+/thread rename
+```
+
+Vous pouvez aussi utiliser le bouton de renommage publié par le bot. Le nom est nettoyé et limité à 100 caractères.
+
+Le droit de l’auteur repose sur une empreinte pseudonymisée liée au fil. Son identifiant Discord brut n’est pas conservé pour ce contrôle.
+
+<Callout type="warn" title="Utilisez la commande dans le fil">
+La commande refuse les salons ordinaires, les fils archivés non modifiables et les fils qui ne proviennent pas d’Auto Threads.
+</Callout>

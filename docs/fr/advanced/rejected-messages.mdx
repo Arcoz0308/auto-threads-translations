@@ -1,0 +1,27 @@
+---
+title: Messages rejetés
+description: Configurez la suppression, l’avertissement public et la restitution privée des messages non conformes.
+---
+
+Cette politique s’applique uniquement lorsqu’aucune configuration éligible du salon n’accepte le message. La première configuration éligible avec l’action **Rejeter** fournit les réglages. Les messages automatisés ignorés par toutes les configurations ne sont pas rejetés.
+
+## Suppression du message source
+
+Activez ou désactivez la suppression, puis choisissez un délai entre `0s` et `24h`. Un délai permet à l’auteur de récupérer son contenu avant la suppression. Modifier le message n’annule pas la suppression programmée et ne déclenche pas de nouvelle vérification.
+
+Le bot a besoin de la permission **Gérer les messages** lorsque cette option est active.
+
+## Avertissement public
+
+Vous pouvez personnaliser le texte avec :
+
+- `{user}` pour mentionner l’auteur ;
+- `{delay}` pour afficher le délai avant suppression.
+
+L’avertissement peut disparaître après une durée de `60s` à `24h`, ou rester sans limite automatique. Il reste toujours visible au moins 60 secondes, indépendamment du délai du message source : un message source supprimé après `3s` laisse donc son avertissement public affiché pendant au moins `60s`.
+
+## Restitution en message privé
+
+Lorsque l’option est active pour un message humain, Auto Threads renvoie immédiatement à l’auteur le texte et les liens des pièces jointes via Discord. Ces éléments ne sont pas stockés. Un échec du message privé n’empêche pas la suppression programmée.
+
+Les suppressions différées reprennent automatiquement après un redémarrage du bot.

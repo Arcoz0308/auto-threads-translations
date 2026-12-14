@@ -1,0 +1,11 @@
+{
+  "title": "Configuratie",
+  "defaultOpen": true,
+  "pages": [
+    "manage-channel",
+    "sticky-message",
+    "server-language",
+    "detection-profiles",
+    "autoreact"
+  ]
+}

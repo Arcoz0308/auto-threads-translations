@@ -1,0 +1,23 @@
+---
+title: Mode Nom de l’auteur
+description: Nommez chaque nouveau fil à partir de l’identité de la personne qui commence la discussion.
+---
+
+Ce mode accepte tout nouveau message admissible et crée un titre à partir d’un modèle.
+
+## Variables disponibles
+
+- `{displayName}` : nom d’affichage du membre dans le serveur ;
+- `{username}` : nom d’utilisateur Discord.
+
+Un modèle peut combiner du texte et ces variables, par exemple :
+
+```text
+Discussion de {displayName}
+```
+
+Le modèle ne peut pas dépasser 100 caractères et peut aussi utiliser les [autres variables de nommage](../configuration/manage-channel). Une règle dont une variable manque passe à la suivante. Le titre final est nettoyé puis adapté à la limite de Discord.
+
+## Choisir ce mode
+
+Utilisez Nom de l’auteur pour les salons où chaque message ouvre une demande, une présentation ou un sujet personnel, sans imposer de lien ni de pièce jointe.

@@ -1,0 +1,71 @@
+{
+  "incidents": {
+    "title": "Permission and Discord incidents",
+    "description": "Recent bot action failures in channels you can access.",
+    "empty": "No recent incidents in accessible channels.",
+    "unavailable": "Incidents are temporarily unavailable. Try again later.",
+    "forbidden": "You no longer have access to these incidents. Refresh the dashboard.",
+    "rateLimited": "Too many actions. Try again later.",
+    "missing": "Permissions are still missing",
+    "ready": "Permissions restored. Previous actions will not run again.",
+    "checkUnavailable": "The check is temporarily unavailable. The incident status has not changed.",
+    "remove": "Delete notification",
+    "removing": "Deleting…",
+    "confirmRemove": "Delete this diagnostic for the whole server? This will not fix permissions or retry any action. A new failure will create a notification.",
+    "removed": "Notification deleted for the server.",
+    "changed": "This notification changed or was already removed since it was displayed. Refresh the list before deleting it.",
+    "removeUnavailable": "Could not delete the notification. It is preserved; try again later.",
+    "recheck": "Recheck permissions",
+    "checking": "Checking…",
+    "retryLoad": "Refresh",
+    "active": "Needs attention",
+    "discordStatus": "Discord failure",
+    "resolved": "Permissions restored",
+    "occurrences": "occurrence(s)",
+    "latest": "Last failure",
+    "channel": "Channel",
+    "channelId": "Channel ID",
+    "required": "Required permissions",
+    "discordFailure": "Discord reported a failure. This view cannot confirm its exact cause or the action’s final outcome.",
+    "emojiDeleted": "Emoji deleted. Discord confirmed that a custom emoji used by AutoReact is absent from the server. Update the reactions in the affected rule. The rule remains active and a new failure can recreate this notification.",
+    "notReplayed": "Deletion could not be completed. A permission check will not retry deletion of this earlier message.",
+    "unknownPermission": "Required Discord permission",
+    "action": {
+      "CREATE_THREAD": "Create a thread",
+      "DELETE_MESSAGE": "Delete a message",
+      "SEND_MESSAGE": "Send a message",
+      "ADD_REACTION": "Add a reaction",
+      "PIN_MESSAGE": "Pin a message",
+      "MANAGE_WEBHOOK": "Manage a webhook"
+    },
+    "permission": {
+      "ViewChannel": "View Channel",
+      "ManageMessages": "Manage Messages",
+      "CreatePublicThreads": "Create Public Threads",
+      "SendMessages": "Send Messages",
+      "SendMessagesInThreads": "Send Messages in Threads",
+      "EmbedLinks": "Embed Links",
+      "AttachFiles": "Attach Files",
+      "ReadMessageHistory": "Read Message History",
+      "AddReactions": "Add Reactions",
+      "PinMessages": "Pin Messages",
+      "ManageWebhooks": "Manage Webhooks",
+      "MentionEveryone": "Mention @everyone, @here, and all roles"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "close": "Close notifications",
+    "refresh": "Refresh",
+    "refreshing": "Refreshing…",
+    "unavailable": "Notifications are temporarily unavailable",
+    "count": "incident(s) needing attention",
+    "empty": "No incidents need attention",
+    "description": "Opening this panel does not clear incidents. You can delete a notification for the server; a new failure will make it appear again."
+  },
+  "confirmation": {
+    "cancel": "Cancel",
+    "remove": "Delete",
+    "confirm": "Confirm"
+  }
+}

@@ -1,0 +1,23 @@
+---
+title: Modus Auteursnaam
+description: Geef elke nieuwe thread de naam van de persoon die het gesprek begint.
+---
+
+Deze modus accepteert elk geschikt nieuw bericht en maakt een titel op basis van een sjabloon.
+
+## Beschikbare variabelen
+
+- `{displayName}`: de weergavenaam van het lid op de server;
+- `{username}`: de Discord-gebruikersnaam van het lid.
+
+Je kunt tekst en deze variabelen combineren, bijvoorbeeld:
+
+```text
+Gesprek met {displayName}
+```
+
+Een sjabloon mag maximaal 100 tekens bevatten en kan ook de [andere naamgevingsvariabelen](../configuration/manage-channel) gebruiken. Een regel met een niet-beschikbare variabele wordt overgeslagen. De weergegeven titel wordt opgeschoond en aangepast aan de limiet van Discord.
+
+## Wanneer gebruik je deze modus?
+
+Kies Auteursnaam voor kanalen waarin elk bericht een verzoek, kennismaking of persoonlijk onderwerp opent zonder dat een link of bijlage nodig is.

@@ -1,0 +1,59 @@
+---
+title: Permissions requises
+description: Accordez aux gestionnaires et au bot uniquement les permissions nécessaires.
+---
+
+## Accès aux commandes et aux panneaux
+
+Par défaut, un membre peut gérer les configurations des salons qu’il peut **Voir** et **Gérer**. Le propriétaire, **Administrateur** et **Gérer le serveur** permettent aussi de gérer la portée **Tout le serveur** et la langue du serveur. **Gérer le serveur** seul ne donne pas accès aux configurations des salons privés ou non gérés.
+
+Un administrateur peut déléguer la gestion dans **Paramètres du serveur → Intégrations → Auto Threads → /config**, en autorisant explicitement un membre ou un rôle sur cette commande. Cette délégation permet de gérer les configurations des salons visibles sans **Gérer les salons**, ainsi que les réglages globaux accessibles dans Discord. Une autorisation générale de l’application, de `@everyone` ou d’un salon ne constitue pas une délégation administrative.
+
+Les restrictions de membres, rôles et salons de Discord sont revérifiées à chaque commande, bouton et formulaire. Les réglages propres à `/config` remplacent les réglages d’application qui concernent la même cible ; les autres restrictions restent appliquées. La suppression d’une délégation ou d’un rôle retire aussi l’accès aux anciens panneaux. En cas d’indisponibilité de cette vérification, l’action est refusée et peut être réessayée. Sans restriction native par défaut, `/config` peut apparaître dans le sélecteur même pour un membre qui ne peut pas gérer de configuration.
+
+La restriction de salon d’une commande concerne le lieu d’utilisation du panneau. Les salons configurés doivent toujours être visibles par le membre. Les listes et la pagination excluent les configurations hors de sa portée. L’utilisation ou le retrait d’un webhook exige en plus **Gérer les webhooks** dans les salons concernés, même avec une délégation.
+
+## Permissions du bot par action
+
+| Action | Permissions nécessaires |
+| --- | --- |
+| Créer un fil à partir d’un nouveau message | **Voir le salon**, **Créer des fils publics** |
+| Envoyer l’accueil ou un sticky dans un fil | **Voir le salon**, **Envoyer des messages dans les fils** pour l’envoi par le bot |
+| Envoyer une notification ou un message dans un salon | **Voir le salon**, **Envoyer des messages** pour l’envoi par le bot |
+| Utiliser un webhook géré | **Voir le salon**, **Gérer les webhooks** |
+| Envoyer des embeds ou des médias importés par le bot | **Intégrer des liens** pour les embeds ; **Joindre des fichiers** pour les fichiers envoyés |
+| Épingler un accueil | **Épingler des messages** |
+| Supprimer un message d’un membre rejeté par un filtre | **Gérer les messages** |
+| Ajouter des réactions automatiques | **Voir le salon**, **Voir les anciens messages**, **Ajouter des réactions** |
+| Vérifier le message déclencheur d’un sticky | **Voir les anciens messages** dans le salon ou le fil |
+
+Les permissions sont contrôlées sur le salon réel, pour les configurations locales comme globales. **Gérer les fils** n’est pas nécessaire pour créer un fil, ni pour renommer ou archiver un fil dont le bot est le créateur. Les droits de l’auteur et des modérateurs restent soumis à la politique configurée.
+
+L’absence d’un droit d’accueil, d’épinglage, de webhook ou de réaction ne bloque pas la création du fil. Une suppression impossible laisse le message en place ; la notification standard n’annonce alors aucune suppression. La suppression des propres messages du bot ou via le token du webhook ne nécessite pas **Gérer les messages**. Ce droit peut être nécessaire au nettoyage de secours d’une ancienne copie webhook inaccessible.
+
+## Tableau de bord et arrêt des automatisations
+
+Le tableau de bord exige propriétaire, **Administrateur** ou **Gérer le serveur**. Il conserve ses propres contrôles : **Voir le salon** et **Gérer les salons** pour les configurations locales, et **Gérer le serveur** pour les configurations globales. Une délégation Discord de `/config` n’accorde pas d’accès au tableau de bord.
+
+Un gestionnaire autorisé peut désactiver ou supprimer une automatisation même si le bot a perdu les permissions nécessaires à son exécution. Le nettoyage des copies Discord est tenté séparément ; un échec peut nécessiter une suppression manuelle. Les permissions de l’utilisateur sur les salons et webhooks restent vérifiées.
+
+## Intent Message Content
+
+Le bot a besoin de l’intent privilégié **Message Content** pour examiner le texte, les liens et les pièces jointes des nouveaux messages. L’exploitant d’Auto Threads l’active dans le Developer Portal Discord ; les administrateurs de serveurs n’ont aucun intent à gérer.
+
+<Callout type="warn" title="Vérifiez les permissions propres au salon">
+Un rôle peut autoriser une permission au niveau du serveur tout en la refusant dans un salon. Contrôlez toujours les remplacements de permissions du salon concerné.
+</Callout>
+
+## Comprendre un échec et revérifier les droits
+
+Le bouton **Incidents** de `/config` et le centre de notifications du dashboard affichent
+les échecs récents par salon et action, avec leur nombre d’occurrences et leur dernière
+date. Les permissions connues sont nommées explicitement. Si Discord ne permet pas de
+préciser la cause, le diagnostic reste indiqué comme incertain.
+
+**Revérifier les permissions** contrôle les droits actuels du bot et du gestionnaire.
+Le statut **Permissions rétablies** concerne les droits : aucune ancienne suppression
+ni aucun ancien envoi n’est relancé. Si Discord est indisponible, l’incident reste inchangé.
+Les incidents disparaissent après 30 jours sans nouvelle occurrence et ne contiennent
+aucun contenu de message.

@@ -1,0 +1,106 @@
+---
+title: Auto Threads-configuraties beheren
+description: Beheer meerdere configuraties, prioriteiten, bestemmingen, naamgevingsregels en machtigingen.
+---
+
+Auto Threads, AutoReact, stickyberichten in kanalen en het versturen van berichten via het dashboard ondersteunen **tekst- en aankondigingskanalen**. Serverbrede regels omvatten beide. JSON-import en -export gebruiken dezelfde bestemmingen. Een thread vanuit een aankondiging behoudt zijn gekoppelde vaste threadbericht. Forum-, media-, spraak- en podiumkanalen zijn geen ondersteunde bestemmingen. Auto Threads maakt geen geneste threads.
+
+## Het configuratiepaneel openen
+
+Voer in Discord uit:
+
+```text
+/config autothreads
+```
+
+Met het optionele argument `configuration` kun je zoeken op configuratienaam, kanaal of identificatie en die configuratie direct openen.
+
+<Callout title="Vereiste machtiging">
+Voor een kanaalconfiguratie moet je het kanaal kunnen bekijken en **Kanalen beheren** hebben, of een expliciete delegatie voor `/config`. Voor een serverbrede configuratie moet je eigenaar of beheerder zijn, **Server beheren** hebben of die delegatie krijgen. Stel delegatie voor een lid of rol in via **Serverinstellingen → Integraties → Auto Threads → /config**. Dit geeft geen toegang tot het dashboard. Daarvoor moet je eigenaar of beheerder zijn of **Server beheren** hebben.
+</Callout>
+
+Met hetzelfde paneel kun je [een eenvoudige configuratie maken](../getting-started/first-configuration), bekijken, pauzeren of hervatten. De rechtstreekse dashboardlink opent de gedetailleerde instellingen.
+
+## Een configuratie kiezen
+
+1. Blader door de pagina's van de lijst en selecteer een configuratie op naam.
+2. Het paneel toont de bestemming, het filter, de status en de prioriteit.
+3. Schakel de configuratie zo nodig in of uit. De link in het paneel opent de dashboardeditor.
+
+Eén kanaal kan meerdere configuraties hebben. Een geavanceerde configuratie kan ook alle geschikte tekstkanalen op de server omvatten. Auto Threads probeert altijd eerst kanaalconfiguraties en daarna serverbrede configuraties, binnen elk bereik in prioriteitsvolgorde. De eerste overeenkomst maakt een thread in het bronkanaal. Unieke verwerking van het bronbericht voorkomt duplicaten. Wijzig de volgorde op het dashboard. Een configuratie voor **Elk bericht** is een terugvalregel. Zet die als laatste binnen haar bereik zodat latere regels niet worden overgeslagen. Een bericht wordt pas afgewezen nadat alle geschikte alternatieven zijn mislukt.
+
+## Naamgevingsregels
+
+Een configuratie heeft één tot vijf regels in vaste volgorde. Auto Threads gebruikt de eerste regel waarvan alle variabelen beschikbaar zijn. Een ontbrekende variabele zorgt ervoor dat die regel wordt overgeslagen.
+
+| Variabele | Waarde |
+| --- | --- |
+| `{firstLine}` | Eerste niet-lege regel van het bericht |
+| `{urlTitle}` | Titel van de eerste bruikbare URL |
+| `{domain}` | Domein van die URL |
+| `{mediaFilename}` | Naam van een bruikbaar mediabestand |
+| `{displayName}` | Weergavenaam van de auteur op de server |
+| `{username}` | Discord-gebruikersnaam van de auteur |
+| `{channelName}` | Naam van het bronkanaal |
+| `{categoryName}` | Naam van de broncategorie, indien beschikbaar |
+| `{guildName}` | Servernaam |
+| `{channelId}` | ID van het bronkanaal |
+| `{messageId}` | ID van het bronbericht |
+| `{date}` | Aanmaakdatum van het bericht, `YYYY-MM-DD` in UTC |
+| `{time}` | Aanmaaktijd van het bericht in UTC |
+
+Voorbeeld: `[{channelName}] {displayName} — {firstLine}`. Discord beperkt de uiteindelijke threadnaam tot 100 tekens.
+
+De snelle instellingen **Slim**, **Auteur**, **Eerste regel**, **URL-titel** en **Tekst dan media** voegen in één stap meerdere regels toe. Daarna kun je ze in de editor aanpassen.
+
+Als geen regel een naam oplevert, gebruikt Auto Threads als laatste terugval de weergavenaam en daarna de gebruikersnaam van de auteur.
+
+## De configuratie bekijken
+
+Het Discord-paneel toont het filter, een leesbare samenvatting, de naamgevingsregels en of de configuratie is ingeschakeld. Instellingen voor media en afwijzing staan op het dashboard onder respectievelijk **Geavanceerde instellingen** en **Automatisch verwijderen**. Bedieningselementen zonder effect op het gekozen filter worden verborgen.
+
+## In- en uitschakelen
+
+**Uitschakelen** stopt onmiddellijk het maken van nieuwe threads maar bewaart alle instellingen. **Inschakelen** herstelt dezelfde configuratie. Actieve bestemmingen zijn momenteel standaard onbeperkt. Als er een limiet wordt ingeschakeld, tellen alle serverbrede configuraties samen als één bestemming en telt elk afzonderlijk kanaal als één bestemming.
+
+## Bewerken
+
+Op het dashboard blijven vergelijking en naamgeving onafhankelijk. Je kunt de configuratie hernoemen, het filter wijzigen zonder naamgevingsregels te verliezen, maximaal vijf regels handmatig bewerken of een snelle instelling toepassen. Het Media-filter toont bij geavanceerde instellingen de bijlagetypen en het URL-beleid.
+
+De sectie **Auto Threads** op het dashboard opent de bouwer voor EN/OF/NIET, regexen, rollen, gebruikers en webhooks. Je kunt ook [een overdraagbare regelset importeren of exporteren](../advanced/matching-rulesets). In Discord zijn deze geavanceerde instellingen alleen te bekijken.
+
+### Configureren via het dashboard
+
+Bij het aanmaken volg je vier stappen: **Kanaal**, **Trigger**, **Threadnaam** en **Controleren**. Een specifiek kanaal is standaard geselecteerd. Kies bij **Geavanceerde instellingen** **Hele server** voor geschikte tekstkanalen. Hiervoor moet je servereigenaar of beheerder zijn of **Server beheren** hebben. De bot controleert vóór het maken van elke thread zijn machtigingen in het werkelijke bronkanaal. Bij bewerking van een bestaande configuratie groepeert het tabblad **Configuratie** de belangrijkste keuzes. Aangepaste voorwaarden, gedetailleerde naamgeving, media, machtigingen, evaluatievolgorde en import/export staan bij **Geavanceerde instellingen**. Het openen van het formulier vervangt bestaande aangepaste regels nooit. Vervanging door een eenvoudige instelling vereist bevestiging.
+
+Het tabblad **Automatisch verwijderen** blijft direct toegankelijk. Kies **Bericht behouden**, **Waarschuwen zonder verwijderen** of **Automatisch verwijderen**. Verwijdering geldt alleen voor berichten die geen actieve kanaal- of serverbrede configuratie accepteert. Het filter **Alle berichten** kan afwijzing niet inschakelen. De eerste configuratie die voor afwijzing in aanmerking komt, bepaalt de verwijderinstellingen. Bots en webhooks die door alle configuraties worden genegeerd, worden eveneens niet afgewezen. Een automatisch bericht dat een configuratie wel toestaat, kan worden afgewezen als het niet aan de voorwaarden voldoet. Controleer vóór serverbrede afwijzing de gevolgen voor alle betrokken kanalen.
+
+De vertraging voor het verwijderen van berichten loopt van 0 tot 86.400 seconden. De openbare waarschuwing heeft een eigen vertraging van minstens 60 seconden. Laat dat veld leeg als de waarschuwing moet blijven staan. Je kunt de waarschuwing aanpassen en de auteur via een privébericht een kopie sturen zonder dat Auto Threads de inhoud opslaat. Bots en webhooks ontvangen geen privéberichten. Deze optie verwijdert niet het oorspronkelijke bericht waarmee een thread is gemaakt.
+
+**Kanaal wijzigen** of het bereik wijzigen op het dashboard verplaatst alleen deze configuratie. Auto Threads controleert je machtiging **Kanalen beheren** voor een specifiek kanaal en **Server beheren** voor een serverbreed bereik. De botmachtigingen worden in het werkelijke bronkanaal gecontroleerd. Een expliciete delegatie voor `/config` geldt voor handelingen in Discord en geeft geen toegang tot de website. Is een bestemmingslimiet bereikt, dan blijven bestaande configuraties werken en bewerkbaar, maar wordt verplaatsing naar een nieuwe bestemming geweigerd. Een nieuwe configuratie binnen een bestaande bestemming blijft mogelijk.
+
+Als een andere beheerder de configuratie wijzigt terwijl jouw paneel openstaat, weigert Auto Threads de verouderde handeling en laadt de huidige status opnieuw.
+
+Bij filters die niet-passende berichten afwijzen, toont het dashboard een voorbeeld van de openbare waarschuwing. Variabelen zoals `{user}` en `{delay}` krijgen voorbeeldwaarden zonder iets in het kanaal te plaatsen.
+
+De configuratiekiezer staat over de volle breedte boven het formulier. Sleep naamgevingsregels bij geavanceerde instellingen of gebruik de pijltjestoetsen om hun volgorde te veranderen. De eerste regel die een titel oplevert, wordt gebruikt. Kopieer of download de JSON-regelset en plak JSON of open een bestand van maximaal 64 KiB om deze in het concept te importeren. Geconfigureerde rol- en gebruikers-ID's kunnen in het bestand staan. Controleer het vóór delen.
+
+## Verwijderen en herstellen
+
+Verwijder een configuratie op het dashboard met expliciete bevestiging. Ze wordt onmiddellijk uitgeschakeld, maar instellingen en historische bestemming blijven 30 dagen bewaard. Selecteer haar in die periode opnieuw en kies **Herstellen**. Historisch herstel blijft beschikbaar, ook als de server boven een toekomstige limiet zit.
+
+Na 30 dagen wordt de configuratie definitief gewist en moet je haar opnieuw maken.
+
+## Editor en automatische berichten
+
+De gedeelde Components V2-editor wordt gebruikt voor stickyberichten, toekomstige welkomstberichten in threads en de pagina **Een bericht verzenden**. Voeg tekst, containers, secties, galerijen, scheidingstekens en linkknoppen toe. Voeg rollen, kanalen en serveremoji's in. Rollen krijgen hun Discord-kleur in suggesties en voorbeelden. In het tekstveld verschijnen vermeldingen als chips en aangepaste emoji's als afbeeldingen. Hun Discord-codes blijven behouden in JSON en het klembord. Rolmeldingen staan standaard uit en moeten expliciet worden ingeschakeld.
+
+Verplaats blokken omhoog of omlaag met de greep links, met muis of toetsenbord, of met de pijlen rechts. Slepen verplaatst het hele blok en begint alleen bij de greep. Breng de greep naar de boven- of onderrand van het scherm om te scrollen. Laat een blok in een container of het hoofdtoevoeggebied los om het naar buiten te verplaatsen. Het menu **Verplaatsen naar…** ondersteunt deze verplaatsingen ook met het toetsenbord. Een container verdwijnt automatisch als het laatste blok eruit wordt verplaatst. Na succesvol verzenden biedt het venster **Bericht verzonden** een link naar het Discord-bericht. Tekstvelden groeien mee met de inhoud. **Toevoegen** opent een compacte lijst. Selecteer tekst voor opmaakopties. Typ `@`, `#` of `:` voor suggesties voor rollen, kanalen of emoji's. Maak ongedaan met Cmd/Ctrl+Z en voer opnieuw uit met Cmd/Ctrl+Shift+Z. Een containerkleur is optioneel: voer een hexadecimale waarde in of kies een kleur met het kleurvlak. Wis het veld om de kleur te verwijderen. Fouten wijzen het betreffende blok aan en leggen de oplossing uit. Nieuwe concepten bevatten een kort vervangbaar bericht. Het voorbeeld gebruikt de naam, avatar en rolkleur van de bot. Het verificatievinkje wordt in het voorbeeld nagebootst.
+
+Wanneer je een eenmalige verzending verlaat, is bevestiging nodig, ook als het eerste bericht niet is bewerkt. Kies **Wachten op resultaat** om de verzending te blijven volgen. Verlaat je de pagina toch, controleer dan het Discord-kanaal vóór een nieuwe poging. Het bericht kan al gepubliceerd zijn.
+
+Het tabblad **JSON** behoudt klassieke formaten zonder embedbouwer, markeert syntax en formatteert geldig geplakte JSON. Het voorbeeld gebruikt het webhookprofiel en laadt externe afbeeldingen alleen wanneer jij dat toestaat.
+
+Sleep een afbeelding naar het uploadgebied of klik erop om een bestand of URL te kiezen. Beschrijving en spoileropties verschijnen na de selectie. Upload een afbeelding tot **5 MB (5.000.000 bytes)**, ook HEIC/HEIF, AVIF of TIFF, met automatische conversie. Gebruik voor grotere bestanden een HTTPS-URL. Welkomstberichten kunnen automatisch worden vastgemaakt. **Hernoemen** en **Archiveren** hebben elk een eigen beleid: uitgeschakeld, alleen moderators of auteur en moderators. Deze instellingen gelden voor toekomstige berichten. Eenmalige verzending gebruikt de bot of een webhook en geeft een link naar het gepubliceerde bericht terug.
+
+Je kunt een stickybericht ook aan deze configuratie koppelen zodat het in elke nieuwe thread verschijnt en naar onderen wordt verplaatst. Stel dit in onder **Sticky Messages** met als doel **Threads van een Auto Threads-configuratie**. [Sticky Messages in threads configureren](./sticky-message).

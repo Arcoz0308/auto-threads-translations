@@ -1,0 +1,106 @@
+---
+title: Manage Auto Thread configurations
+description: Organize multiple configurations, priorities, destinations, naming rules, and permissions.
+---
+
+Auto Threads, AutoReact, channel stickies and dashboard message delivery support **text and announcement channels**. Server-wide rules include both. JSON import/export uses the same destinations. A thread created from an announcement keeps its linked thread sticky. Forum, media, voice and stage channels are not supported destinations; Auto Threads does not create nested threads.
+
+## Open the configuration panel
+
+Run the following command in Discord:
+
+```text
+/config autothreads
+```
+
+The optional `configuration` argument lets you search by configuration name, channel, or identifier and open that configuration directly.
+
+<Callout title="Required permission">
+For a channel configuration, you must be able to view the channel and have **Manage Channels**, or have an explicit delegation of the `/config` command. For a server-wide configuration, you must be the owner, an administrator, have **Manage Server**, or have that delegation. Set delegation for a member or role in **Server Settings → Integrations → Auto Threads → /config**. It does not grant dashboard access, which requires being the owner, an administrator, or having **Manage Server**.
+</Callout>
+
+The same panel lets you [create a simple configuration](../getting-started/first-configuration), review it, pause it, or resume it. Follow its direct dashboard link for detailed settings.
+
+## Choose a configuration
+
+1. Browse the paginated list and select a configuration by name.
+2. The panel shows its destination, filter, state, and priority.
+3. Enable or disable the configuration as needed. The panel link opens its dashboard editor.
+
+One channel may have several configurations. An advanced configuration can also cover all eligible text channels in the server. Auto Threads always tries channel configurations before server-wide configurations, in priority order within each scope. The first match creates a thread in the source channel; source-message uniqueness prevents duplicates. Change the order in the dashboard. An **Any message** configuration is a fallback; keep it last in its scope so it does not mask later entries. Rejection is applied only after all eligible alternatives fail.
+
+## Naming rules
+
+A configuration has one to five ordered rules. Auto Threads uses the first rule whose variables are all available. An unavailable variable skips that rule and tries the next one.
+
+| Variable | Value |
+| --- | --- |
+| `{firstLine}` | First non-empty line of the message |
+| `{urlTitle}` | Title of the first usable URL |
+| `{domain}` | Domain of that URL |
+| `{mediaFilename}` | Name of a usable media file |
+| `{displayName}` | Author's server display name |
+| `{username}` | Author's Discord username |
+| `{channelName}` | Source channel name |
+| `{categoryName}` | Source category name, when available |
+| `{guildName}` | Server name |
+| `{channelId}` | Source channel ID |
+| `{messageId}` | Source message ID |
+| `{date}` | Message creation date, `YYYY-MM-DD` in UTC |
+| `{time}` | Message creation time in UTC |
+
+Example: `[{channelName}] {displayName} — {firstLine}`. Discord limits the final thread name to 100 characters.
+
+The **Smart**, **Author**, **First line**, **URL title**, and **Text then media** quick presets install several rules in one action. You can then customize them in the editor.
+
+If no rule produces a name, the author's display name and then username are used as the final fallback.
+
+## View the configuration
+
+The Discord panel shows the filter, its readable summary, naming rules, and enabled state. Media and rejection settings live in the dashboard under **Advanced settings** and **Automatic deletion**, respectively. Controls that have no effect for the selected filter are hidden.
+
+## Enable or disable
+
+**Disable** immediately stops new thread creation but keeps every setting. **Enable** restores the same configuration. Active destinations are currently unlimited by default. If a limit is enabled, all server-wide configurations together count as one destination, and each distinct channel counts as one destination.
+
+## Edit
+
+In the dashboard, matching and naming remain independent. You can rename the configuration, change its filter without losing naming rules, edit up to five rules manually, or apply a quick preset. The Media filter exposes attachment types and URL policy in advanced settings.
+
+The dashboard **Autothreads** section opens the AND/OR/NOT builder, regex, roles, users, and webhooks. It also lets you [import or export a portable ruleset](../advanced/matching-rulesets). These advanced settings are read-only in Discord.
+
+### Configure from the dashboard
+
+Creation is guided through four steps: **Channel**, **Trigger**, **Thread name**, and **Review**. A specific channel is the default. Under **Advanced settings**, choose **Entire server** to cover eligible text channels; this scope requires server owner, Administrator, or Manage Server access. The bot checks its permissions in the actual source channel before each thread is created. When editing an existing configuration, the **Configuration** tab groups the essential choices. Custom conditions, detailed naming, media, permissions, evaluation order, and import/export are available under **Advanced settings**. Opening the form never replaces existing custom rules; replacing them with a simple preset requires confirmation.
+
+The **Automatic deletion** tab stays directly accessible. Choose **Keep the message**, **Warn without deleting**, or **Delete automatically**. Deletion applies only to messages that no active channel or server-wide configuration accepts. The **All messages** filter cannot enable rejection. The first configuration eligible for rejection supplies the deletion settings; bots and webhooks ignored by every configuration are also excluded from rejection. An automated message allowed by a configuration may be rejected if its conditions do not match. Review the effect across all covered channels before enabling rejection on a server-wide rule.
+
+The message deletion delay ranges from 0 to 86,400 seconds. The public warning has its own delay of at least 60 seconds; leave that field blank to keep it. You can customize the warning and request a copy by DM to the author without Auto Threads storing the content. Bots and webhooks do not receive DMs. This option does not delete the original message that created a thread.
+
+**Change channel** or scope in the dashboard moves only this configuration. Auto Threads checks your Manage Channels permission for a specific channel and Manage Server for the server-wide scope; bot permissions are checked in the actual source channel. An explicit `/config` delegation applies to actions available in Discord and does not grant web access. When a destination limit is reached, existing configurations remain editable and keep working, but a move to a new destination is denied. Adding another configuration to an established destination remains allowed.
+
+If another administrator changes the configuration while your panel is open, Auto Threads rejects the stale action and reloads the current state.
+
+For filters that reject non-matching messages, the dashboard previews the public rejection notice. Variables such as `{user}` and `{delay}` use representative values without posting anything in the channel.
+
+The configuration selector spans the width above the form. In advanced settings, drag naming rules or use the arrow buttons to change their order: the first rule that produces a title is used. Copy or download the JSON ruleset, then paste JSON or open a file (up to 64 KiB) to import it into the draft. Configured role and user IDs may appear in the file; check it before sharing.
+
+## Delete and restore
+
+Delete in the dashboard, with explicit confirmation. It immediately disables the configuration but keeps its settings and historical destination for 30 days. During that period, select it again and choose **Restore**. Historical restoration remains available even if the server exceeds a future limit.
+
+After 30 days, the configuration is permanently purged and must be recreated.
+
+## Editor and automatic messages
+
+The shared Components V2 editor serves sticky messages, future thread-welcome messages and the **Send a message** page. Add text, containers, sections, galleries, separators and link buttons. Insert roles, channels and server emoji. Roles use their Discord color in suggestions and the preview. In the writing field, mentions appear as chips and custom emoji as images; their Discord codes are preserved in JSON and the clipboard. Role notifications are off by default and enabled explicitly.
+
+Move blocks up or down using the handle on the left, with a mouse or keyboard, or the arrows on the right. Dragging moves the entire block and starts only from the handle. Move the handle near the top or bottom of the screen to scroll. Drop a block into a container or the main add area to move it outside; the **Move to…** menu also supports these moves with the keyboard. The container is removed automatically when its last block is moved elsewhere. After a successful send, a **Message sent** dialog offers a link to the Discord message. Text fields grow automatically with their content. **Add** opens a compact list. Select text to show formatting options; type `@`, `#` or `:` for role, channel or emoji suggestions. Undo with Cmd/Ctrl+Z and redo with Cmd/Ctrl+Shift+Z. Container color is optional: enter a hexadecimal value or choose it with the color square. Clearing the field removes the color. Errors identify the affected block and explain how to fix it. New drafts include a short message you can replace. The preview uses the bot’s name, avatar and role color; its verified badge is simulated for the preview.
+
+Leaving during a one-off send requires confirmation, even if the initial message was not edited. Choose **Wait for the result** to keep tracking the send. If you leave anyway, check the Discord channel before retrying: the message may already have been published.
+
+The **JSON** tab preserves classic formats without an embed builder, highlights syntax and formats valid pasted JSON. Preview uses the webhook profile and loads external images only when you choose to enable them.
+
+Drop an image into the upload area, or click it to choose a file or URL. Description and spoiler options appear after selection. Upload an image up to **5 MB (5,000,000 bytes)**, including HEIC/HEIF, AVIF or TIFF, with automatic conversion. Use an HTTPS URL for larger files. Welcome messages can be pinned automatically; **Rename** and **Archive** each have an independent disabled, moderators-only, or author-and-moderators policy. These settings apply to future messages. One-off sending uses the bot or a webhook and returns the published message link.
+
+A sticky can also be linked to this configuration to appear and move to the bottom in each new thread. Configure it under **Sticky Messages**, targeting **Threads from an Auto Threads configuration**. [Configure thread stickies](./sticky-message).
