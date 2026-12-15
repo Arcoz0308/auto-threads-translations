@@ -83,6 +83,8 @@ Open the **Thread behavior** tab of the Auto Threads configuration in the dashbo
 
 **When the source message is deleted** defaults to **Do nothing**. Choose **Archive** to archive the thread, or **Smart** to delete a thread that has received no messages except Auto Threads' own welcome message and archive one that has received another message. A message still counts if it was later deleted. A linked thread sticky or a message from another bot counts as activity. If activity cannot be verified, Smart archives the thread when possible. A webhook welcome or pin notice can make the message count inconclusive. Deleting a thread requires the bot's **Manage Threads** or **Manage Channels** permission.
 
+An archive permission failure appears among incidents for the source channel in the dashboard and in `/config`. Rechecking permissions does not retry archiving.
+
 This policy applies for 30 days after thread creation, including existing threads whose source message and configuration are still linked by an execution record. It runs when Discord delivers the source-message deletion event. After that record expires, Auto Threads cannot identify the thread from the deleted source message.
 
 **Change channel** or scope in the dashboard moves only this configuration. Auto Threads checks your Manage Channels permission for a specific channel and Manage Server for the server-wide scope; bot permissions are checked in the actual source channel. An explicit `/config` delegation applies to actions available in Discord and does not grant web access. When a destination limit is reached, existing configurations remain editable and keep working, but a move to a new destination is denied. Adding another configuration to an established destination remains allowed.

@@ -251,6 +251,7 @@
     "empty": "Aucun incident récent dans vos salons accessibles.",
     "resolved": "Permissions restaurées",
     "deleteNotReplayed": "Le message concerné n’a pas été supprimé automatiquement ; la revérification ne rejoue pas cette suppression.",
+    "archiveNotReplayed": "Le fil concerné n’a pas été archivé automatiquement. La revérification ne rejoue pas cet archivage.",
     "back": "Retour aux configurations",
     "recheck": "Revérifier",
     "ready": "Les permissions nécessaires sont maintenant présentes. L’incident est marqué résolu ; l’action passée n’a pas été rejouée.",
@@ -260,6 +261,7 @@
     "permissions": {
       "ViewChannel": "Voir le salon",
       "ManageMessages": "Gérer les messages",
+      "ManageThreads": "Gérer les fils",
       "CreatePublicThreads": "Créer des fils publics",
       "SendMessages": "Envoyer des messages",
       "SendMessagesInThreads": "Envoyer des messages dans les fils",
@@ -274,6 +276,7 @@
     "lastSeen": "{{count}} occurrence(s) · dernière : {{date}} UTC",
     "actions": {
       "CREATE_THREAD": "Création de fil",
+      "ARCHIVE_THREAD": "Archivage de fil",
       "DELETE_MESSAGE": "Suppression de message",
       "SEND_MESSAGE": "Envoi de message",
       "ADD_REACTION": "Ajout de réaction",

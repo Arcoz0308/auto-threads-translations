@@ -29,9 +29,11 @@
     "discordFailure": "Discord a signalé un échec. La cause exacte et le résultat final de l’action ne peuvent pas être confirmés ici.",
     "emojiDeleted": "Emoji supprimé. Discord a confirmé qu’un emoji personnalisé utilisé par AutoReact est absent du serveur. Modifiez les réactions de la règle concernée. La règle reste active et un nouvel échec peut recréer cette notification.",
     "notReplayed": "La suppression n’a pas pu être effectuée. Une vérification ne relancera pas la suppression de cet ancien message.",
+    "archiveNotReplayed": "L’archivage n’a pas pu être effectué. Une vérification ne relancera pas l’archivage de ce fil.",
     "unknownPermission": "Permission Discord requise",
     "action": {
       "CREATE_THREAD": "Créer un fil",
+      "ARCHIVE_THREAD": "Archiver un fil",
       "DELETE_MESSAGE": "Supprimer un message",
       "SEND_MESSAGE": "Envoyer un message",
       "ADD_REACTION": "Ajouter une réaction",
@@ -41,6 +43,7 @@
     "permission": {
       "ViewChannel": "Voir le salon",
       "ManageMessages": "Gérer les messages",
+      "ManageThreads": "Gérer les fils",
       "CreatePublicThreads": "Créer des fils publics",
       "SendMessages": "Envoyer des messages",
       "SendMessagesInThreads": "Envoyer des messages dans les fils",

@@ -29,9 +29,11 @@
     "discordFailure": "Discord reported a failure. This view cannot confirm its exact cause or the action’s final outcome.",
     "emojiDeleted": "Emoji deleted. Discord confirmed that a custom emoji used by AutoReact is absent from the server. Update the reactions in the affected rule. The rule remains active and a new failure can recreate this notification.",
     "notReplayed": "Deletion could not be completed. A permission check will not retry deletion of this earlier message.",
+    "archiveNotReplayed": "Archiving could not be completed. A permission check will not retry archiving this earlier thread.",
     "unknownPermission": "Required Discord permission",
     "action": {
       "CREATE_THREAD": "Create a thread",
+      "ARCHIVE_THREAD": "Archive a thread",
       "DELETE_MESSAGE": "Delete a message",
       "SEND_MESSAGE": "Send a message",
       "ADD_REACTION": "Add a reaction",
@@ -41,6 +43,7 @@
     "permission": {
       "ViewChannel": "View Channel",
       "ManageMessages": "Manage Messages",
+      "ManageThreads": "Manage Threads",
       "CreatePublicThreads": "Create Public Threads",
       "SendMessages": "Send Messages",
       "SendMessagesInThreads": "Send Messages in Threads",

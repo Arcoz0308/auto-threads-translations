@@ -268,6 +268,7 @@
     "empty": "Geen recente incidenten in kanalen die je kunt bekijken.",
     "resolved": "Machtigingen hersteld",
     "deleteNotReplayed": "Het betreffende bericht is niet automatisch verwijderd. De machtigingscontrole probeert die verwijdering niet opnieuw.",
+    "archiveNotReplayed": "De betreffende thread is niet automatisch gearchiveerd. De machtigingscontrole probeert die archivering niet opnieuw.",
     "back": "Terug naar configuraties",
     "recheck": "Opnieuw controleren",
     "ready": "De vereiste machtigingen zijn nu aanwezig. Het incident is opgelost; de eerdere actie is niet herhaald.",
@@ -277,6 +278,7 @@
     "permissions": {
       "ViewChannel": "Kanaal bekijken",
       "ManageMessages": "Berichten beheren",
+      "ManageThreads": "Threads beheren",
       "CreatePublicThreads": "Openbare threads maken",
       "SendMessages": "Berichten versturen",
       "SendMessagesInThreads": "Berichten in threads versturen",
@@ -291,6 +293,7 @@
     "lastSeen": "{{count}} keer gezien · laatst: {{date}} UTC",
     "actions": {
       "CREATE_THREAD": "Thread maken",
+      "ARCHIVE_THREAD": "Thread archiveren",
       "DELETE_MESSAGE": "Bericht verwijderen",
       "SEND_MESSAGE": "Bericht versturen",
       "ADD_REACTION": "Reactie toevoegen",

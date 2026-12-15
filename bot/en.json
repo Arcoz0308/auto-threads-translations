@@ -251,6 +251,7 @@
     "empty": "No recent incidents in your accessible channels.",
     "resolved": "Permissions restored",
     "deleteNotReplayed": "The affected message was not automatically deleted; rechecking does not replay that deletion.",
+    "archiveNotReplayed": "The affected thread was not automatically archived. Rechecking does not replay that archival.",
     "back": "Back to configurations",
     "recheck": "Recheck",
     "ready": "The required permissions are now present. The incident is marked resolved; the past action was not replayed.",
@@ -260,6 +261,7 @@
     "permissions": {
       "ViewChannel": "View Channel",
       "ManageMessages": "Manage Messages",
+      "ManageThreads": "Manage Threads",
       "CreatePublicThreads": "Create Public Threads",
       "SendMessages": "Send Messages",
       "SendMessagesInThreads": "Send Messages in Threads",
@@ -274,6 +276,7 @@
     "lastSeen": "{{count}} occurrence(s) · last: {{date}} UTC",
     "actions": {
       "CREATE_THREAD": "Thread creation",
+      "ARCHIVE_THREAD": "Thread archiving",
       "DELETE_MESSAGE": "Message deletion",
       "SEND_MESSAGE": "Message sending",
       "ADD_REACTION": "Reaction adding",

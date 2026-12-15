@@ -29,9 +29,11 @@
     "discordFailure": "Discord meldde een fout. Deze weergave kan de precieze oorzaak of de uiteindelijke uitkomst van de actie niet bevestigen.",
     "emojiDeleted": "Emoji verwijderd. Discord heeft bevestigd dat een aangepaste emoji van AutoReact ontbreekt op de server. Pas de reacties van de betrokken regel aan. De regel blijft actief en een nieuwe fout kan deze melding opnieuw aanmaken.",
     "notReplayed": "Verwijderen kon niet worden voltooid. Een machtigingscontrole probeert het eerdere bericht niet opnieuw te verwijderen.",
+    "archiveNotReplayed": "Archiveren kon niet worden voltooid. Een machtigingscontrole probeert de eerdere thread niet opnieuw te archiveren.",
     "unknownPermission": "Vereist Discord-machtiging",
     "action": {
       "CREATE_THREAD": "Een thread maken",
+      "ARCHIVE_THREAD": "Een thread archiveren",
       "DELETE_MESSAGE": "Een bericht verwijderen",
       "SEND_MESSAGE": "Een bericht versturen",
       "ADD_REACTION": "Een reactie toevoegen",
@@ -41,6 +43,7 @@
     "permission": {
       "ViewChannel": "Kanaal bekijken",
       "ManageMessages": "Berichten beheren",
+      "ManageThreads": "Threads beheren",
       "CreatePublicThreads": "Openbare threads maken",
       "SendMessages": "Berichten versturen",
       "SendMessagesInThreads": "Berichten in threads versturen",
