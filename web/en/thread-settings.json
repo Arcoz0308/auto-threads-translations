@@ -1,0 +1,20 @@
+{
+  "tab": "Thread behavior",
+  "heading": "Thread settings",
+  "description": "These settings apply to threads created by this configuration.",
+  "archiveDuration": "Archive after inactivity",
+  "archiveDefault": "Use the channel setting",
+  "archiveHour": "1 hour",
+  "archiveDay": "1 day",
+  "archiveThreeDays": "3 days",
+  "archiveWeek": "7 days",
+  "slowmode": "Thread slowmode",
+  "slowmodeHelp": "Examples: 30s, 5m, or 6h. Enter 0 to turn slowmode off, or leave it blank to use the channel setting.",
+  "slowmodePlaceholder": "Use the channel setting",
+  "sourceDeletion": "When the original message is deleted",
+  "sourceDeletionNone": "Do nothing",
+  "sourceDeletionArchive": "Archive the thread",
+  "sourceDeletionSmart": "Smart",
+  "sourceDeletionHelp": "Applies during the first 30 days after thread creation, including existing threads with a creation record. Smart deletes an empty thread or one that has received only its Auto Threads welcome message. If anyone sent another message, even one later deleted, Smart archives the thread. When activity cannot be verified, Smart archives when possible.",
+  "slowmodeInvalid": "Enter a valid duration from 0 to 6 hours, such as 1h 30m."
+}

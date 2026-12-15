@@ -1,0 +1,20 @@
+{
+  "tab": "Comportement du fil",
+  "heading": "Réglages du fil",
+  "description": "Ces réglages s’appliquent aux fils créés par cette configuration.",
+  "archiveDuration": "Archiver après une période d’inactivité",
+  "archiveDefault": "Utiliser le réglage du salon",
+  "archiveHour": "1 heure",
+  "archiveDay": "1 jour",
+  "archiveThreeDays": "3 jours",
+  "archiveWeek": "7 jours",
+  "slowmode": "Mode lent du fil",
+  "slowmodeHelp": "Exemples : 30s, 5m ou 6h. Saisissez 0 pour désactiver le mode lent, ou laissez vide pour reprendre le réglage du salon.",
+  "slowmodePlaceholder": "Utiliser le réglage du salon",
+  "sourceDeletion": "Si le message d’origine est supprimé",
+  "sourceDeletionNone": "Ne rien faire",
+  "sourceDeletionArchive": "Archiver le fil",
+  "sourceDeletionSmart": "Smart",
+  "sourceDeletionHelp": "S’applique pendant les 30 premiers jours après la création du fil, y compris aux fils existants dont la trace de création est conservée. Smart supprime un fil vide ou qui n’a reçu que son accueil Auto Threads. Si un autre message a été envoyé, même supprimé depuis, Smart archive le fil. Si l’activité ne peut pas être vérifiée, Smart archive le fil quand c’est possible.",
+  "slowmodeInvalid": "Saisissez une durée valide de 0 à 6 heures, par exemple 1h 30m."
+}

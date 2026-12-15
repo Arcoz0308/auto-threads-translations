@@ -1,0 +1,20 @@
+{
+  "tab": "Threadgedrag",
+  "heading": "Threadinstellingen",
+  "description": "Deze instellingen gelden voor threads die door deze configuratie worden aangemaakt.",
+  "archiveDuration": "Archiveren na inactiviteit",
+  "archiveDefault": "Kanaalinstelling gebruiken",
+  "archiveHour": "1 uur",
+  "archiveDay": "1 dag",
+  "archiveThreeDays": "3 dagen",
+  "archiveWeek": "7 dagen",
+  "slowmode": "Slowmode van de thread",
+  "slowmodeHelp": "Voorbeelden: 30s, 5m of 6h. Voer 0 in om slowmode uit te schakelen of laat het veld leeg om de kanaalinstelling te gebruiken.",
+  "slowmodePlaceholder": "Kanaalinstelling gebruiken",
+  "sourceDeletion": "Wanneer het oorspronkelijke bericht wordt verwijderd",
+  "sourceDeletionNone": "Niets doen",
+  "sourceDeletionArchive": "Thread archiveren",
+  "sourceDeletionSmart": "Smart",
+  "sourceDeletionHelp": "Geldt gedurende de eerste 30 dagen na het aanmaken van de thread, ook voor bestaande threads met een bewaard aanmaakrecord. Smart verwijdert een lege thread of een thread die alleen het Auto Threads-welkomstbericht heeft ontvangen. Als er een ander bericht is verstuurd, ook als het later is verwijderd, archiveert Smart de thread. Als activiteit niet kan worden gecontroleerd, archiveert Smart de thread indien mogelijk.",
+  "slowmodeInvalid": "Voer een geldige duur van 0 tot 6 uur in, bijvoorbeeld 1h 30m."
+}

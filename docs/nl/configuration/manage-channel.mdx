@@ -77,6 +77,14 @@ Het tabblad **Automatisch verwijderen** blijft direct toegankelijk. Kies **Beric
 
 De vertraging voor het verwijderen van berichten loopt van 0 tot 86.400 seconden. De openbare waarschuwing heeft een eigen vertraging van minstens 60 seconden. Laat dat veld leeg als de waarschuwing moet blijven staan. Je kunt de waarschuwing aanpassen en de auteur via een privébericht een kopie sturen zonder dat Auto Threads de inhoud opslaat. Bots en webhooks ontvangen geen privéberichten. Deze optie verwijdert niet het oorspronkelijke bericht waarmee een thread is gemaakt.
 
+### Levensduur van een thread
+
+Open in het dashboard het tabblad **Threadgedrag** van de Auto Threads-configuratie. De **duur tot automatisch archiveren** neemt standaard de instelling van het bronkanaal over. Je kunt ook 1 uur, 1 dag, 3 dagen of 7 dagen inactiviteit kiezen. Laat **Slowmode van de thread** leeg om de kanaalinstelling te gebruiken. Voer een aantal seconden of een duur zoals `30s`, `5m` of `6h` in. Voer `0` in om slowmode uit te schakelen. Deze twee instellingen gelden voor nieuw aangemaakte threads.
+
+**Wanneer het oorspronkelijke bericht wordt verwijderd** staat standaard op **Niets doen**. Kies **Archiveren** om de thread te archiveren, of **Smart** om een thread te verwijderen als deze alleen het welkomstbericht van Auto Threads bevat en anders te archiveren. Een bericht telt ook mee als het later is verwijderd. Een gekoppeld stickybericht of een bericht van een andere bot telt als activiteit. Als de activiteit niet kan worden vastgesteld, archiveert Smart de thread waar mogelijk. Voor het verwijderen van een thread heeft de bot **Threads beheren** of **Kanalen beheren** nodig.
+
+Dit beleid geldt gedurende 30 dagen na het aanmaken van de thread, ook voor bestaande threads waarvan een uitvoeringsrecord het oorspronkelijke bericht nog aan de configuratie koppelt. Het wordt toegepast wanneer Discord de verwijdering van het oorspronkelijke bericht doorgeeft. Zodra dat record verloopt, kan Auto Threads de thread niet meer aan dat bericht koppelen.
+
 **Kanaal wijzigen** of het bereik wijzigen op het dashboard verplaatst alleen deze configuratie. Auto Threads controleert je machtiging **Kanalen beheren** voor een specifiek kanaal en **Server beheren** voor een serverbreed bereik. De botmachtigingen worden in het werkelijke bronkanaal gecontroleerd. Een expliciete delegatie voor `/config` geldt voor handelingen in Discord en geeft geen toegang tot de website. Is een bestemmingslimiet bereikt, dan blijven bestaande configuraties werken en bewerkbaar, maar wordt verplaatsing naar een nieuwe bestemming geweigerd. Een nieuwe configuratie binnen een bestaande bestemming blijft mogelijk.
 
 Als een andere beheerder de configuratie wijzigt terwijl jouw paneel openstaat, weigert Auto Threads de verouderde handeling en laadt de huidige status opnieuw.
