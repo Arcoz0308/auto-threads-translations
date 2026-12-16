@@ -1,0 +1,10 @@
+{
+  "placeholder": "Search for a role…",
+  "noResults": "No role found.",
+  "showRoles": "Show roles",
+  "clear": "Clear the role",
+  "selectedRoles": "Selected roles",
+  "removeRole": "Remove {role}",
+  "chipHint": "Press Backspace or Delete to remove",
+  "unknownRole": "Deleted role ({role})"
+}

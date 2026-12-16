@@ -1,0 +1,10 @@
+{
+  "placeholder": "Rechercher un rôle…",
+  "noResults": "Aucun rôle trouvé.",
+  "showRoles": "Afficher les rôles",
+  "clear": "Retirer le rôle",
+  "selectedRoles": "Rôles sélectionnés",
+  "removeRole": "Retirer {role}",
+  "chipHint": "Appuyez sur Retour arrière ou Suppr pour retirer",
+  "unknownRole": "Rôle supprimé ({role})"
+}

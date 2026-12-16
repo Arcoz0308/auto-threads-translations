@@ -1,0 +1,10 @@
+{
+  "placeholder": "Zoek een rol…",
+  "noResults": "Geen rol gevonden.",
+  "showRoles": "Rollen tonen",
+  "clear": "Rol wissen",
+  "selectedRoles": "Geselecteerde rollen",
+  "removeRole": "{role} verwijderen",
+  "chipHint": "Druk op Backspace of Delete om te verwijderen",
+  "unknownRole": "Verwijderde rol ({role})"
+}
