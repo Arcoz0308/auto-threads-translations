@@ -23,7 +23,7 @@ A sticky or thread-welcome message’s Markdown or JSON content, any URLs, and w
 
 Dashboard sign-in stores the Discord account identity and avatar, encrypted OAuth tokens, and a session whose token is stored as an HMAC. The manageable-server list is read from Discord and reused for 15 seconds during navigation in a bounded memory cache; it is not stored in the database.
 
-Images voluntarily uploaded in the editor (up to 5 MB), including HEIC/HEIF, AVIF and TIFF, are converted locally to WebP without photo metadata and stored privately without AI. HTTPS URLs support larger images. External previews load only after opt-in.
+Images voluntarily uploaded in the editor (up to 5 MB), including HEIC/HEIF, AVIF and TIFF, are converted locally to WebP without photo metadata and stored privately without AI. HTTPS URLs support larger images. External preview images load directly in your browser, which shares the usual network information with the image host.
 
 ## Retention
 
