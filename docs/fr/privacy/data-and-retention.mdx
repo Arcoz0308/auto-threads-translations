@@ -21,7 +21,7 @@ Lorsqu’une règle de nommage atteinte utilise `{urlTitle}`, le premier lien HT
 
 Le contenu Markdown ou JSON d’un message sticky ou d’accueil de fil, ses éventuelles URL et son profil webhook sont enregistrés comme configuration pour permettre sa republication. L’import volontaire d’un fichier JSON dans Discord télécharge ce fichier depuis le CDN Discord, avec une limite de 64 Kio et de 5 secondes.
 
-Les images importées volontairement dans l’éditeur (5 Mo maximum) sont converties localement en WebP sans métadonnées photo et conservées dans un stockage privé, sans IA. HEIC/HEIF, AVIF et TIFF sont acceptés. Une URL HTTPS permet d’utiliser une image plus grande. Les images externes de l’aperçu sont chargées directement par votre navigateur, ce qui transmet au site concerné les informations réseau habituelles.
+Les images importées volontairement dans l’éditeur (5 Mo maximum) sont converties localement en WebP sans métadonnées photo et conservées dans un stockage privé, sans IA. HEIC/HEIF, AVIF et TIFF sont acceptés. Une URL HTTPS permet d’utiliser une image plus grande. Les médias internes et les images des CDN Discord approuvés se chargent automatiquement. Les autres images se chargent après activation de leur aperçu. Votre navigateur contacte directement l’hébergeur de l’image et lui transmet les informations réseau habituelles.
 
 La connexion au tableau de bord conserve l’identité et l’avatar du compte Discord, des jetons OAuth chiffrés et une session dont le jeton est stocké sous forme de HMAC. La liste des serveurs gérables est consultée auprès de Discord et réutilisée pendant 15 secondes pour la navigation, dans un cache mémoire borné ; elle n’est pas enregistrée en base.
 
