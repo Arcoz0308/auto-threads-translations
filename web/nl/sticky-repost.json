@@ -1,0 +1,13 @@
+{
+  "repostHeading": "Welke berichten activeren het opnieuw plaatsen?",
+  "repostHelp": "Kies na welke berichten de sticky opnieuw moet verschijnen.",
+  "repostMessageCount": "Geschikte berichten vóór opnieuw plaatsen",
+  "repostMessageCountHelp": "Na elke plaatsing tellen alleen berichten die aan de detectieregels voldoen. Met waarde 3 plant het derde geschikte bericht een nieuwe plaatsing.",
+  "repostDelaySeconds": "Minimale tijd tussen plaatsingen (seconden)",
+  "repostDelaySecondsHelp": "De wachttijd begint zodra de laatste sticky is geplaatst. Is de berichtendrempel eerder bereikt, dan wacht het systeem de resterende tijd. Met 0 vervalt de wachttijd.",
+  "repostInactivityMinutes": "Inactiviteitsduur (minuten)",
+  "repostInactivityHelp": "Na deze pauze tussen geschikte berichten kan één nieuw geschikt bericht al een plaatsing plannen. De minimale tijd tussen plaatsingen blijft gelden.",
+  "repostInactivityOff": "Stel in op 0 om inactiviteit uit te schakelen.",
+  "repostInactivityDisabled": "Beschikbaar vanaf 2 geschikte berichten.",
+  "repostInvalid": "Corrigeer de waarden voor opnieuw plaatsen voordat je opslaat."
+}

@@ -1,0 +1,13 @@
+{
+  "repostHeading": "Which messages trigger reposting?",
+  "repostHelp": "Choose the messages after which the sticky should reappear.",
+  "repostMessageCount": "Eligible messages before reposting",
+  "repostMessageCountHelp": "Only messages that match the detection rules count after each repost. If you set this to 3, the third eligible message schedules a repost.",
+  "repostDelaySeconds": "Minimum time between reposts (seconds)",
+  "repostDelaySecondsHelp": "The timer starts when the last sticky is posted. If the message threshold is reached early, the repost waits for the remaining time. Set to 0 to skip the wait.",
+  "repostInactivityMinutes": "Inactivity period (minutes)",
+  "repostInactivityHelp": "After this gap between eligible messages, the next eligible message can schedule a repost on its own. The minimum time between reposts still applies.",
+  "repostInactivityOff": "Set to 0 to disable inactivity.",
+  "repostInactivityDisabled": "Available from 2 eligible messages.",
+  "repostInvalid": "Fix the repost values before saving."
+}

@@ -1,0 +1,13 @@
+{
+  "repostHeading": "Quels messages déclenchent la republication ?",
+  "repostHelp": "Choisissez les messages après lesquels le sticky doit réapparaître.",
+  "repostMessageCount": "Messages admissibles avant renvoi",
+  "repostMessageCountHelp": "Après chaque renvoi, seuls les messages qui correspondent aux règles de détection sont comptés. Avec 3, le troisième message admissible suffit à programmer un renvoi.",
+  "repostDelaySeconds": "Délai minimum entre renvois (secondes)",
+  "repostDelaySecondsHelp": "Le délai démarre à la publication du dernier sticky. Si le seuil est atteint avant la fin du délai, le renvoi attend le temps restant. 0 supprime cette attente.",
+  "repostInactivityMinutes": "Durée d’inactivité (minutes)",
+  "repostInactivityHelp": "Après cette durée entre deux messages admissibles, le prochain suffit à programmer un renvoi. Le délai minimum entre renvois s’applique toujours.",
+  "repostInactivityOff": "0 désactive l’inactivité.",
+  "repostInactivityDisabled": "Disponible à partir de 2 messages admissibles.",
+  "repostInvalid": "Corrigez les valeurs de republication avant d’enregistrer."
+}
