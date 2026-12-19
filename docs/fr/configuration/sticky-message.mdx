@@ -3,7 +3,9 @@ title: Sticky messages
 description: Maintenir un message explicatif au bas d’un salon ou des nouveaux fils Auto Threads.
 ---
 
-Utilisez `/config sticky-message` pour créer rapidement un sticky texte envoyé par le bot dans un salon, consulter son état et le mettre en pause ou le réactiver. Le dashboard permet de modifier le contenu, les déclencheurs et la livraison, et de le lier aux nouveaux fils d’une configuration Auto Threads. Chaque nouveau message humain admissible publie une nouvelle copie au bas du salon, puis supprime l’ancienne. Les bots, webhooks et copies sticky sont ignorés afin d’éviter toute boucle.
+Utilisez `/config sticky-message` pour créer rapidement un sticky texte envoyé par le bot dans un salon, consulter son état et le mettre en pause ou le réactiver. Le dashboard permet de modifier le contenu, les déclencheurs et la livraison, et de le lier aux nouveaux fils d’une configuration Auto Threads. Par défaut, chaque nouveau message humain admissible déclenche une nouvelle copie au bas du salon, puis la suppression de l’ancienne. Les bots, webhooks et copies sticky sont ignorés afin d’éviter toute boucle.
+
+Les trois réglages de republication sont modifiables dans le dashboard. Le sticky remonte après **1 message admissible** par défaut. Le délai minimum entre deux publications est de **15 secondes** ; un renvoi déclenché pendant ce délai attend sa fin. La durée d’inactivité est grisée lorsque le seuil est de 1 message. À partir de 2 messages, sa valeur par défaut est de **15 minutes** et `0` la désactive. Après cette pause entre deux messages admissibles, le prochain message déclenche le renvoi, sous réserve du délai minimum. Chaque fil compte ses messages séparément.
 
 ## Configuration rapide dans le dashboard
 

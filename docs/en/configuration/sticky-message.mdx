@@ -5,6 +5,8 @@ description: Keep an explanatory message at the bottom of a channel or new Auto 
 
 Use `/config sticky-message` to create a bot-sent text sticky in a channel, review its status, and pause or resume it. The dashboard edits content, triggers, and delivery and can also target new threads from an Auto Threads configuration. Every eligible human message posts a fresh copy at the bottom of the channel and then deletes the previous copy. Bots, webhooks, and sticky copies are ignored to prevent loops.
 
+All three repost settings are editable in the dashboard. The default threshold is **1 eligible message**, with a minimum of **15 seconds** between publications. A triggered repost waits until that delay ends. The inactivity period is disabled in the editor when the threshold is 1. From a threshold of 2, it defaults to **15 minutes**, and `0` turns it off. After that gap between eligible messages, the next eligible message triggers a repost, subject to the minimum delay. Each thread counts its messages separately.
+
 ## Quick setup in the dashboard
 
 1. Open [the dashboard](/en/dashboard), choose your server, then **Sticky Messages** and create a configuration.

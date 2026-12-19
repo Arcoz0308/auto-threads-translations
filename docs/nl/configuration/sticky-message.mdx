@@ -3,7 +3,9 @@ title: Sticky Messages
 description: Houd een toelichting onderaan een kanaal of nieuwe Auto Threads-threads zichtbaar.
 ---
 
-Gebruik `/config sticky-message` om een stickybericht met tekst van de bot in een kanaal te maken, de status te bekijken en het te pauzeren of hervatten. Op het dashboard kun je inhoud, activerende berichten en verzending bewerken en ook nieuwe threads van een Auto Threads-configuratie kiezen. Elk geschikt bericht van een persoon plaatst een nieuwe kopie onderaan het kanaal en verwijdert vervolgens de vorige. Bots, webhooks en kopieën van het stickybericht worden genegeerd om lussen te voorkomen.
+Gebruik `/config sticky-message` om een stickybericht met tekst van de bot in een kanaal te maken, de status te bekijken en het te pauzeren of hervatten. Op het dashboard kun je inhoud, activerende berichten en verzending bewerken en ook nieuwe threads van een Auto Threads-configuratie kiezen. Standaard activeert elk geschikt bericht van een persoon een nieuwe kopie onderaan het kanaal. Daarna wordt de vorige kopie verwijderd. Bots, webhooks en kopieën van het stickybericht worden genegeerd om lussen te voorkomen.
+
+Alle drie instellingen voor opnieuw plaatsen zijn op het dashboard aanpasbaar. De standaarddrempel is **1 geschikt bericht**, met minimaal **15 seconden** tussen publicaties. Een geactiveerde plaatsing wacht tot die tijd verstreken is. Bij een drempel van 1 is de inactiviteitsduur in de editor uitgeschakeld. Vanaf 2 berichten is de standaard **15 minuten** en schakelt `0` deze optie uit. Na die pauze tussen geschikte berichten activeert het volgende geschikte bericht een nieuwe plaatsing, met behoud van de minimale wachttijd. Elke thread telt berichten afzonderlijk.
 
 ## Snel instellen op het dashboard
 
