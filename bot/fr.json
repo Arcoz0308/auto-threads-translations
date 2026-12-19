@@ -1,5 +1,11 @@
 {
   "commandOptionNames": {
+    "autoReactWord": "mot",
+    "autoReactEmoji": "emoji",
+    "autoReactChannel": "salon",
+    "configAutothreadChoice": "configuration",
+    "stickyChannel": "salon",
+    "threadRenameName": "nom",
     "scheduledChannel": "salon",
     "scheduledTime": "heure",
     "scheduledDays": "jours",

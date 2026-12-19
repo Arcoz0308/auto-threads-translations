@@ -1,5 +1,11 @@
 {
   "commandOptionNames": {
+    "autoReactWord": "word",
+    "autoReactEmoji": "emoji",
+    "autoReactChannel": "channel",
+    "configAutothreadChoice": "configuration",
+    "stickyChannel": "channel",
+    "threadRenameName": "name",
     "scheduledChannel": "channel",
     "scheduledTime": "time",
     "scheduledDays": "days",
