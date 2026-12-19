@@ -1,0 +1,35 @@
+{
+  "counter": {
+    "heading": "Threadteller",
+    "help": "Threads die deze configuratie al heeft genummerd. De volgende thread toont deze waarde + 1 als {count}. Een nummer dat na een mislukte aanmaak is overgeslagen, wordt niet hergebruikt.",
+    "label": "Al genummerde threads",
+    "apply": "Toepassen"
+  },
+  "heading": "Variabelen",
+  "help": "Klik op een variabele om die te kopiëren en plak ze in een willekeurige tekst. Voeg :3 toe na {numbers} om met nullen aan te vullen (007). Onbekende accolades blijven zoals geschreven.",
+  "copied": "{variable} gekopieerd",
+  "or": "of",
+  "copyFailed": "Kopiëren is niet beschikbaar in deze browser.",
+  "descriptions": {
+    "guildName": "Servernaam",
+    "guildId": "Server-ID",
+    "channelName": "Kanaalnaam",
+    "channelId": "Kanaal-ID",
+    "channelMention": "Klikbare kanaallink",
+    "categoryName": "Naam van kanaalcategorie",
+    "memberCount": "Aantal leden van de server",
+    "date": "Verzenddatum YYYY-MM-DD (UTC)",
+    "time": "Verzendtijd HH:mm (UTC)",
+    "timestamp": "Verzenddatum in de tijdzone van elke lezer",
+    "count": "Nummer van deze publicatie",
+    "threadCount": "Threadnummer in deze configuratie (1, 2, 3…)",
+    "threadName": "Threadtitel",
+    "threadId": "Thread-ID",
+    "threadMention": "Klikbare threadlink",
+    "user": "Vermelding van de auteur, zonder melding",
+    "displayName": "Weergavenaam van auteur",
+    "username": "Gebruikersnaam van auteur",
+    "messageId": "ID van bronbericht",
+    "delay": "Vertraging voordat het bericht wordt verwijderd"
+  }
+}

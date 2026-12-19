@@ -1,0 +1,35 @@
+{
+  "counter": {
+    "heading": "Thread counter",
+    "help": "Threads already numbered by this configuration. The next thread shows this value + 1 as {count}. Numbers skipped after a failed creation are not reused.",
+    "label": "Threads already numbered",
+    "apply": "Apply"
+  },
+  "heading": "Variables",
+  "help": "Click a variable to copy it, then paste it into any text. Add :3 after {numbers} to pad with zeros (007). Unknown braces stay as written.",
+  "copied": "{variable} copied",
+  "or": "or",
+  "copyFailed": "Copy is unavailable in this browser.",
+  "descriptions": {
+    "guildName": "Server name",
+    "guildId": "Server ID",
+    "channelName": "Channel name",
+    "channelId": "Channel ID",
+    "channelMention": "Clickable channel link",
+    "categoryName": "Channel category name",
+    "memberCount": "Server member count",
+    "date": "Send date YYYY-MM-DD (UTC)",
+    "time": "Send time HH:mm (UTC)",
+    "timestamp": "Send date shown in each reader's time zone",
+    "count": "Number of this publication",
+    "threadCount": "Thread number in this configuration (1, 2, 3…)",
+    "threadName": "Thread title",
+    "threadId": "Thread ID",
+    "threadMention": "Clickable thread link",
+    "user": "Author mention, without notification",
+    "displayName": "Author display name",
+    "username": "Author username",
+    "messageId": "Source message ID",
+    "delay": "Delay before the message is deleted"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "counter": {
+    "heading": "Compteur de fils",
+    "help": "Fils déjà numérotés par cette configuration. Le prochain fil affiche cette valeur + 1 dans {count}. Un numéro sauté après un échec de création n’est pas réutilisé.",
+    "label": "Fils déjà numérotés",
+    "apply": "Appliquer"
+  },
+  "heading": "Variables",
+  "help": "Cliquez sur une variable pour la copier, puis collez-la dans n’importe quel texte. Ajoutez :3 après {numbers} pour compléter avec des zéros (007). Les accolades inconnues restent telles quelles.",
+  "copied": "{variable} copiée",
+  "or": "ou",
+  "copyFailed": "La copie n’est pas disponible dans ce navigateur.",
+  "descriptions": {
+    "guildName": "Nom du serveur",
+    "guildId": "Identifiant du serveur",
+    "channelName": "Nom du salon",
+    "channelId": "Identifiant du salon",
+    "channelMention": "Lien cliquable vers le salon",
+    "categoryName": "Nom de la catégorie du salon",
+    "memberCount": "Nombre de membres du serveur",
+    "date": "Date d’envoi YYYY-MM-DD (UTC)",
+    "time": "Heure d’envoi HH:mm (UTC)",
+    "timestamp": "Date d’envoi affichée dans le fuseau de chaque lecteur",
+    "count": "Numéro de cette publication",
+    "threadCount": "Numéro du fil dans cette configuration (1, 2, 3…)",
+    "threadName": "Titre du fil",
+    "threadId": "Identifiant du fil",
+    "threadMention": "Lien cliquable vers le fil",
+    "user": "Mention de l’auteur, sans notification",
+    "displayName": "Nom affiché de l’auteur",
+    "username": "Nom d’utilisateur de l’auteur",
+    "messageId": "Identifiant du message source",
+    "delay": "Délai avant suppression du message"
+  }
+}
