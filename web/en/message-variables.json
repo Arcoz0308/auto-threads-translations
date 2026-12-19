@@ -28,6 +28,7 @@
     "displayName": "Author display name",
     "username": "Author username",
     "messageId": "Source message ID",
-    "delay": "Delay before the message is deleted"
+    "delay": "Delay before the message is deleted",
+    "capture.1": "First group captured by the regular expression ({capture.2} for the second…)"
   }
 }

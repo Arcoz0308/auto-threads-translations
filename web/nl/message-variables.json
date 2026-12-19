@@ -28,6 +28,7 @@
     "displayName": "Weergavenaam van auteur",
     "username": "Gebruikersnaam van auteur",
     "messageId": "ID van bronbericht",
-    "delay": "Vertraging voordat het bericht wordt verwijderd"
+    "delay": "Vertraging voordat het bericht wordt verwijderd",
+    "capture.1": "Eerste groep die de reguliere expressie vangt ({capture.2} voor de tweede…)"
   }
 }

@@ -28,6 +28,7 @@
     "displayName": "Nom affiché de l’auteur",
     "username": "Nom d’utilisateur de l’auteur",
     "messageId": "Identifiant du message source",
-    "delay": "Délai avant suppression du message"
+    "delay": "Délai avant suppression du message",
+    "capture.1": "Premier groupe capturé par l’expression régulière ({capture.2} pour le deuxième…)"
   }
 }
