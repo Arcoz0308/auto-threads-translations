@@ -6,10 +6,8 @@
     "apply": "Appliquer"
   },
   "heading": "Variables",
-  "help": "Cliquez sur une variable pour la copier, puis collez-la dans n’importe quel texte. Ajoutez :3 après {numbers} pour compléter avec des zéros (007). Les accolades inconnues restent telles quelles.",
-  "copied": "{variable} copiée",
+  "typeHint": "Tapez { dans un bloc de texte pour insérer une variable : chaque choix explique ce qu’il affiche. Ajoutez :3 après {numbers} pour compléter avec des zéros (007). Les accolades inconnues restent telles quelles.",
   "or": "ou",
-  "copyFailed": "La copie n’est pas disponible dans ce navigateur.",
   "descriptions": {
     "guildName": "Nom du serveur",
     "guildId": "Identifiant du serveur",

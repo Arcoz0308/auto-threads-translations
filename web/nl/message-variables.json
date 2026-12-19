@@ -6,10 +6,8 @@
     "apply": "Toepassen"
   },
   "heading": "Variabelen",
-  "help": "Klik op een variabele om die te kopiëren en plak ze in een willekeurige tekst. Voeg :3 toe na {numbers} om met nullen aan te vullen (007). Onbekende accolades blijven zoals geschreven.",
-  "copied": "{variable} gekopieerd",
+  "typeHint": "Typ { in een tekstblok om een variabele in te voegen: elke keuze legt uit wat ze toont. Voeg :3 toe na {numbers} om met nullen aan te vullen (007). Onbekende accolades blijven zoals geschreven.",
   "or": "of",
-  "copyFailed": "Kopiëren is niet beschikbaar in deze browser.",
   "descriptions": {
     "guildName": "Servernaam",
     "guildId": "Server-ID",

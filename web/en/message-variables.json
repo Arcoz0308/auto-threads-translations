@@ -6,10 +6,8 @@
     "apply": "Apply"
   },
   "heading": "Variables",
-  "help": "Click a variable to copy it, then paste it into any text. Add :3 after {numbers} to pad with zeros (007). Unknown braces stay as written.",
-  "copied": "{variable} copied",
+  "typeHint": "Type { in a text block to insert a variable: each choice explains what it shows. Add :3 after {numbers} to pad with zeros (007). Unknown braces stay as written.",
   "or": "or",
-  "copyFailed": "Copy is unavailable in this browser.",
   "descriptions": {
     "guildName": "Server name",
     "guildId": "Server ID",
