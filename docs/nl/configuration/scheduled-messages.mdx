@@ -9,7 +9,7 @@ Geplande berichten plaatsen een bericht op vaste tijden: elke dag, op gekozen da
 
 `/config scheduled-message` zonder opties toont de planningen in de kanalen die je beheert, met hun volgende verzending en een dashboardlink.
 
-Vul om er een te maken `channel`, `time` (één tot zes tijden zoals `09:00, 18:00`), `message` en eventueel `days` (elke dag, maandag tot vrijdag, het weekend of één weekdag) en `timezone` (bijvoorbeeld `Europe/Amsterdam`, standaard `UTC`) in. De planning wordt meteen ingeschakeld en het antwoord toont de volgende drie verzendingen in jouw lokale tijd. Rotatie, cron, webhookverzending, het minimum aantal berichten en uitgebreide berichten bewerk je op het dashboard.
+Vul om er een te maken `kanaal`, `tijd` (één tot zes tijden zoals `09:00, 18:00`), `bericht` en eventueel `dagen` (elke dag, maandag tot vrijdag, het weekend of één weekdag) en `tijdzone` (bijvoorbeeld `Europe/Amsterdam`, standaard `UTC`) in. De planning wordt meteen ingeschakeld en het antwoord toont de volgende drie verzendingen in jouw lokale tijd. Rotatie, cron, webhookverzending, het minimum aantal berichten en uitgebreide berichten bewerk je op het dashboard.
 
 ## Dashboardopties
 
@@ -42,7 +42,7 @@ Was de bot offline, dan wordt een verzending die minder dan een uur geleden is g
 
 ## Minimum aantal berichten tussen twee verzendingen
 
-Met een minimum boven 0 telt Auto Threads de berichten van leden sinds het vorige geplande bericht, tot 100. Eigen berichten tellen nooit mee, berichten van bots of webhooks alleen als je dat toestaat. De bot heeft **Berichtgeschiedenis lezen** nodig in het kanaal. De inhoud van berichten wordt nooit bewaard.
+Met een minimum boven 0 telt Auto Threads de berichten van leden sinds het vorige geplande bericht, waarbij hoogstens de volgende 1.000 berichten worden gelezen. Eigen berichten tellen nooit mee, berichten van bots of webhooks alleen als je dat toestaat. De bot heeft **Berichtgeschiedenis lezen** nodig in het kanaal. De inhoud van berichten wordt nooit bewaard.
 
 Als het minimum niet is bereikt:
 

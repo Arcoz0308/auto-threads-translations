@@ -42,7 +42,7 @@ If the bot was offline, a send missed by less than an hour is caught up once. Ol
 
 ## Minimum messages between two sends
 
-With a minimum above 0, Auto Threads counts the members' messages posted since the previous scheduled message, up to 100. Its own messages never count, and bot or webhook messages count only if you allow it. The bot needs **Read Message History** in the channel. Message content is never stored.
+With a minimum above 0, Auto Threads counts the members' messages posted since the previous scheduled message, reading at most the next 1,000 messages. Its own messages never count, and bot or webhook messages count only if you allow it. The bot needs **Read Message History** in the channel. Message content is never stored.
 
 When the minimum is not reached:
 

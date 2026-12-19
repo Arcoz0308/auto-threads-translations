@@ -1,4 +1,11 @@
 {
+  "commandOptionNames": {
+    "scheduledChannel": "channel",
+    "scheduledTime": "time",
+    "scheduledDays": "days",
+    "scheduledTimezone": "timezone",
+    "scheduledContent": "message"
+  },
   "commandMetadata": {
     "dashboard": "Open this server's configuration dashboard",
     "autoReactWord": "Word or phrase to react to in every channel",

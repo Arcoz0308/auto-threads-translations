@@ -1,4 +1,11 @@
 {
+  "commandOptionNames": {
+    "scheduledChannel": "kanaal",
+    "scheduledTime": "tijd",
+    "scheduledDays": "dagen",
+    "scheduledTimezone": "tijdzone",
+    "scheduledContent": "bericht"
+  },
   "commandMetadata": {
     "dashboard": "Open het dashboard om je server te configureren",
     "autoReactWord": "Woord of zin waarop in elk kanaal wordt gereageerd",

@@ -1,4 +1,11 @@
 {
+  "commandOptionNames": {
+    "scheduledChannel": "salon",
+    "scheduledTime": "heure",
+    "scheduledDays": "jours",
+    "scheduledTimezone": "fuseau-horaire",
+    "scheduledContent": "message"
+  },
   "commandMetadata": {
     "dashboard": "Ouvrir le dashboard de configuration du serveur",
     "autoReactWord": "Mot ou expression à détecter dans tous les salons",

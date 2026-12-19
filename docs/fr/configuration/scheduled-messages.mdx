@@ -9,7 +9,7 @@ Les messages programmés publient un message à heures fixes : tous les jours, c
 
 `/config scheduled-message` sans option liste les programmations des salons que vous gérez, avec leur prochain envoi et un lien vers le dashboard.
 
-Pour en créer une, renseignez `channel`, `time` (une à six heures, par exemple `09:00, 18:00`), `message` et, si besoin, `days` (tous les jours, du lundi au vendredi, le week-end ou un jour précis) et `timezone` (par exemple `Europe/Paris`, `UTC` par défaut). La programmation est activée immédiatement et la réponse affiche ses trois prochains envois dans votre heure locale. La rotation, le cron, l’envoi par webhook, le minimum de messages et les messages riches se modifient sur le dashboard.
+Pour en créer une, renseignez `salon`, `heure` (une à six heures, par exemple `09:00, 18:00`), `message` et, si besoin, `jours` (tous les jours, du lundi au vendredi, le week-end ou un jour précis) et `fuseau-horaire` (par exemple `Europe/Paris`, `UTC` par défaut). La programmation est activée immédiatement et la réponse affiche ses trois prochains envois dans votre heure locale. La rotation, le cron, l’envoi par webhook, le minimum de messages et les messages riches se modifient sur le dashboard.
 
 ## Options du dashboard
 
@@ -42,7 +42,7 @@ Si le bot était hors ligne, un envoi manqué depuis moins d’une heure est rat
 
 ## Minimum de messages entre deux envois
 
-Avec un minimum supérieur à 0, Auto Threads compte les messages des membres publiés depuis le message programmé précédent, jusqu’à 100. Ses propres messages ne comptent jamais ; ceux des bots et webhooks seulement si vous l’autorisez. Le bot a besoin de **Voir les anciens messages** dans le salon. Le contenu des messages n’est jamais conservé.
+Avec un minimum supérieur à 0, Auto Threads compte les messages des membres publiés depuis le message programmé précédent, en lisant au plus les 1 000 messages suivants. Ses propres messages ne comptent jamais ; ceux des bots et webhooks seulement si vous l’autorisez. Le bot a besoin de **Voir les anciens messages** dans le salon. Le contenu des messages n’est jamais conservé.
 
 Si le minimum n’est pas atteint :
 
