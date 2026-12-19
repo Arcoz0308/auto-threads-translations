@@ -1,0 +1,60 @@
+---
+title: Berichtvariabelen
+description: Voeg de servernaam, de datum, het threadnummer of de auteur toe aan titels en automatische berichten.
+---
+
+Variabelen staan tussen accolades, bijvoorbeeld `{guildName}`. Auto Threads vervangt ze bij het publiceren. In het dashboard toont de sectie **Variabelen** onder de editor welke beschikbaar zijn: klik op een variabele om ze te kopiëren. Het voorbeeld toont voorbeeldwaarden en publiceert niets.
+
+## Algemene variabelen
+
+Beschikbaar in welkomstberichten van threads, sticky-berichten, geplande berichten, eenmalige verzendingen en de afwijzingsmelding.
+
+| Variabele | Waarde |
+| --- | --- |
+| `{guildName}` | Servernaam |
+| `{guildId}` | Server-ID |
+| `{channelName}` | Kanaalnaam |
+| `{channelId}` | Kanaal-ID |
+| `{channelMention}` | Klikbare kanaallink |
+| `{categoryName}` | Naam van de kanaalcategorie, leeg als die er niet is |
+| `{memberCount}` | Aantal leden van de server |
+| `{date}` | Verzenddatum, `YYYY-MM-DD` in UTC |
+| `{time}` | Verzendtijd, `HH:mm` in UTC |
+| `{timestamp}` | Verzenddatum die Discord in de tijdzone van elke lezer toont |
+
+## Auto Threads-variabelen
+
+| Variabele | Threadtitel | Welkomstbericht | Waarde |
+| --- | --- | --- | --- |
+| `{count}` | Ja | Ja | Threadnummer in deze configuratie: 1, 2, 3… |
+| `{displayName}` | Ja | Ja | Weergavenaam van de auteur |
+| `{username}` | Ja | Ja | Gebruikersnaam van de auteur |
+| `{messageId}` | Ja | Ja | ID van het bronbericht |
+| `{user}` | Nee | Ja | Vermelding van de auteur, zonder melding |
+| `{threadName}` | Nee | Ja | Uiteindelijke threadtitel |
+| `{threadId}` | Nee | Ja | Thread-ID |
+| `{threadMention}` | Nee | Ja | Klikbare threadlink |
+
+De titel en het welkomstbericht van een thread tonen hetzelfde nummer. Elke aangemaakte thread verhoogt de teller, ook als `{count}` niet wordt gebruikt. Bestaande configuraties starten op 0. Wijzig de teller in **Geavanceerde instellingen → Threadteller**: de volgende thread toont de ingevoerde waarde + 1. Een nummer dat is gereserveerd voor een thread die Discord weigert aan te maken, wordt niet hergebruikt; de nummering kan dus gaten hebben. De teller wordt niet geëxporteerd of geïmporteerd in JSON.
+
+De [naamgevingsvariabelen](../configuration/manage-channel) blijven beschikbaar in titels.
+
+## Sticky- en geplande berichten
+
+Daar geeft `{count}` het publicatienummer:
+
+- voor een gepland bericht het aantal geslaagde verzendingen, deze meegerekend;
+- voor een sticky het aantal publicaties dat `{count}` toont. Een publicatie die door nieuwe activiteit wordt geannuleerd, kan een nummer overslaan.
+
+## Afwijzingsmelding
+
+De melding accepteert de algemene variabelen, plus `{user}` en `{delay}`, de vertraging voordat het bronbericht wordt verwijderd.
+
+## Opmaak
+
+- Voeg `:` en een cijfer van 1 tot 9 toe na `{count}` of `{memberCount}` om met nullen aan te vullen: `{count:3}` geeft `007`.
+- In een bericht blijven onbekende accolades staan zoals geschreven, bijvoorbeeld `{voorbeeld}`. Een bekende variabele die op die plek niet beschikbaar is, zoals `{threadMention}` in een gepland bericht, wordt bij het opslaan geweigerd.
+- In een threadtitel wordt elke onbekende variabele geweigerd.
+- Een ingevoegde waarde wordt nooit opnieuw als variabele gelezen.
+- Ingevoegde vermeldingen sturen niemand een melding.
+- Tekst die te lang wordt, wordt afgekapt op de Discord-limiet van het veld.

@@ -92,7 +92,7 @@ Available conditions:
 
 ## Answers and shared matching
 
-`{ "$answer": "channel" }` replaces a complete value with an answer, including inside matching or naming trees. References are not interpolated inside strings. Naming variables such as `{displayName}`, `{channelName}`, `{categoryName}`, `{guildName}`, `{channelId}`, `{messageId}`, `{date}`, `{time}` and `{capture.number}` remain available. A category name may be unavailable; Auto Threads then tries the next naming rule.
+`{ "$answer": "channel" }` replaces a complete value with an answer, including inside matching or naming trees. References are not interpolated inside strings. Naming variables such as `{displayName}`, `{channelName}`, `{categoryName}`, `{guildName}`, `{channelId}`, `{messageId}`, `{date}`, `{time}`, `{count}` and `{capture.number}` remain available, as do the [message variables](../reference/variables). The thread counter is not imported. A category name may be unavailable; Auto Threads then tries the next naming rule.
 
 Define a profile in `profiles`, then link it with:
 

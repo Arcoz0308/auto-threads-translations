@@ -48,8 +48,11 @@ Een configuratie heeft één tot vijf regels in vaste volgorde. Auto Threads geb
 | `{messageId}` | ID van het bronbericht |
 | `{date}` | Aanmaakdatum van het bericht, `YYYY-MM-DD` in UTC |
 | `{time}` | Aanmaaktijd van het bericht in UTC |
+| `{guildId}` | Server-ID |
+| `{memberCount}` | Aantal leden van de server |
+| `{count}` | Threadnummer in deze configuratie (1, 2, 3…); `{count:3}` geeft `007` |
 
-Voorbeeld: `[{channelName}] {displayName} — {firstLine}`. Discord beperkt de uiteindelijke threadnaam tot 100 tekens.
+Voorbeeld: `[{channelName}] {displayName} — {firstLine}`. Discord beperkt de uiteindelijke threadnaam tot 100 tekens. Het welkomstbericht accepteert ook variabelen, waaronder dezelfde `{count}`: zie [Berichtvariabelen](../reference/variables).
 
 De snelle instellingen **Slim**, **Auteur**, **Eerste regel**, **URL-titel** en **Tekst dan media** voegen in één stap meerdere regels toe. Daarna kun je ze in de editor aanpassen.
 

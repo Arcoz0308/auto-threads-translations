@@ -1,0 +1,60 @@
+---
+title: Variables de message
+description: Insérez le nom du serveur, la date, le numéro du fil ou l’auteur dans les titres et les messages automatiques.
+---
+
+Les variables s’écrivent entre accolades, par exemple `{guildName}`. Auto Threads les remplace au moment de la publication. Dans le dashboard, la section **Variables** sous l’éditeur liste celles disponibles : cliquez sur une variable pour la copier. L’aperçu affiche des valeurs d’exemple, sans rien publier.
+
+## Variables globales
+
+Disponibles dans les messages d’accueil des fils, les messages sticky, les messages programmés, l’envoi ponctuel et l’avertissement de rejet.
+
+| Variable | Valeur |
+| --- | --- |
+| `{guildName}` | Nom du serveur |
+| `{guildId}` | Identifiant du serveur |
+| `{channelName}` | Nom du salon |
+| `{channelId}` | Identifiant du salon |
+| `{channelMention}` | Lien cliquable vers le salon |
+| `{categoryName}` | Nom de la catégorie du salon, vide s’il n’y en a pas |
+| `{memberCount}` | Nombre de membres du serveur |
+| `{date}` | Date d’envoi, `YYYY-MM-DD` en UTC |
+| `{time}` | Heure d’envoi, `HH:mm` en UTC |
+| `{timestamp}` | Date d’envoi affichée par Discord dans le fuseau de chaque lecteur |
+
+## Variables Auto Threads
+
+| Variable | Titre du fil | Message d’accueil | Valeur |
+| --- | --- | --- | --- |
+| `{count}` | Oui | Oui | Numéro du fil dans cette configuration : 1, 2, 3… |
+| `{displayName}` | Oui | Oui | Nom affiché de l’auteur |
+| `{username}` | Oui | Oui | Nom d’utilisateur de l’auteur |
+| `{messageId}` | Oui | Oui | Identifiant du message source |
+| `{user}` | Non | Oui | Mention de l’auteur, sans notification |
+| `{threadName}` | Non | Oui | Titre final du fil |
+| `{threadId}` | Non | Oui | Identifiant du fil |
+| `{threadMention}` | Non | Oui | Lien cliquable vers le fil |
+
+Le titre et le message d’accueil d’un même fil affichent le même numéro. Chaque fil créé fait avancer le compteur, même si `{count}` n’est pas utilisé. Le compteur des configurations existantes démarre à 0. Modifiez-le dans **Réglages avancés → Compteur de fils** : le prochain fil affiche la valeur saisie + 1. Un numéro réservé pour un fil que Discord refuse de créer n’est pas réutilisé, ce qui peut laisser un trou dans la numérotation. Le compteur n’est ni exporté ni importé en JSON.
+
+Les [variables de nommage](../configuration/manage-channel) restent disponibles dans les titres.
+
+## Messages sticky et programmés
+
+`{count}` y donne le numéro de la publication :
+
+- pour un message programmé, le nombre d’envois réussis, celui-ci compris ;
+- pour un sticky, le nombre de publications affichant `{count}`. Une publication annulée par une nouvelle activité peut sauter un numéro.
+
+## Avertissement de rejet
+
+L’avertissement accepte les variables globales, plus `{user}` et `{delay}`, le délai avant suppression du message source.
+
+## Formatage
+
+- Ajoutez `:` et un chiffre de 1 à 9 après `{count}` ou `{memberCount}` pour compléter avec des zéros : `{count:3}` donne `007`.
+- Dans un message, une accolade inconnue reste telle quelle, par exemple `{exemple}`. Une variable connue mais indisponible à cet endroit, comme `{threadMention}` dans un message programmé, est refusée à l’enregistrement.
+- Dans un titre de fil, toute variable inconnue est refusée.
+- Une valeur insérée n’est jamais relue comme une variable.
+- Les mentions insérées ne notifient personne.
+- Un texte trop long après remplacement est coupé à la limite Discord du champ.

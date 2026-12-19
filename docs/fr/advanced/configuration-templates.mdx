@@ -92,7 +92,7 @@ Conditions disponibles :
 
 ## Réponses et matching partagé
 
-`{ "$answer": "salon" }` remplace une valeur entière par une réponse, y compris dans un arbre de matching ou de nommage. Les références ne sont pas interpolées à l’intérieur de chaînes. Les variables de nommage, telles que `{displayName}`, `{channelName}`, `{categoryName}`, `{guildName}`, `{channelId}`, `{messageId}`, `{date}`, `{time}` et `{capture.numero}`, restent disponibles. Le nom de catégorie peut manquer : dans ce cas, Auto Threads essaie la règle de nommage suivante.
+`{ "$answer": "salon" }` remplace une valeur entière par une réponse, y compris dans un arbre de matching ou de nommage. Les références ne sont pas interpolées à l’intérieur de chaînes. Les variables de nommage, telles que `{displayName}`, `{channelName}`, `{categoryName}`, `{guildName}`, `{channelId}`, `{messageId}`, `{date}`, `{time}`, `{count}` et `{capture.numero}`, restent disponibles, ainsi que les [variables de message](../reference/variables). Le compteur de fils n’est pas importé. Le nom de catégorie peut manquer : dans ce cas, Auto Threads essaie la règle de nommage suivante.
 
 Définissez un profil dans `profiles`, puis liez-le avec :
 

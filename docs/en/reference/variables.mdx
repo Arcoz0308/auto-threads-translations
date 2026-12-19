@@ -1,0 +1,60 @@
+---
+title: Message variables
+description: Insert the server name, the date, the thread number or the author into titles and automated messages.
+---
+
+Variables are written between braces, for example `{guildName}`. Auto Threads replaces them when it publishes. In the dashboard, the **Variables** section below the editor lists the available ones: click a variable to copy it. The preview shows sample values and publishes nothing.
+
+## Global variables
+
+Available in thread welcome messages, sticky messages, scheduled messages, one-off sends and the rejection notice.
+
+| Variable | Value |
+| --- | --- |
+| `{guildName}` | Server name |
+| `{guildId}` | Server ID |
+| `{channelName}` | Channel name |
+| `{channelId}` | Channel ID |
+| `{channelMention}` | Clickable channel link |
+| `{categoryName}` | Channel category name, empty when there is none |
+| `{memberCount}` | Server member count |
+| `{date}` | Send date, `YYYY-MM-DD` in UTC |
+| `{time}` | Send time, `HH:mm` in UTC |
+| `{timestamp}` | Send date shown by Discord in each reader’s time zone |
+
+## Auto Threads variables
+
+| Variable | Thread title | Welcome message | Value |
+| --- | --- | --- | --- |
+| `{count}` | Yes | Yes | Thread number in this configuration: 1, 2, 3… |
+| `{displayName}` | Yes | Yes | Author display name |
+| `{username}` | Yes | Yes | Author username |
+| `{messageId}` | Yes | Yes | Source message ID |
+| `{user}` | No | Yes | Author mention, without notification |
+| `{threadName}` | No | Yes | Final thread title |
+| `{threadId}` | No | Yes | Thread ID |
+| `{threadMention}` | No | Yes | Clickable thread link |
+
+The title and the welcome message of a thread show the same number. Every created thread advances the counter, even when `{count}` is not used. Existing configurations start at 0. Change the counter in **Advanced settings → Thread counter**: the next thread shows the entered value + 1. A number reserved for a thread that Discord refuses to create is not reused, so the numbering can have gaps. The counter is neither exported nor imported in JSON.
+
+The [naming variables](../configuration/manage-channel) remain available in titles.
+
+## Sticky and scheduled messages
+
+There, `{count}` gives the publication number:
+
+- for a scheduled message, the number of successful sends, including this one;
+- for a sticky, the number of publications showing `{count}`. A publication cancelled by new activity can skip a number.
+
+## Rejection notice
+
+The notice accepts the global variables, plus `{user}` and `{delay}`, the delay before the source message is deleted.
+
+## Formatting
+
+- Add `:` and a digit from 1 to 9 after `{count}` or `{memberCount}` to pad with zeros: `{count:3}` gives `007`.
+- In a message, unknown braces stay as written, for example `{example}`. A known variable that is unavailable in that place, such as `{threadMention}` in a scheduled message, is rejected when you save.
+- In a thread title, any unknown variable is rejected.
+- An inserted value is never read again as a variable.
+- Inserted mentions notify nobody.
+- Text that becomes too long is cut at the field’s Discord limit.

@@ -48,8 +48,11 @@ Une configuration possède d’une à cinq règles ordonnées. Auto Threads util
 | `{messageId}` | Identifiant du message source |
 | `{date}` | Date de création du message, `YYYY-MM-DD` en UTC |
 | `{time}` | Heure de création du message en UTC |
+| `{guildId}` | Identifiant du serveur |
+| `{memberCount}` | Nombre de membres du serveur |
+| `{count}` | Numéro du fil dans cette configuration (1, 2, 3…) ; `{count:3}` donne `007` |
 
-Exemple : `[{channelName}] {displayName} — {firstLine}`. Le titre final est limité à 100 caractères par Discord.
+Exemple : `[{channelName}] {displayName} — {firstLine}`. Le titre final est limité à 100 caractères par Discord. Le message d’accueil accepte aussi des variables, dont le même `{count}` : consultez [Variables de message](../reference/variables).
 
 Les modèles rapides **Intelligent**, **Auteur**, **Première ligne**, **Titre d’URL** et **Texte puis média** permettent d’installer plusieurs règles en un clic. L’éditeur permet ensuite de les personnaliser.
 

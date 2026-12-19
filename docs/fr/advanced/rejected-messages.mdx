@@ -16,7 +16,8 @@ Le bot a besoin de la permission **Gérer les messages** lorsque cette option es
 Vous pouvez personnaliser le texte avec :
 
 - `{user}` pour mentionner l’auteur ;
-- `{delay}` pour afficher le délai avant suppression.
+- `{delay}` pour afficher le délai avant suppression ;
+- les [variables globales](../reference/variables), comme `{channelMention}` ou `{guildName}`.
 
 L’avertissement peut disparaître après une durée de `60s` à `24h`, ou rester sans limite automatique. Il reste toujours visible au moins 60 secondes, indépendamment du délai du message source : un message source supprimé après `3s` laisse donc son avertissement public affiché pendant au moins `60s`.
 

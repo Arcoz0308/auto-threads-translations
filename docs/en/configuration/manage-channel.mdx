@@ -48,8 +48,11 @@ A configuration has one to five ordered rules. Auto Threads uses the first rule 
 | `{messageId}` | Source message ID |
 | `{date}` | Message creation date, `YYYY-MM-DD` in UTC |
 | `{time}` | Message creation time in UTC |
+| `{guildId}` | Server ID |
+| `{memberCount}` | Server member count |
+| `{count}` | Thread number in this configuration (1, 2, 3…); `{count:3}` gives `007` |
 
-Example: `[{channelName}] {displayName} — {firstLine}`. Discord limits the final thread name to 100 characters.
+Example: `[{channelName}] {displayName} — {firstLine}`. Discord limits the final thread name to 100 characters. The welcome message also accepts variables, including the same `{count}`: see [Message variables](../reference/variables).
 
 The **Smart**, **Author**, **First line**, **URL title**, and **Text then media** quick presets install several rules in one action. You can then customize them in the editor.
 
