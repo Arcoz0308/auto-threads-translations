@@ -8,6 +8,12 @@
     "setupChannel": "Text or announcement channel to configure",
     "stickyMessage": "Manage sticky messages in text and announcement channels",
     "stickyChannel": "Text or announcement channel to configure or preselect",
+    "scheduledMessage": "List scheduled messages or create a simple recurring one",
+    "scheduledChannel": "Text or announcement channel that receives the message",
+    "scheduledTime": "Send time(s), 24h format, e.g. 09:00 or 09:00, 18:00",
+    "scheduledDays": "Days to send on (default: every day)",
+    "scheduledTimezone": "IANA time zone, e.g. Europe/Paris (default: UTC)",
+    "scheduledContent": "Message text to send",
     "config": "Configure Auto Threads",
     "configServer": "Configure Auto Threads for this server",
     "configAutothread": "Manage automatic thread configurations",
@@ -243,6 +249,24 @@
       "limit": "This server has reached its sticky-message channel limit.",
       "generic": "The sticky message configuration could not be changed."
     }
+  },
+  "scheduled": {
+    "title": "Scheduled messages",
+    "empty": "No scheduled message is configured in the channels you manage yet.",
+    "listItem": "• **{{name}}** in {{channel}} · next: {{next}}",
+    "paused": "paused",
+    "waiting": "waiting for the message minimum",
+    "dashboardHint": "Variants, rotation, cron, webhook, minimum messages and time-zone details are edited on the dashboard.",
+    "openDashboard": "Open the dashboard",
+    "invalid": "To create a scheduled message, give a channel, 1 to 6 times in HH:MM format, the message text and, optionally, valid days and an IANA time zone (for example Europe/Paris).",
+    "limit": "This server has reached its limit of active scheduled messages.",
+    "unavailable": "This server is unavailable or scheduled for deletion.",
+    "failed": "The scheduled message could not be created. Try again later.",
+    "quickName": "Reminder in #{{channel}}",
+    "createdTitle": "Scheduled message created",
+    "created": "It will be posted in {{channel}} (time zone: {{timezone}}). Next sends, shown in your local time:\n{{upcoming}}",
+    "advancedHint": "Add more messages, random or ordered rotation, a webhook or a message minimum from the dashboard.",
+    "days": { "daily": "Every day", "weekdays": "Monday to Friday", "weekends": "Saturday and Sunday", "1": "Monday", "2": "Tuesday", "3": "Wednesday", "4": "Thursday", "5": "Friday", "6": "Saturday", "7": "Sunday" }
   },
   "incidents": {
     "title": "Permission incidents",

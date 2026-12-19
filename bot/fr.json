@@ -8,6 +8,12 @@
     "setupChannel": "Salon textuel ou d’annonces à configurer",
     "stickyMessage": "Gérer les sticky messages des salons textuels et d’annonces",
     "stickyChannel": "Salon textuel ou d’annonces à configurer ou présélectionner",
+    "scheduledMessage": "Lister les messages programmés ou en créer un simple",
+    "scheduledChannel": "Salon textuel ou d’annonces qui reçoit le message",
+    "scheduledTime": "Heure(s) d’envoi au format 24 h, ex. 09:00 ou 09:00, 18:00",
+    "scheduledDays": "Jours d’envoi (par défaut : tous les jours)",
+    "scheduledTimezone": "Fuseau horaire IANA, ex. Europe/Paris (par défaut : UTC)",
+    "scheduledContent": "Texte du message à envoyer",
     "config": "Configurer Auto Threads",
     "configServer": "Configurer Auto Threads pour ce serveur",
     "configAutothread": "Gérer les configurations de fils automatiques",
@@ -243,6 +249,24 @@
       "limit": "La limite de salons sticky message de ce serveur est atteinte.",
       "generic": "La configuration du sticky message n’a pas pu être modifiée."
     }
+  },
+  "scheduled": {
+    "title": "Messages programmés",
+    "empty": "Aucun message programmé n’est encore configuré dans les salons que vous gérez.",
+    "listItem": "• **{{name}}** dans {{channel}} · prochain : {{next}}",
+    "paused": "en pause",
+    "waiting": "en attente du minimum de messages",
+    "dashboardHint": "Les variantes, la rotation, le cron, le webhook, le minimum de messages et le fuseau horaire se modifient sur le dashboard.",
+    "openDashboard": "Ouvrir le dashboard",
+    "invalid": "Pour créer un message programmé, indiquez un salon, 1 à 6 heures au format HH:MM, le texte du message et, si besoin, des jours valides et un fuseau horaire IANA (par exemple Europe/Paris).",
+    "limit": "Ce serveur a atteint sa limite de messages programmés actifs.",
+    "unavailable": "Ce serveur est indisponible ou en cours de suppression.",
+    "failed": "Le message programmé n’a pas pu être créé. Réessayez plus tard.",
+    "quickName": "Rappel dans #{{channel}}",
+    "createdTitle": "Message programmé créé",
+    "created": "Il sera publié dans {{channel}} (fuseau : {{timezone}}). Prochains envois, affichés dans votre heure locale :\n{{upcoming}}",
+    "advancedHint": "Ajoutez d’autres messages, une rotation aléatoire ou dans l’ordre, un webhook ou un minimum de messages depuis le dashboard.",
+    "days": { "daily": "Tous les jours", "weekdays": "Du lundi au vendredi", "weekends": "Samedi et dimanche", "1": "Lundi", "2": "Mardi", "3": "Mercredi", "4": "Jeudi", "5": "Vendredi", "6": "Samedi", "7": "Dimanche" }
   },
   "incidents": {
     "title": "Incidents de permissions",

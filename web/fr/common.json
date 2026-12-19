@@ -38,7 +38,8 @@
         "features": {
           "autothreads": "Fils",
           "autoreact": "Réactions",
-          "stickyMessages": "Messages épinglés"
+          "stickyMessages": "Messages épinglés",
+          "scheduledMessages": "Messages programmés"
         },
         "title": "Importer ou exporter des configurations",
         "intro": "Utilisez un modèle JSON pour configurer plusieurs automatisations. Vérifiez chaque configuration avant sa création.",
@@ -171,6 +172,7 @@
       "menu": "Vue d’ensemble",
       "section": "Paramètres",
       "stickyMessages": "Sticky Messages",
+      "scheduledMessages": "Messages programmés",
       "detectionProfiles": "Règles de détection",
       "autoreact": "Réactions automatiques",
       "configurationImport": "Importation / Export",

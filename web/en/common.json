@@ -38,7 +38,8 @@
         "features": {
           "autothreads": "Threads",
           "autoreact": "Reactions",
-          "stickyMessages": "Sticky messages"
+          "stickyMessages": "Sticky messages",
+          "scheduledMessages": "Scheduled messages"
         },
         "title": "Import or export configurations",
         "intro": "Use a JSON template to set up several automations together. Review every configuration before creating it.",
@@ -171,6 +172,7 @@
       "menu": "Overview",
       "section": "Settings",
       "stickyMessages": "Sticky Messages",
+      "scheduledMessages": "Scheduled messages",
       "detectionProfiles": "Detection rules",
       "autoreact": "Automatic reactions",
       "configurationImport": "Import / Export",

@@ -8,6 +8,12 @@
     "setupChannel": "Tekst- of aankondigingskanaal om in te stellen",
     "stickyMessage": "Beheer je Sticky Messages in tekst- en aankondigingskanalen",
     "stickyChannel": "Tekst- of aankondigingskanaal om in te stellen of vooraf te selecteren",
+    "scheduledMessage": "Geplande berichten bekijken of een eenvoudig terugkerend bericht maken",
+    "scheduledChannel": "Tekst- of aankondigingskanaal dat het bericht ontvangt",
+    "scheduledTime": "Verzendtijd(en) in 24-uursnotatie, bv. 09:00 of 09:00, 18:00",
+    "scheduledDays": "Verzenddagen (standaard: elke dag)",
+    "scheduledTimezone": "IANA-tijdzone, bv. Europe/Amsterdam (standaard: UTC)",
+    "scheduledContent": "Tekst van het bericht",
     "config": "Configureer Auto Threads voor je server",
     "configServer": "Configureer Auto Threads voor deze server",
     "configAutothread": "Beheer je automatische threadconfiguraties",
@@ -260,6 +266,24 @@
       "limit": "Deze server heeft de limiet voor kanalen met stickyberichten bereikt.",
       "generic": "De configuratie van het stickybericht kon niet worden gewijzigd."
     }
+  },
+  "scheduled": {
+    "title": "Geplande berichten",
+    "empty": "Er is nog geen gepland bericht ingesteld in de kanalen die je beheert.",
+    "listItem": "• **{{name}}** in {{channel}} · volgende: {{next}}",
+    "paused": "gepauzeerd",
+    "waiting": "wacht op het minimum aantal berichten",
+    "dashboardHint": "Varianten, rotatie, cron, webhook, minimum aantal berichten en tijdzone bewerk je op het dashboard.",
+    "openDashboard": "Dashboard openen",
+    "invalid": "Geef om een gepland bericht te maken een kanaal, 1 tot 6 tijden in HH:MM-notatie, de berichttekst en eventueel geldige dagen en een IANA-tijdzone (bijvoorbeeld Europe/Amsterdam).",
+    "limit": "Deze server heeft zijn limiet voor actieve geplande berichten bereikt.",
+    "unavailable": "Deze server is niet beschikbaar of wordt verwijderd.",
+    "failed": "Het geplande bericht kon niet worden gemaakt. Probeer het later opnieuw.",
+    "quickName": "Herinnering in #{{channel}}",
+    "createdTitle": "Gepland bericht gemaakt",
+    "created": "Het wordt geplaatst in {{channel}} (tijdzone: {{timezone}}). Volgende verzendingen, in jouw lokale tijd:\n{{upcoming}}",
+    "advancedHint": "Voeg via het dashboard meer berichten, willekeurige of vaste rotatie, een webhook of een minimum aantal berichten toe.",
+    "days": { "daily": "Elke dag", "weekdays": "Maandag tot vrijdag", "weekends": "Zaterdag en zondag", "1": "Maandag", "2": "Dinsdag", "3": "Woensdag", "4": "Donderdag", "5": "Vrijdag", "6": "Zaterdag", "7": "Zondag" }
   },
   "incidents": {
     "title": "Incidenten met machtigingen",

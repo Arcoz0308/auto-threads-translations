@@ -38,7 +38,8 @@
         "features": {
           "autothreads": "Threads",
           "autoreact": "Reacties",
-          "stickyMessages": "Sticky Messages"
+          "stickyMessages": "Sticky Messages",
+          "scheduledMessages": "Geplande berichten"
         },
         "title": "Configuraties importeren of exporteren",
         "intro": "Gebruik een JSON-sjabloon om meerdere automatiseringen tegelijk in te stellen. Controleer elke configuratie voordat je die maakt.",
@@ -171,6 +172,7 @@
       "menu": "Overzicht",
       "section": "Instellingen",
       "stickyMessages": "Sticky Messages",
+      "scheduledMessages": "Geplande berichten",
       "detectionProfiles": "Detectieregels",
       "autoreact": "Automatische reacties",
       "configurationImport": "Importeren / Exporteren",

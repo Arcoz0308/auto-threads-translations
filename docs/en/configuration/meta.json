@@ -4,6 +4,7 @@
   "pages": [
     "manage-channel",
     "sticky-message",
+    "scheduled-messages",
     "server-language",
     "detection-profiles",
     "autoreact"

@@ -1,0 +1,63 @@
+---
+title: Scheduled messages
+description: Post one or more messages on a recurring schedule, in the time zone of your choice.
+---
+
+Scheduled messages post a message at set times: every day, on chosen weekdays or days of the month, every few hours, once, or with a cron expression. Each schedule can rotate between up to 25 messages and only post when the channel has been active enough.
+
+## Quick creation in Discord
+
+`/config scheduled-message` with no options lists the schedules in the channels you manage, with their next send and a dashboard link.
+
+To create one, fill in `channel`, `time` (one to six times such as `09:00, 18:00`), `message` and, optionally, `days` (every day, Monday to Friday, weekends or one weekday) and `timezone` (for example `Europe/Paris`, `UTC` by default). The schedule is enabled straight away and the reply shows its next three sends in your own local time. Rotation, cron, webhook delivery, the message minimum and rich messages are edited in the dashboard.
+
+## Dashboard options
+
+Open [the dashboard](/en/dashboard), choose your server, then **Scheduled messages**.
+
+1. Name the schedule and choose a text or announcement channel.
+2. Choose the time zone and the recurrence. The **Next sends** box previews the next five sends in that time zone.
+3. Optionally require a minimum number of messages between two sends and choose what happens when it is not reached.
+4. In **Messages**, choose bot or webhook delivery, add your messages and pick the rotation.
+5. Save. **Send now** posts the next message of the rotation without changing the schedule.
+
+**Expected result:** at each scheduled time, Auto Threads posts one message in the channel. Imports and restored schedules start paused.
+
+## Recurrence and time zones
+
+| Repeat | Behavior |
+| --- | --- |
+| Once | One send at a date and time, then the schedule turns itself off. |
+| Every day / week / month | Up to 24 times on each selected day. A missing day, such as the 31st, is skipped; **Last day** runs every month. |
+| Every few hours | Real hours counted from a start date and time. |
+| Cron expression | Five fields (minute, hour, day of month, month, day of week), at most 96 sends a day. When both day fields are set, either one matches. |
+
+Times follow the IANA time zone you choose, including daylight saving time:
+
+- a time skipped when clocks go forward (for example 02:30) is sent at the first valid time after it (03:00);
+- a time that occurs twice when clocks go back is sent once, the first time;
+- “every few hours” keeps a fixed interval, so its local time shifts by one hour after a change.
+
+If the bot was offline, a send missed by less than an hour is caught up once. Older missed sends are skipped; there is never a burst of messages.
+
+## Minimum messages between two sends
+
+With a minimum above 0, Auto Threads counts the members' messages posted since the previous scheduled message, up to 100. Its own messages never count, and bot or webhook messages count only if you allow it. The bot needs **Read Message History** in the channel. Message content is never stored.
+
+When the minimum is not reached:
+
+- **Skip this send**: nothing is posted and the next scheduled time tries again;
+- **Wait**: the send waits and is posted as soon as the minimum is reached. The wait ends at the next scheduled time.
+
+## Rotation
+
+- **In order**: messages are posted one after another, then the list starts again.
+- **Random**: every message is posted once before a new draw, and the same message never comes twice in a row.
+
+## Delivery and cleanup
+
+Messages use the same builder as sticky messages: text, embeds or static Components V2, with optional role mentions. Webhook delivery uses a custom name and avatar; Auto Threads creates the webhook and never stores its token. Both you and the bot need **Manage Webhooks**.
+
+**Delete the previous scheduled message** keeps only the latest send visible. Without a webhook, the bot needs **Manage Messages**. If posting fails because of a missing permission or a deleted channel, the send is skipped and reported in the dashboard incidents.
+
+The configured messages and webhook profile are stored so they can be posted. Deletion keeps the schedule for 30 days so it can be restored, before permanent purging.

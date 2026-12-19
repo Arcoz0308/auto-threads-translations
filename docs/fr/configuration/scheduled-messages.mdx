@@ -1,0 +1,63 @@
+---
+title: Messages programmés
+description: Publiez un ou plusieurs messages selon un horaire récurrent, dans le fuseau horaire de votre choix.
+---
+
+Les messages programmés publient un message à heures fixes : tous les jours, certains jours de la semaine ou du mois, toutes les N heures, une seule fois ou selon une expression cron. Chaque programmation peut faire tourner jusqu’à 25 messages et ne publier que si le salon a été assez actif.
+
+## Création rapide dans Discord
+
+`/config scheduled-message` sans option liste les programmations des salons que vous gérez, avec leur prochain envoi et un lien vers le dashboard.
+
+Pour en créer une, renseignez `channel`, `time` (une à six heures, par exemple `09:00, 18:00`), `message` et, si besoin, `days` (tous les jours, du lundi au vendredi, le week-end ou un jour précis) et `timezone` (par exemple `Europe/Paris`, `UTC` par défaut). La programmation est activée immédiatement et la réponse affiche ses trois prochains envois dans votre heure locale. La rotation, le cron, l’envoi par webhook, le minimum de messages et les messages riches se modifient sur le dashboard.
+
+## Options du dashboard
+
+Ouvrez [le dashboard](/fr/dashboard), choisissez votre serveur, puis **Messages programmés**.
+
+1. Nommez la programmation et choisissez un salon textuel ou d’annonces.
+2. Choisissez le fuseau horaire et la récurrence. Le cadre **Prochains envois** affiche les cinq prochains envois dans ce fuseau.
+3. Exigez si besoin un minimum de messages entre deux envois et choisissez le comportement s’il n’est pas atteint.
+4. Dans **Messages**, choisissez l’envoi par le bot ou par webhook, ajoutez vos messages et la rotation.
+5. Enregistrez. **Envoyer maintenant** publie le prochain message de la rotation sans modifier la planification.
+
+**Résultat attendu :** à chaque heure prévue, Auto Threads publie un message dans le salon. Les imports et les programmations restaurées démarrent en pause.
+
+## Récurrence et fuseaux horaires
+
+| Répétition | Comportement |
+| --- | --- |
+| Une seule fois | Un envoi à une date et une heure, puis la programmation se désactive. |
+| Tous les jours / semaines / mois | Jusqu’à 24 heures pour chaque jour choisi. Un jour absent, comme le 31, est ignoré ; **Dernier jour** s’applique chaque mois. |
+| Toutes les N heures | Des heures réelles comptées depuis une date et une heure de départ. |
+| Expression cron | Cinq champs (minute, heure, jour du mois, mois, jour de la semaine), 96 envois par jour au maximum. Si les deux champs de jour sont renseignés, l’un ou l’autre suffit. |
+
+Les heures suivent le fuseau IANA choisi, changements d’heure compris :
+
+- une heure sautée au passage à l’heure d’été (par exemple 02:30) est envoyée à la première heure valide suivante (03:00) ;
+- une heure qui existe deux fois au passage à l’heure d’hiver n’est envoyée qu’une fois, la première ;
+- « toutes les N heures » garde un intervalle fixe : son heure locale se décale donc d’une heure après un changement.
+
+Si le bot était hors ligne, un envoi manqué depuis moins d’une heure est rattrapé une fois. Les envois plus anciens sont ignorés ; il n’y a jamais de rafale de messages.
+
+## Minimum de messages entre deux envois
+
+Avec un minimum supérieur à 0, Auto Threads compte les messages des membres publiés depuis le message programmé précédent, jusqu’à 100. Ses propres messages ne comptent jamais ; ceux des bots et webhooks seulement si vous l’autorisez. Le bot a besoin de **Voir les anciens messages** dans le salon. Le contenu des messages n’est jamais conservé.
+
+Si le minimum n’est pas atteint :
+
+- **Sauter cet envoi** : rien n’est publié et la prochaine heure prévue réessaie ;
+- **Attendre** : l’envoi attend et part dès que le minimum est atteint. L’attente prend fin à l’occurrence suivante.
+
+## Rotation
+
+- **Dans l’ordre** : les messages sont publiés l’un après l’autre, puis la liste recommence.
+- **Aléatoire** : chaque message passe une fois avant un nouveau tirage, et le même message ne sort jamais deux fois de suite.
+
+## Envoi et nettoyage
+
+Les messages utilisent le même éditeur que les sticky messages : texte, embeds ou Components V2 statiques, avec mentions de rôles facultatives. L’envoi par webhook utilise un nom et un avatar personnalisés ; Auto Threads crée le webhook et n’enregistre jamais son token. Vous et le bot avez besoin de **Gérer les webhooks**.
+
+**Supprimer le message programmé précédent** ne laisse visible que le dernier envoi. Sans webhook, le bot a besoin de **Gérer les messages**. Si la publication échoue faute de permission ou parce que le salon a été supprimé, l’envoi est ignoré et signalé dans les incidents du dashboard.
+
+Les messages configurés et le profil webhook sont conservés pour pouvoir être publiés. La suppression conserve la programmation 30 jours pour permettre sa restauration, avant la purge définitive.

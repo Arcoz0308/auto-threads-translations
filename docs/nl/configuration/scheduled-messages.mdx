@@ -1,0 +1,63 @@
+---
+title: Geplande berichten
+description: Plaats een of meer berichten volgens een terugkerend schema, in de tijdzone van je keuze.
+---
+
+Geplande berichten plaatsen een bericht op vaste tijden: elke dag, op gekozen dagen van de week of maand, elke paar uur, eenmalig of volgens een cron-expressie. Elke planning kan tussen maximaal 25 berichten roteren en alleen posten als het kanaal actief genoeg was.
+
+## Snel aanmaken in Discord
+
+`/config scheduled-message` zonder opties toont de planningen in de kanalen die je beheert, met hun volgende verzending en een dashboardlink.
+
+Vul om er een te maken `channel`, `time` (één tot zes tijden zoals `09:00, 18:00`), `message` en eventueel `days` (elke dag, maandag tot vrijdag, het weekend of één weekdag) en `timezone` (bijvoorbeeld `Europe/Amsterdam`, standaard `UTC`) in. De planning wordt meteen ingeschakeld en het antwoord toont de volgende drie verzendingen in jouw lokale tijd. Rotatie, cron, webhookverzending, het minimum aantal berichten en uitgebreide berichten bewerk je op het dashboard.
+
+## Dashboardopties
+
+Open [het dashboard](/nl/dashboard), kies je server en daarna **Geplande berichten**.
+
+1. Geef de planning een naam en kies een tekst- of aankondigingskanaal.
+2. Kies de tijdzone en de herhaling. Het vak **Volgende verzendingen** toont de volgende vijf verzendingen in die tijdzone.
+3. Stel eventueel een minimum aantal berichten tussen twee verzendingen in en kies wat er gebeurt als het niet is bereikt.
+4. Kies bij **Berichten** verzending door de bot of via webhook, voeg je berichten toe en kies de rotatie.
+5. Sla op. **Nu verzenden** plaatst het volgende bericht uit de rotatie zonder de planning te wijzigen.
+
+**Verwacht resultaat:** op elk gepland tijdstip plaatst Auto Threads één bericht in het kanaal. Imports en herstelde planningen starten gepauzeerd.
+
+## Herhaling en tijdzones
+
+| Herhalen | Gedrag |
+| --- | --- |
+| Eenmalig | Eén verzending op een datum en tijd, daarna schakelt de planning zichzelf uit. |
+| Elke dag / week / maand | Maximaal 24 tijden op elke gekozen dag. Een ontbrekende dag, zoals de 31e, wordt overgeslagen; **Laatste dag** geldt elke maand. |
+| Elke paar uur | Echte uren, geteld vanaf een startdatum en -tijd. |
+| Cron-expressie | Vijf velden (minuut, uur, dag van de maand, maand, dag van de week), maximaal 96 keer per dag. Zijn beide dagvelden ingevuld, dan volstaat een van beide. |
+
+Tijden volgen de gekozen IANA-tijdzone, inclusief zomer- en wintertijd:
+
+- een tijd die wordt overgeslagen als de klok vooruit gaat (bijvoorbeeld 02:30) wordt op het eerstvolgende geldige tijdstip verzonden (03:00);
+- een tijd die twee keer voorkomt als de klok terug gaat, wordt één keer verzonden, de eerste keer;
+- “elke paar uur” houdt een vast interval aan, dus de lokale tijd verschuift na een overgang met een uur.
+
+Was de bot offline, dan wordt een verzending die minder dan een uur geleden is gemist één keer ingehaald. Oudere gemiste verzendingen worden overgeslagen; er komt nooit een stortvloed aan berichten.
+
+## Minimum aantal berichten tussen twee verzendingen
+
+Met een minimum boven 0 telt Auto Threads de berichten van leden sinds het vorige geplande bericht, tot 100. Eigen berichten tellen nooit mee, berichten van bots of webhooks alleen als je dat toestaat. De bot heeft **Berichtgeschiedenis lezen** nodig in het kanaal. De inhoud van berichten wordt nooit bewaard.
+
+Als het minimum niet is bereikt:
+
+- **Deze verzending overslaan**: er wordt niets geplaatst en het volgende geplande tijdstip probeert het opnieuw;
+- **Wachten**: de verzending wacht en wordt geplaatst zodra het minimum is bereikt. Het wachten stopt bij het volgende geplande tijdstip.
+
+## Rotatie
+
+- **Op volgorde**: berichten worden na elkaar geplaatst, daarna begint de lijst opnieuw.
+- **Willekeurig**: elk bericht komt één keer aan bod voor een nieuwe trekking, en hetzelfde bericht komt nooit twee keer na elkaar.
+
+## Verzending en opruimen
+
+Berichten gebruiken dezelfde editor als sticky messages: tekst, embeds of statische Components V2, met optionele rolvermeldingen. Webhookverzending gebruikt een eigen naam en avatar; Auto Threads maakt de webhook aan en bewaart nooit het token. Jij en de bot hebben **Webhooks beheren** nodig.
+
+**Vorig gepland bericht verwijderen** laat alleen de laatste verzending zichtbaar. Zonder webhook heeft de bot **Berichten beheren** nodig. Mislukt het plaatsen door een ontbrekende machtiging of een verwijderd kanaal, dan wordt de verzending overgeslagen en gemeld bij de incidenten op het dashboard.
+
+De ingestelde berichten en het webhookprofiel worden bewaard om ze te kunnen plaatsen. Na verwijdering blijft de planning 30 dagen herstelbaar, daarna wordt ze definitief verwijderd.
