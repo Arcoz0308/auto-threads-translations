@@ -57,7 +57,9 @@ export function translationProgress(root) {
   const webUnits = locale => new Set(webFiles.flatMap(name =>
     [...units(readJson(join(root, "web", locale, name)))].map(key => `${name}:${key}`)));
   const webReference = webUnits(REFERENCE);
-  const docsReference = listFiles(join(root, "docs", REFERENCE)).filter(name => name.endsWith(".mdx"));
+  // Detailed release notes are intentionally published in English only.
+  const docsReference = listFiles(join(root, "docs", REFERENCE))
+    .filter(name => name.endsWith(".mdx") && (!name.startsWith("changelog/") || name === "changelog/index.mdx"));
   const covered = (reference, translated) => [...reference].filter(key => translated.has(key)).length;
 
   const order = code => code === REFERENCE ? 0 : languages[code].status === "available" ? 1 : 2;

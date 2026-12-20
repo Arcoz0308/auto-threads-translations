@@ -204,6 +204,13 @@
     },
     "user": {
       "signOut": "Se déconnecter"
+    },
+    "changelog": {
+      "title": "Nouveautés",
+      "close": "Fermer",
+      "readMore": "Lire le changelog",
+      "failed": "Impossible d’enregistrer votre choix. Réessayez.",
+      "history": "Changelog"
     }
   },
   "draft": "Brouillon — ce document doit être complété et validé avant le lancement public.",

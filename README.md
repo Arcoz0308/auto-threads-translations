@@ -21,6 +21,7 @@ Anyone can fix a translation or start a new language: see [CONTRIBUTING.md](CONT
 - **In progress**: accepted here, not enabled yet.
 - No language has to be complete. Every text or documentation page that is not translated yet, for
   instance after a new feature, is shown in English.
+- Detailed release notes are published in English and excluded from documentation translation progress.
 
 Your language is missing? [Propose it](CONTRIBUTING.md#add-a-new-language): partial translations are
 welcome.

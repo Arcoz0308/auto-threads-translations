@@ -204,6 +204,13 @@
     },
     "user": {
       "signOut": "Sign out"
+    },
+    "changelog": {
+      "title": "What’s new",
+      "close": "Close",
+      "readMore": "Read changelog",
+      "failed": "Could not save your choice. Try again.",
+      "history": "Changelog"
     }
   },
   "draft": "Draft — this document must be completed and reviewed before public launch.",

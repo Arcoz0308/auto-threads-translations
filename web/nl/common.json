@@ -204,6 +204,13 @@
     },
     "user": {
       "signOut": "Afmelden"
+    },
+    "changelog": {
+      "title": "Wat is er nieuw",
+      "close": "Sluiten",
+      "readMore": "Changelog lezen",
+      "failed": "Je keuze kon niet worden opgeslagen. Probeer het opnieuw.",
+      "history": "Changelog"
     }
   },
   "draft": "Concept — dit document moet vóór de publieke lancering worden voltooid en nagekeken.",

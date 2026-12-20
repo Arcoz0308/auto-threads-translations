@@ -1,0 +1,45 @@
+---
+title: v2026.12.20
+description: Auto Threads release notes for December 20, 2026.
+---
+
+## Scheduled Messages
+
+- Create one-time or recurring posts with a time zone of your choice. The dashboard previews the next sends and supports daily, weekly, monthly, hourly, and cron schedules.
+- Rotate up to 25 messages in order or at random. Set a minimum amount of channel activity, skip or postpone sends when the minimum is unmet, and optionally remove the previous post.
+- Create a simple schedule from `/config scheduled-message`. Use the dashboard for rich messages, webhook delivery, and **Send now**, which sends without changing the schedule.
+
+## Sticky Messages
+
+- Set how many eligible messages trigger a repost and how long to wait between posts. An optional inactivity period lets the first eligible message after a quiet spell trigger a repost. Linked threads track activity separately.
+
+## Auto Threads
+
+- Set the auto-archive duration and slowmode for newly created threads in **Thread behavior**.
+- Choose what happens when the source message is deleted. Leave the thread open, archive it, or use **Smart** to delete an unused thread and archive one with activity.
+
+## Message variables
+
+- Personalize welcome messages, stickies, scheduled messages, one-off sends, and rejection notices with values such as the channel name or a timestamp displayed in each reader’s time zone.
+- Number threads or automated posts with a per-configuration counter. A thread’s title and welcome message share the same thread number.
+- Type `{` in a dashboard message, thread naming template, or rejection notice to see the variables available in that field.
+
+## Dashboard and documentation
+
+- The dashboard and documentation have a refreshed interface. Message editors have more compact controls, inline feedback, and a preview alongside the form. Advanced settings are grouped, and quick navigation opens in a single panel on mobile.
+- Lists of Auto Threads configurations, stickies, and detection profiles load with fewer requests to Discord, especially on servers with many configurations.
+- Read release summaries in English, French, or Dutch and open the detailed English notes from the changelog. The dashboard shows the latest announcement when you sign in and remembers its dismissal across devices.
+
+## Discord commands
+
+- Command option names follow the supported language set in Discord, making the options easier to find when filling in commands.
+
+## Bug fixes
+
+- Scheduled messages keep their next send when a configuration edit overlaps a send. Bot traffic no longer causes eligible member messages to be missed when checking the activity minimum.
+- Sticky reposts recheck the configuration and trigger before posting, so a change made while a repost is waiting can prevent an outdated send.
+- Auto Threads now reports missing archive permissions in the relevant channel’s incidents and handles source-message deletion and quota recovery more reliably.
+- The dashboard lets you sign in again when an older session is rate-limited, keeps the detection panel open while editing, and restores the insertion point after adding an emoji.
+- Dashboard dialogs and menus stay above page controls, mobile navigation avoids duplicate panels, and message previews handle local media and external images consistently.
+
+[Back to the changelog](/en/docs/changelog).
