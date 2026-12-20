@@ -280,5 +280,8 @@
   "stats": {
     "servers": "servers",
     "threadsCreated": "threads created"
+  },
+  "documentation": {
+    "untranslated": "This page is shown in English because a translation is unavailable."
   }
 }

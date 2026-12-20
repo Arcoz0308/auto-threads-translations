@@ -280,5 +280,8 @@
   "stats": {
     "servers": "serveurs",
     "threadsCreated": "fils créés"
+  },
+  "documentation": {
+    "untranslated": "Cette page n’est pas encore traduite en français. Son contenu est affiché en anglais."
   }
 }

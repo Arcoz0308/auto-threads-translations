@@ -280,5 +280,8 @@
   "stats": {
     "servers": "servers",
     "threadsCreated": "gemaakte threads"
+  },
+  "documentation": {
+    "untranslated": "Deze pagina is nog niet in het Nederlands vertaald. De inhoud wordt in het Engels weergegeven."
   }
 }
