@@ -19,7 +19,7 @@ Wanneer een gebruikte naamgevingsregel `{urlTitle}` bevat, wordt de eerste HTTP-
 
 ## Sticky Messages en dashboard
 
-De Markdown- of JSON-inhoud van een stickybericht of welkomstbericht in een thread, eventuele URL's en het webhookprofiel worden als configuratie opgeslagen zodat het bericht opnieuw kan worden gepubliceerd. Bij vrijwillige import van een JSON-bestand in Discord wordt dat bestand van de Discord-CDN gedownload, met een limiet van 64 KiB en een time-out van vijf seconden.
+De Markdown- of JSON-inhoud van een stickybericht of welkomstbericht in een thread, eventuele URL's en het webhookprofiel worden als configuratie opgeslagen zodat het bericht opnieuw kan worden gepubliceerd. Een [webhookprofiel](../configuration/webhook-profiles) bewaart een weergavenaam en een avatarlink of geüploade afbeelding; een geüploade avatar blijft bewaard zolang het profiel bestaat en wordt na verwijdering opgeschoond. Bij vrijwillige import van een JSON-bestand in Discord wordt dat bestand van de Discord-CDN gedownload, met een limiet van 64 KiB en een time-out van vijf seconden.
 
 Bij aanmelding op het dashboard worden de identiteit en avatar van het Discord-account, versleutelde OAuth-tokens en een sessie opgeslagen. Het sessietoken wordt als HMAC opgeslagen. De lijst met beheerbare servers wordt bij Discord opgehaald en tijdens navigatie 15 seconden hergebruikt in een begrensde geheugencache. Ze wordt niet in de database opgeslagen.
 

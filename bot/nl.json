@@ -10,7 +10,8 @@
     "scheduledTime": "tijd",
     "scheduledDays": "dagen",
     "scheduledTimezone": "tijdzone",
-    "scheduledContent": "bericht"
+    "scheduledContent": "bericht",
+    "scheduledProfile": "profiel"
   },
   "commandMetadata": {
     "dashboard": "Open het dashboard om je server te configureren",
@@ -37,7 +38,9 @@
     "threadRenameName": "Nieuwe naam voor je thread",
     "botInfo": "Toon statistieken en info over Auto Threads",
     "ping": "Laat zien hoe snel de bot reageert",
-    "help": "Ontdek wat Auto Threads doet en bezoek de site"
+    "help": "Ontdek wat Auto Threads doet en bezoek de site",
+    "configWebhookProfiles": "Beheer de webhooknamen en -avatars die je berichten delen",
+    "scheduledProfile": "Webhookprofiel om mee te posten (standaard: de bot)"
   },
   "installerWelcome": {
     "title": "Bedankt dat je Auto Threads aan **{{- guild}}** hebt toegevoegd! 🧵",
@@ -194,7 +197,7 @@
     "quickTitle": "Een eenvoudig stickybericht maken",
     "quickContent": "Tekst die in het kanaal getoond moet worden",
     "quickCreated": "Het stickybericht is gepauzeerd opgeslagen. Controleer dit overzicht en kies Inschakelen om te beginnen. Het bericht wordt geplaatst na het volgende overeenkomende bericht.",
-    "quickDashboardOnly": "Bewerk inhoud, levering, profielen en herstel via het dashboard.",
+    "quickDashboardOnly": "Kies hieronder wie post. Bewerk inhoud, herplaatsingstiming en herstel via het dashboard.",
     "threadTarget": "Threads van {{name}}",
     "threadTargetUnknown": "Auto Threads-configuratie",
     "threadManageOnDashboard": "Beheer stickyberichten in threads via het dashboard: {{url}}",
@@ -233,6 +236,9 @@
       "defaultAvatar": "standaard",
       "customAvatar": "aangepast"
     },
+    "deliveryPlaceholder": "Wie plaatst het sticky bericht?",
+    "deliveryNewProfile": "+ Nieuw webhookprofiel",
+    "deliveryProfile": "webhook ‘{{name}}’",
     "actions": {
       "create": "Stickybericht maken",
       "editContent": "Inhoud bewerken",
@@ -246,7 +252,8 @@
       "delete": "Verwijderen",
       "restore": "Herstellen",
       "confirmDelete": "Verwijdering bevestigen",
-      "cancel": "Annuleren"
+      "cancel": "Annuleren",
+      "editProfile": "Profiel bewerken"
     },
     "sent": "Het stickybericht is verzonden.",
     "cleanupWarning": "Sommige Discord-kopieën konden niet worden verwijderd. De configuratie is opgeslagen; controleer deze berichten handmatig.",
@@ -296,7 +303,66 @@
     "createdTitle": "Gepland bericht gemaakt",
     "created": "Het wordt geplaatst in {{channel}} (tijdzone: {{timezone}}). Volgende verzendingen, in jouw lokale tijd:\n{{upcoming}}",
     "advancedHint": "Voeg via het dashboard meer berichten, willekeurige of vaste rotatie, een webhook of een minimum aantal berichten toe.",
+    "unknownProfile": "Dit webhookprofiel bestaat niet meer. Kies een ander profiel of laat de optie leeg.",
     "days": { "daily": "Elke dag", "weekdays": "Maandag tot vrijdag", "weekends": "Zaterdag en zondag", "1": "Maandag", "2": "Dinsdag", "3": "Woensdag", "4": "Donderdag", "5": "Vrijdag", "6": "Zaterdag", "7": "Zondag" }
+  },
+  "webhookProfiles": {
+    "title": "Webhookprofielen",
+    "intro": "Een profiel is een naam en een avatar voor webhookberichten. Sticky berichten, welkomstberichten en geplande berichten kunnen er één delen: als je het bewerkt, worden ze allemaal bijgewerkt.",
+    "countUnlimited": "Profielen: **{{count}}**",
+    "countLimited": "Profielen: **{{count}} / {{limit}}**",
+    "empty": "Nog geen webhookprofielen.",
+    "more": "…en nog {{count}} op het dashboard.",
+    "usageCount": "{{count}} keer gebruikt",
+    "selectPlaceholder": "Kies een profiel om te bekijken of te bewerken",
+    "create": "Nieuw profiel",
+    "edit": "Bewerken",
+    "delete": "Verwijderen",
+    "openDashboard": "Dashboard openen",
+    "detail": "Weergavenaam: **{{username}}** · Avatar: **{{avatar}}**",
+    "unused": "Door geen enkele configuratie gebruikt.",
+    "readOnly": "Je kunt dit profiel alleen bewerken als je elk kanaal beheert dat het gebruikt.",
+    "deleteConfirm": "Profiel **{{name}}** verwijderen? Dit kan niet ongedaan worden gemaakt.",
+    "deleteConfirmButton": "Definitief verwijderen",
+    "deleted": "Profiel verwijderd.",
+    "saved": "Profiel opgeslagen. Elke configuratie die het gebruikt, post nu met deze identiteit.",
+    "created": "Profiel aangemaakt.",
+    "avatarDefault": "standaard van Discord",
+    "avatarUploaded": "geüploade afbeelding",
+    "avatarLink": "afbeeldingslink",
+    "usageKinds": {
+      "autothreads": "Welkomstbericht",
+      "sticky-messages": "Sticky bericht",
+      "scheduled-messages": "Gepland bericht"
+    },
+    "modal": {
+      "createTitle": "Nieuw webhookprofiel",
+      "editTitle": "Webhookprofiel bewerken",
+      "name": "Label (optioneel)",
+      "nameDescription": "Alleen zichtbaar in Auto Threads-lijsten. Standaard de weergavenaam.",
+      "username": "Weergavenaam",
+      "usernameDescription": "Zichtbaar bij elk bericht. Max. 80 tekens; Discord weigert ‘discord’ en ‘clyde’.",
+      "avatarUrl": "Avatarlink (optioneel)",
+      "avatarUrlDescription": "Een https://-afbeeldingslink. Genegeerd als je een bestand uploadt; leeg = standaardavatar.",
+      "avatarFile": "Avatarafbeelding (optioneel)",
+      "avatarFileDescription": "PNG, JPEG, GIF of WebP, max. 10 MB. Vervangt de link."
+    },
+    "errors": {
+      "limit": "Deze server heeft de limiet voor webhookprofielen bereikt.",
+      "inUse": "Dit profiel wordt nog gebruikt. Zet die configuraties eerst op een ander profiel.",
+      "stale": "Dit profiel is gewijzigd of bestaat niet meer. Open het paneel opnieuw en probeer het nog eens.",
+      "unavailable": "Auto Threads is momenteel niet beschikbaar op deze server.",
+      "invalid_name": "Het label moet 1 tot 80 tekens lang zijn.",
+      "invalid_username": "De weergavenaam moet 1 tot 80 tekens lang zijn, zonder regeleinden.",
+      "reserved_username": "Discord weigert namen met ‘discord’ of ‘clyde’.",
+      "invalid_avatar": "De avatarlink moet met https:// beginnen.",
+      "file_type": "De avatar moet een PNG-, JPEG-, GIF- of WebP-afbeelding zijn.",
+      "file_size": "De avatarafbeelding is te groot.",
+      "file_download": "De avatarafbeelding kon niet worden gelezen. Upload hem opnieuw.",
+      "file_limit": "De afbeeldingsopslag van deze server is vol. Verwijder ongebruikte afbeeldingen via het dashboard.",
+      "forbidden": "Je moet elk kanaal beheren dat dit profiel gebruikt.",
+      "generic": "Het profiel kon niet worden opgeslagen. Probeer het zo opnieuw."
+    }
   },
   "incidents": {
     "title": "Incidenten met machtigingen",

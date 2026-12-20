@@ -7,6 +7,7 @@
     "scheduled-messages",
     "server-language",
     "detection-profiles",
+    "webhook-profiles",
     "autoreact"
   ]
 }

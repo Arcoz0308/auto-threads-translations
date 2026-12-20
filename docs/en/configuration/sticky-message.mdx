@@ -24,7 +24,7 @@ The dashboard also supports rich messages, embeds, and static Components V2. Men
 
 ## Custom profile in the dashboard
 
-The bot sends the sticky by default. In the dashboard you can choose webhook delivery with a custom username and HTTPS avatar. Both the configuring member and Auto Threads must have `ManageWebhooks` in that channel. Auto Threads creates and recreates the webhook, storing its identifier and configured profile, never its token. The bot also needs **Manage Messages** to remove an old copy if the webhook has disappeared. The member also needs **Manage Webhooks** to disable or delete a sticky using that webhook, or switch back to bot delivery.
+The bot sends the sticky by default. In the dashboard or the Discord panel you can choose webhook delivery with a [webhook profile](./webhook-profiles), a reusable name and avatar. Both the configuring member and Auto Threads must have `ManageWebhooks` in that channel. Auto Threads uses one managed webhook per channel, shared by every feature, and never stores its token. The bot also needs **Manage Messages** to remove an old copy if the webhook has disappeared. The member also needs **Manage Webhooks** to disable or delete a sticky using that webhook, or switch back to bot delivery.
 
 The latest-copy identifier remains attached to the configuration while the configuration exists and the copy has not been removed. An inactive channel can therefore resume cleanly months later without searching its history.
 

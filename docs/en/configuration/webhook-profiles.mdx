@@ -1,0 +1,32 @@
+---
+title: Webhook profiles
+description: Reuse one name and avatar across sticky messages, thread welcomes, scheduled messages and one-off sends.
+---
+
+A webhook profile is a reusable identity: a **display name** and an optional **avatar**. Sticky messages, thread welcome messages, scheduled messages and one-off sends can post through a profile instead of the bot's own identity. Editing a profile changes every message that uses it from the next post.
+
+## Create or edit a profile
+
+In the dashboard, turn on **Webhook** in a message editor, then pick a profile or select **New profile**. **Edit profile** opens the same popup without leaving the editor. The **Webhook profiles** page lists every profile, where it is used, and lets you duplicate or delete it.
+
+In Discord, `/config webhook-profiles` lists the server's profiles and opens a form to create, edit or delete one. The sticky panel of `/config sticky-message` also offers a profile select with **+ New profile** and an **Edit profile** button. `/config scheduled-message` accepts a `profile` option.
+
+| Field | Rule |
+| --- | --- |
+| Display name | 1 to 80 characters. Discord refuses names containing “discord” or “clyde”. |
+| Avatar | An uploaded image (JPEG, PNG, WebP or GIF up to 5 MB; more formats in the dashboard) or an HTTPS link. An uploaded file wins over a link. |
+| Internal label | Optional, only shown to administrators. The display name is used when empty. |
+
+Editing or deleting a profile requires managing every configuration that uses it. A profile still in use cannot be deleted: switch those configurations to another profile or to bot delivery first.
+
+## One webhook per channel
+
+Auto Threads keeps a single managed webhook named `Auto Threads` per channel and changes the name and avatar on each post. Every profile and feature in that channel share it, and threads use their parent channel's webhook. Auto Threads never stores the webhook token. Older per-feature webhooks are removed automatically once nothing references them. Messages from this shared webhook are treated as the bot's own: they never trigger a sticky, a thread or a reaction, and never count toward a scheduled message minimum.
+
+Both the member and Auto Threads need **Manage Webhooks** in the channel to send through a profile.
+
+## Limits and export
+
+A server can have as many profiles as it needs. A future plan may cap the number of profiles; existing profiles above a cap keep working and stay editable, only new creations and duplicates are blocked.
+
+JSON exports include the profiles referenced by the exported configurations. On import, a profile with the same name and avatar is reused; otherwise a new one is created. Uploaded avatars (`asset://`) are not transferred to another server. Older templates with a webhook name and avatar on each configuration are still accepted and converted to profiles.

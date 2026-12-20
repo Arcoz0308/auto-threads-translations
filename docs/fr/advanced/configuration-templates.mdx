@@ -24,7 +24,7 @@ Les destinations fixes par salon du JSON deviennent automatiquement des question
 
 Sélectionnez les configurations à exporter, puis copiez ou téléchargez le JSON. Le fichier contient leurs réglages et les profils partagés nécessaires, sans questions générées. Ajoutez les questions et variantes manuellement.
 
-Un export peut contenir les messages configurés, URL, regex et identifiants Discord saisis par un administrateur. Vérifiez-le avant de le partager. Les secrets, tokens webhook, messages publiés et données d’exécution sont exclus. Les médias privés `asset://` ne sont pas transférés vers un autre serveur : remplacez-les ou réimportez-les.
+Un export peut contenir les messages configurés, URL, regex et identifiants Discord saisis par un administrateur. Vérifiez-le avant de le partager. Les secrets, tokens webhook, messages publiés et données d’exécution sont exclus. Les médias privés `asset://` ne sont pas transférés vers un autre serveur : remplacez-les ou réimportez-les. Les [profils webhook](../configuration/webhook-profiles) référencés sont exportés sous `webhookProfiles` et réutilisés à l’import si un profil identique existe.
 
 ## Structure v1
 

@@ -24,7 +24,7 @@ Le dashboard accepte également les messages enrichis, les embeds et les Compone
 
 ## Profil personnalisé dans le dashboard
 
-Le bot envoie le sticky par défaut. Le dashboard permet de choisir un profil webhook avec pseudo et avatar HTTPS. Le membre qui configure le sticky et Auto Threads doivent tous deux posséder `ManageWebhooks` dans ce salon. Auto Threads crée et recrée le webhook, puis conserve son identifiant et le profil configuré, jamais son token. Le bot a également besoin de **Gérer les messages** pour retirer une ancienne copie si le webhook a disparu. La permission membre **Gérer les webhooks** est aussi requise pour désactiver ou supprimer un sticky utilisant ce webhook, ou repasser à l’envoi par le bot.
+Le bot envoie le sticky par défaut. Le dashboard ou le panneau Discord permet de choisir un envoi par webhook avec un [profil webhook](./webhook-profiles), un nom et un avatar réutilisables. Le membre qui configure le sticky et Auto Threads doivent tous deux posséder `ManageWebhooks` dans ce salon. Auto Threads utilise un seul webhook géré par salon, partagé par toutes les fonctionnalités, et n’enregistre jamais son token. Le bot a également besoin de **Gérer les messages** pour retirer une ancienne copie si le webhook a disparu. La permission membre **Gérer les webhooks** est aussi requise pour désactiver ou supprimer un sticky utilisant ce webhook, ou repasser à l’envoi par le bot.
 
 L’identifiant de la dernière copie reste lié à la configuration tant que la configuration existe et que la copie n’est pas retirée. Un salon inactif peut donc reprendre proprement plusieurs mois plus tard sans recherche dans son historique.
 

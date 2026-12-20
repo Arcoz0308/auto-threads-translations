@@ -1,0 +1,32 @@
+---
+title: Webhookprofielen
+description: Gebruik dezelfde naam en avatar voor vastgezette berichten, welkomstberichten in threads, geplande berichten en losse berichten.
+---
+
+Een webhookprofiel is een herbruikbare identiteit: een **weergavenaam** en een optionele **avatar**. Vastgezette berichten, welkomstberichten in threads, geplande berichten en losse berichten kunnen via een profiel posten in plaats van met de identiteit van de bot. Een profiel bewerken wijzigt elk bericht dat het gebruikt vanaf de volgende publicatie.
+
+## Een profiel maken of bewerken
+
+Zet in het dashboard **Webhook** aan in een berichteditor en kies een profiel of **Nieuw profiel**. **Profiel bewerken** opent hetzelfde venster zonder de editor te verlaten. De pagina **Webhookprofielen** toont alle profielen en waar ze worden gebruikt, en laat je ze dupliceren of verwijderen.
+
+In Discord toont `/config webhook-profiles` de profielen van de server en opent een formulier om er een te maken, te bewerken of te verwijderen. Het sticky-paneel van `/config sticky-message` biedt ook een profielkeuze met **+ Nieuw profiel** en een knop **Profiel bewerken**. `/config scheduled-message` accepteert een optie `profiel`.
+
+| Veld | Regel |
+| --- | --- |
+| Weergavenaam | 1 tot 80 tekens. Discord weigert namen met “discord” of “clyde”. |
+| Avatar | Een geüploade afbeelding (JPEG, PNG, WebP of GIF tot 5 MB; meer formaten in het dashboard) of een HTTPS-link. Een geüpload bestand gaat voor op een link. |
+| Interne naam | Optioneel, alleen zichtbaar voor beheerders. Leeg gelaten wordt de weergavenaam gebruikt. |
+
+Om een profiel te bewerken of te verwijderen moet je elke configuratie kunnen beheren die het gebruikt. Een profiel dat nog wordt gebruikt kan niet worden verwijderd: zet die configuraties eerst over op een ander profiel of op verzending door de bot.
+
+## Eén webhook per kanaal
+
+Auto Threads houdt per kanaal één beheerde webhook met de naam `Auto Threads` aan en wijzigt bij elke post de naam en avatar. Alle profielen en functies in dat kanaal delen hem, en threads gebruiken de webhook van hun bovenliggende kanaal. Auto Threads slaat het webhooktoken nooit op. Oudere webhooks per functie worden automatisch verwijderd zodra niets er nog naar verwijst. Berichten van deze gedeelde webhook worden behandeld als berichten van de bot zelf: ze activeren nooit een sticky, thread of reactie en tellen nooit mee voor het minimum van een gepland bericht.
+
+Zowel het lid als Auto Threads heeft **Webhooks beheren** nodig in het kanaal om via een profiel te verzenden.
+
+## Limieten en export
+
+Een server kan zoveel profielen hebben als nodig. Een toekomstig abonnement kan het aantal beperken; bestaande profielen boven die limiet blijven werken en bewerkbaar, alleen nieuwe profielen en duplicaten worden geblokkeerd.
+
+JSON-exports bevatten de profielen die de geëxporteerde configuraties gebruiken. Bij het importeren wordt een profiel met dezelfde naam en avatar hergebruikt; anders wordt een nieuw profiel gemaakt. Geüploade avatars (`asset://`) worden niet naar een andere server overgezet. Oudere sjablonen met een webhooknaam en -avatar per configuratie worden nog steeds geaccepteerd en omgezet naar profielen.

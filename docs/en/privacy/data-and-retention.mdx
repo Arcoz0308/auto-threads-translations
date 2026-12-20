@@ -19,7 +19,7 @@ When a reached naming rule uses `{urlTitle}`, the first HTTP or HTTPS link is fe
 
 ## Sticky messages and dashboard
 
-A sticky or thread-welcome message’s Markdown or JSON content, any URLs, and webhook profile are stored as configuration so it can be republished. Voluntarily importing a JSON file in Discord downloads that file from the Discord CDN, with a 64 KiB limit and a five-second timeout.
+A sticky or thread-welcome message’s Markdown or JSON content, any URLs, and webhook profile are stored as configuration so it can be republished. A [webhook profile](../configuration/webhook-profiles) stores a display name and an avatar link or uploaded image; an uploaded avatar is kept while the profile exists and purged after its deletion. Voluntarily importing a JSON file in Discord downloads that file from the Discord CDN, with a 64 KiB limit and a five-second timeout.
 
 Dashboard sign-in stores the Discord account identity and avatar, encrypted OAuth tokens, and a session whose token is stored as an HMAC. The manageable-server list is read from Discord and reused for 15 seconds during navigation in a bounded memory cache; it is not stored in the database.
 

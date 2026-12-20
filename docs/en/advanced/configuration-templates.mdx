@@ -24,7 +24,7 @@ Fixed channel destinations in JSON automatically become questions, defaulting to
 
 Select configurations, then copy or download JSON. The file includes their settings and required shared profiles, without generated questions. Add questions and variants manually.
 
-An export can contain configured messages, URLs, regexes and Discord identifiers supplied by an administrator. Review it before sharing. Secrets, webhook tokens, published-message identifiers and execution data are excluded. Private `asset://` media is not transferred to another server: replace it or upload it again.
+An export can contain configured messages, URLs, regexes and Discord identifiers supplied by an administrator. Review it before sharing. Secrets, webhook tokens, published-message identifiers and execution data are excluded. Private `asset://` media is not transferred to another server: replace it or upload it again. Referenced [webhook profiles](../configuration/webhook-profiles) are exported under `webhookProfiles` and reused on import when an identical profile exists.
 
 ## Version 1 structure
 

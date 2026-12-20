@@ -10,7 +10,8 @@
     "scheduledTime": "heure",
     "scheduledDays": "jours",
     "scheduledTimezone": "fuseau-horaire",
-    "scheduledContent": "message"
+    "scheduledContent": "message",
+    "scheduledProfile": "profil"
   },
   "commandMetadata": {
     "dashboard": "Ouvrir le dashboard de configuration du serveur",
@@ -37,7 +38,9 @@
     "threadRenameName": "Nouveau nom du fil",
     "botInfo": "Afficher les statistiques et informations techniques d’Auto Threads",
     "ping": "Vérifier la latence du bot",
-    "help": "Découvrir Auto Threads et ouvrir le site"
+    "help": "Découvrir Auto Threads et ouvrir le site",
+    "configWebhookProfiles": "Gérer les noms et avatars de webhook partagés par vos messages",
+    "scheduledProfile": "Profil webhook pour publier (par défaut : le bot)"
   },
   "installerWelcome": {
     "title": "Merci d’avoir ajouté Auto Threads à **{{- guild}}** ! 🧵",
@@ -188,7 +191,7 @@
     "quickTitle": "Créer un message persistant simple",
     "quickContent": "Texte à afficher dans le salon",
     "quickCreated": "Sticky créé en pause. Vérifiez ce résumé puis choisissez Activer. Il sera publié après le prochain message correspondant.",
-    "quickDashboardOnly": "Modifiez le contenu, l’envoi, les profils et la restauration dans le dashboard.",
+    "quickDashboardOnly": "Choisissez ci-dessous qui publie. Modifiez le contenu, le rythme de renvoi et la restauration dans le dashboard.",
     "threadTarget": "Fils de {{name}}",
     "threadTargetUnknown": "configuration Auto Threads",
     "threadManageOnDashboard": "Gérez les stickys des fils sur le dashboard : {{url}}",
@@ -216,6 +219,9 @@
     "delivery": { "BOT": "bot Auto Threads", "WEBHOOK": "webhook géré" },
     "formats": { "TEXT": "texte normal", "JSON": "JSON" },
     "values": { "yes": "oui", "no": "non", "defaultWebhookName": "Auto Threads", "defaultAvatar": "par défaut", "customAvatar": "personnalisé" },
+    "deliveryPlaceholder": "Qui publie le sticky ?",
+    "deliveryNewProfile": "+ Nouveau profil webhook",
+    "deliveryProfile": "webhook « {{name}} »",
     "actions": {
       "create": "Créer le sticky message",
       "editContent": "Modifier le contenu",
@@ -229,7 +235,8 @@
       "delete": "Supprimer",
       "restore": "Restaurer",
       "confirmDelete": "Confirmer la suppression",
-      "cancel": "Annuler"
+      "cancel": "Annuler",
+      "editProfile": "Modifier le profil"
     },
     "sent": "Le sticky message a été envoyé.",
     "cleanupWarning": "Certaines copies Discord n’ont pas pu être supprimées. La configuration est enregistrée ; vérifiez ces messages manuellement.",
@@ -279,7 +286,66 @@
     "createdTitle": "Message programmé créé",
     "created": "Il sera publié dans {{channel}} (fuseau : {{timezone}}). Prochains envois, affichés dans votre heure locale :\n{{upcoming}}",
     "advancedHint": "Ajoutez d’autres messages, une rotation aléatoire ou dans l’ordre, un webhook ou un minimum de messages depuis le dashboard.",
+    "unknownProfile": "Ce profil webhook n’existe plus. Choisissez-en un autre ou laissez l’option vide.",
     "days": { "daily": "Tous les jours", "weekdays": "Du lundi au vendredi", "weekends": "Samedi et dimanche", "1": "Lundi", "2": "Mardi", "3": "Mercredi", "4": "Jeudi", "5": "Vendredi", "6": "Samedi", "7": "Dimanche" }
+  },
+  "webhookProfiles": {
+    "title": "Profils webhook",
+    "intro": "Un profil, c’est un nom et un avatar pour les publications par webhook. Messages sticky, messages d’accueil et messages planifiés peuvent le partager : le modifier les met tous à jour.",
+    "countUnlimited": "Profils : **{{count}}**",
+    "countLimited": "Profils : **{{count}} / {{limit}}**",
+    "empty": "Aucun profil webhook pour l’instant.",
+    "more": "…et {{count}} autre(s) sur le dashboard.",
+    "usageCount": "utilisé {{count}} fois",
+    "selectPlaceholder": "Choisir un profil à afficher ou modifier",
+    "create": "Nouveau profil",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "openDashboard": "Ouvrir le dashboard",
+    "detail": "Nom affiché : **{{username}}** · Avatar : **{{avatar}}**",
+    "unused": "Utilisé par aucune configuration.",
+    "readOnly": "Vous pouvez modifier ce profil seulement si vous gérez tous les salons qui l’utilisent.",
+    "deleteConfirm": "Supprimer le profil **{{name}}** ? Cette action est définitive.",
+    "deleteConfirmButton": "Supprimer définitivement",
+    "deleted": "Profil supprimé.",
+    "saved": "Profil enregistré. Toutes les configurations qui l’utilisent publient maintenant avec cette identité.",
+    "created": "Profil créé.",
+    "avatarDefault": "par défaut de Discord",
+    "avatarUploaded": "image importée",
+    "avatarLink": "lien d’image",
+    "usageKinds": {
+      "autothreads": "Message d’accueil",
+      "sticky-messages": "Message sticky",
+      "scheduled-messages": "Message planifié"
+    },
+    "modal": {
+      "createTitle": "Nouveau profil webhook",
+      "editTitle": "Modifier le profil webhook",
+      "name": "Libellé (facultatif)",
+      "nameDescription": "Visible seulement dans les listes Auto Threads. Par défaut, le nom affiché.",
+      "username": "Nom affiché",
+      "usernameDescription": "Affiché sur chaque publication. 80 caractères max ; Discord refuse « discord » et « clyde ».",
+      "avatarUrl": "Lien de l’avatar (facultatif)",
+      "avatarUrlDescription": "Un lien d’image https://. Ignoré si vous importez un fichier ; vide = avatar par défaut.",
+      "avatarFile": "Image de l’avatar (facultatif)",
+      "avatarFileDescription": "PNG, JPEG, GIF ou WebP, 10 Mo max. Remplace le lien."
+    },
+    "errors": {
+      "limit": "Ce serveur a atteint sa limite de profils webhook.",
+      "inUse": "Ce profil est encore utilisé. Passez d’abord ces configurations sur un autre profil.",
+      "stale": "Ce profil a changé ou n’existe plus. Rouvrez le panneau et réessayez.",
+      "unavailable": "Auto Threads n’est pas disponible sur ce serveur pour le moment.",
+      "invalid_name": "Le libellé doit faire de 1 à 80 caractères.",
+      "invalid_username": "Le nom affiché doit faire de 1 à 80 caractères, sans retour à la ligne.",
+      "reserved_username": "Discord refuse les noms contenant « discord » ou « clyde ».",
+      "invalid_avatar": "Le lien de l’avatar doit commencer par https://.",
+      "file_type": "L’avatar doit être une image PNG, JPEG, GIF ou WebP.",
+      "file_size": "L’image de l’avatar est trop lourde.",
+      "file_download": "Impossible de lire l’image de l’avatar. Réessayez de l’importer.",
+      "file_limit": "Le stockage d’images de ce serveur est plein. Supprimez des images inutilisées depuis le dashboard.",
+      "forbidden": "Vous devez gérer tous les salons qui utilisent ce profil.",
+      "generic": "Impossible d’enregistrer le profil. Réessayez dans un instant."
+    }
   },
   "incidents": {
     "title": "Incidents de permissions",

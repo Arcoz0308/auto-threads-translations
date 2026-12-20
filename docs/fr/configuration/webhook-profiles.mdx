@@ -1,0 +1,32 @@
+---
+title: Profils webhook
+description: Réutilisez un même nom et un même avatar pour les sticky messages, les messages d’accueil des fils, les messages planifiés et les envois ponctuels.
+---
+
+Un profil webhook est une identité réutilisable : un **nom affiché** et un **avatar** facultatif. Les sticky messages, les messages d’accueil des fils, les messages planifiés et les envois ponctuels peuvent publier avec un profil au lieu de l’identité du bot. Modifier un profil change tous les messages qui l’utilisent dès la publication suivante.
+
+## Créer ou modifier un profil
+
+Dans le dashboard, activez **Webhook** dans un éditeur de message, puis choisissez un profil ou **Nouveau profil**. **Modifier le profil** ouvre la même fenêtre sans quitter l’éditeur. La page **Profils webhook** liste tous les profils et leurs utilisations, et permet de les dupliquer ou de les supprimer.
+
+Dans Discord, `/config webhook-profiles` liste les profils du serveur et ouvre un formulaire pour en créer, modifier ou supprimer un. Le panneau sticky de `/config sticky-message` propose aussi une liste de profils avec **+ Nouveau profil** et un bouton **Modifier le profil**. `/config scheduled-message` accepte une option `profil`.
+
+| Champ | Règle |
+| --- | --- |
+| Nom affiché | 1 à 80 caractères. Discord refuse les noms contenant « discord » ou « clyde ». |
+| Avatar | Une image importée (JPEG, PNG, WebP ou GIF jusqu’à 5 Mo ; plus de formats dans le dashboard) ou un lien HTTPS. Un fichier importé l’emporte sur un lien. |
+| Libellé interne | Facultatif, visible seulement des administrateurs. Le nom affiché est utilisé s’il est vide. |
+
+Modifier ou supprimer un profil exige de pouvoir gérer toutes les configurations qui l’utilisent. Un profil encore utilisé ne peut pas être supprimé : passez d’abord ces configurations sur un autre profil ou sur l’envoi par le bot.
+
+## Un seul webhook par salon
+
+Auto Threads garde un seul webhook géré nommé `Auto Threads` par salon et change le nom et l’avatar à chaque envoi. Tous les profils et toutes les fonctionnalités du salon le partagent, et les fils utilisent le webhook de leur salon parent. Auto Threads ne stocke jamais le token du webhook. Les anciens webhooks par fonctionnalité sont supprimés automatiquement dès que plus rien ne les référence. Les messages de ce webhook partagé sont traités comme ceux du bot : ils ne déclenchent jamais de sticky, de fil ou de réaction, et ne comptent jamais pour le minimum d’un message planifié.
+
+Le membre et Auto Threads ont tous deux besoin de **Gérer les webhooks** dans le salon pour envoyer avec un profil.
+
+## Limites et export
+
+Un serveur peut avoir autant de profils que nécessaire. Une future offre pourra plafonner leur nombre ; les profils existants au-delà du plafond continuent de fonctionner et restent modifiables, seules les nouvelles créations et duplications sont bloquées.
+
+Les exports JSON incluent les profils utilisés par les configurations exportées. À l’import, un profil avec le même nom et le même avatar est réutilisé ; sinon un nouveau est créé. Les avatars importés (`asset://`) ne sont pas transférés vers un autre serveur. Les anciens modèles avec un nom et un avatar de webhook sur chaque configuration restent acceptés et sont convertis en profils.

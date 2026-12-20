@@ -24,7 +24,7 @@ Het dashboard ondersteunt ook rijke berichten, embeds en statische Components V2
 
 ## Aangepast profiel op het dashboard
 
-Standaard verstuurt de bot het stickybericht. Op het dashboard kun je kiezen voor verzending via een webhook met een aangepaste gebruikersnaam en HTTPS-avatar. Zowel het lid dat de configuratie maakt als Auto Threads moeten in dat kanaal `ManageWebhooks` hebben. Auto Threads maakt de webhook aan en herstelt deze indien nodig. Alleen de identificatie en het ingestelde profiel worden opgeslagen, nooit het token. De bot heeft ook **Berichten beheren** nodig om een oude kopie te verwijderen als de webhook is verdwenen. Het lid heeft bovendien **Webhooks beheren** nodig om een stickybericht via die webhook uit te schakelen of te verwijderen, of terug te schakelen naar verzending door de bot.
+Standaard verstuurt de bot het stickybericht. Op het dashboard of in het Discord-paneel kun je kiezen voor verzending via een webhook met een [webhookprofiel](./webhook-profiles), een herbruikbare naam en avatar. Zowel het lid dat de configuratie maakt als Auto Threads moeten in dat kanaal `ManageWebhooks` hebben. Auto Threads gebruikt één beheerde webhook per kanaal, gedeeld door alle functies, en slaat het token nooit op. De bot heeft ook **Berichten beheren** nodig om een oude kopie te verwijderen als de webhook is verdwenen. Het lid heeft bovendien **Webhooks beheren** nodig om een stickybericht via die webhook uit te schakelen of te verwijderen, of terug te schakelen naar verzending door de bot.
 
 De identificatie van de nieuwste kopie blijft aan de configuratie gekoppeld zolang de configuratie bestaat en de kopie niet is verwijderd. Een inactief kanaal kan daardoor maanden later netjes hervatten zonder de geschiedenis te doorzoeken.
 

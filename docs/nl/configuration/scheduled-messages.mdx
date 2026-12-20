@@ -58,7 +58,7 @@ Als het minimum niet is bereikt:
 
 ## Verzending en opruimen
 
-Berichten gebruiken dezelfde editor als sticky messages: tekst, embeds of statische Components V2, met optionele rolvermeldingen. Webhookverzending gebruikt een eigen naam en avatar; Auto Threads maakt de webhook aan en bewaart nooit het token. Jij en de bot hebben **Webhooks beheren** nodig.
+Berichten gebruiken dezelfde editor als sticky messages: tekst, embeds of statische Components V2, met optionele rolvermeldingen. Webhookverzending gebruikt een [webhookprofiel](./webhook-profiles), ook beschikbaar via de optie `profiel` van `/config scheduled-message`; Auto Threads deelt één webhook per kanaal en bewaart nooit het token. Jij en de bot hebben **Webhooks beheren** nodig.
 
 **Vorig gepland bericht verwijderen** laat alleen de laatste verzending zichtbaar. Zonder webhook heeft de bot **Berichten beheren** nodig. Mislukt het plaatsen door een ontbrekende machtiging of een verwijderd kanaal, dan wordt de verzending overgeslagen en gemeld bij de incidenten op het dashboard.
 

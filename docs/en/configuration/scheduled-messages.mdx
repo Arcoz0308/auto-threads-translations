@@ -58,7 +58,7 @@ When the minimum is not reached:
 
 ## Delivery and cleanup
 
-Messages use the same builder as sticky messages: text, embeds or static Components V2, with optional role mentions. Webhook delivery uses a custom name and avatar; Auto Threads creates the webhook and never stores its token. Both you and the bot need **Manage Webhooks**.
+Messages use the same builder as sticky messages: text, embeds or static Components V2, with optional role mentions. Webhook delivery uses a [webhook profile](./webhook-profiles), also available with the `profile` option of `/config scheduled-message`; Auto Threads shares one webhook per channel and never stores its token. Both you and the bot need **Manage Webhooks**.
 
 **Delete the previous scheduled message** keeps only the latest send visible. Without a webhook, the bot needs **Manage Messages**. If posting fails because of a missing permission or a deleted channel, the send is skipped and reported in the dashboard incidents.
 

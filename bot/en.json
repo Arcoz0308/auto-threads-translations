@@ -10,7 +10,8 @@
     "scheduledTime": "time",
     "scheduledDays": "days",
     "scheduledTimezone": "timezone",
-    "scheduledContent": "message"
+    "scheduledContent": "message",
+    "scheduledProfile": "profile"
   },
   "commandMetadata": {
     "dashboard": "Open this server's configuration dashboard",
@@ -37,7 +38,9 @@
     "threadRenameName": "New thread name",
     "botInfo": "Show Auto Threads statistics and technical information",
     "ping": "Check the bot latency",
-    "help": "Learn what Auto Threads does and visit the website"
+    "help": "Learn what Auto Threads does and visit the website",
+    "configWebhookProfiles": "Manage the webhook names and avatars shared by your messages",
+    "scheduledProfile": "Webhook profile to post with (default: the bot)"
   },
   "installerWelcome": {
     "title": "Thanks for adding Auto Threads to **{{- guild}}**! 🧵",
@@ -188,7 +191,7 @@
     "quickTitle": "Create a simple sticky message",
     "quickContent": "Text to show in the channel",
     "quickCreated": "Sticky created in pause. Review this summary, then select Enable to start it. Publication follows the next matching message.",
-    "quickDashboardOnly": "Edit content, delivery, profiles, and restoration in the dashboard.",
+    "quickDashboardOnly": "Choose who posts below. Edit content, repost timing and restoration in the dashboard.",
     "threadTarget": "Threads from {{name}}",
     "threadTargetUnknown": "Auto Threads configuration",
     "threadManageOnDashboard": "Manage thread stickies on the dashboard: {{url}}",
@@ -216,6 +219,9 @@
     "delivery": { "BOT": "Auto Threads bot", "WEBHOOK": "managed webhook" },
     "formats": { "TEXT": "normal text", "JSON": "JSON" },
     "values": { "yes": "yes", "no": "no", "defaultWebhookName": "Auto Threads", "defaultAvatar": "default", "customAvatar": "custom" },
+    "deliveryPlaceholder": "Who posts the sticky?",
+    "deliveryNewProfile": "+ New webhook profile",
+    "deliveryProfile": "webhook “{{name}}”",
     "actions": {
       "create": "Create sticky message",
       "editContent": "Edit content",
@@ -229,7 +235,8 @@
       "delete": "Delete",
       "restore": "Restore",
       "confirmDelete": "Confirm deletion",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "editProfile": "Edit profile"
     },
     "sent": "The sticky message was sent.",
     "cleanupWarning": "Some Discord copies could not be removed. The configuration was saved; check those messages manually.",
@@ -279,7 +286,66 @@
     "createdTitle": "Scheduled message created",
     "created": "It will be posted in {{channel}} (time zone: {{timezone}}). Next sends, shown in your local time:\n{{upcoming}}",
     "advancedHint": "Add more messages, random or ordered rotation, a webhook or a message minimum from the dashboard.",
+    "unknownProfile": "This webhook profile no longer exists. Choose another one or leave the option empty.",
     "days": { "daily": "Every day", "weekdays": "Monday to Friday", "weekends": "Saturday and Sunday", "1": "Monday", "2": "Tuesday", "3": "Wednesday", "4": "Thursday", "5": "Friday", "6": "Saturday", "7": "Sunday" }
+  },
+  "webhookProfiles": {
+    "title": "Webhook profiles",
+    "intro": "A profile is a name and an avatar for webhook posts. Sticky messages, welcome messages and scheduled messages can share one: editing it updates all of them.",
+    "countUnlimited": "Profiles: **{{count}}**",
+    "countLimited": "Profiles: **{{count}} / {{limit}}**",
+    "empty": "No webhook profile yet.",
+    "more": "…and {{count}} more on the dashboard.",
+    "usageCount": "used {{count}} time(s)",
+    "selectPlaceholder": "Choose a profile to view or edit",
+    "create": "New profile",
+    "edit": "Edit",
+    "delete": "Delete",
+    "openDashboard": "Open the dashboard",
+    "detail": "Display name: **{{username}}** · Avatar: **{{avatar}}**",
+    "unused": "Not used by any configuration.",
+    "readOnly": "You can only edit this profile if you manage every channel that uses it.",
+    "deleteConfirm": "Delete the profile **{{name}}**? This cannot be undone.",
+    "deleteConfirmButton": "Delete permanently",
+    "deleted": "Profile deleted.",
+    "saved": "Profile saved. Every configuration using it now posts with this identity.",
+    "created": "Profile created.",
+    "avatarDefault": "Discord default",
+    "avatarUploaded": "uploaded image",
+    "avatarLink": "image link",
+    "usageKinds": {
+      "autothreads": "Welcome message",
+      "sticky-messages": "Sticky message",
+      "scheduled-messages": "Scheduled message"
+    },
+    "modal": {
+      "createTitle": "New webhook profile",
+      "editTitle": "Edit webhook profile",
+      "name": "Label (optional)",
+      "nameDescription": "Only shown in Auto Threads lists. Defaults to the display name.",
+      "username": "Display name",
+      "usernameDescription": "Shown on each post. Up to 80 characters; “discord” and “clyde” are refused by Discord.",
+      "avatarUrl": "Avatar link (optional)",
+      "avatarUrlDescription": "An https:// image link. Ignored if you upload a file; empty uses Discord's default.",
+      "avatarFile": "Avatar image (optional)",
+      "avatarFileDescription": "PNG, JPEG, GIF or WebP up to 10 MB. Replaces the link."
+    },
+    "errors": {
+      "limit": "This server has reached its webhook profile limit.",
+      "inUse": "This profile is still used. Switch those configurations to another profile first.",
+      "stale": "This profile changed or no longer exists. Reopen the panel and try again.",
+      "unavailable": "Auto Threads is not available on this server right now.",
+      "invalid_name": "The label must be 1 to 80 characters.",
+      "invalid_username": "The display name must be 1 to 80 characters, without line breaks.",
+      "reserved_username": "Discord refuses display names containing “discord” or “clyde”.",
+      "invalid_avatar": "The avatar link must start with https://.",
+      "file_type": "The avatar must be a PNG, JPEG, GIF or WebP image.",
+      "file_size": "The avatar image is too large.",
+      "file_download": "The avatar image could not be read. Try uploading it again.",
+      "file_limit": "This server's image storage is full. Remove unused images on the dashboard.",
+      "forbidden": "You need to manage every channel that uses this profile.",
+      "generic": "The profile could not be saved. Try again in a moment."
+    }
   },
   "incidents": {
     "title": "Permission incidents",

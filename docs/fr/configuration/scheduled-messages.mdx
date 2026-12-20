@@ -58,7 +58,7 @@ Si le minimum n’est pas atteint :
 
 ## Envoi et nettoyage
 
-Les messages utilisent le même éditeur que les sticky messages : texte, embeds ou Components V2 statiques, avec mentions de rôles facultatives. L’envoi par webhook utilise un nom et un avatar personnalisés ; Auto Threads crée le webhook et n’enregistre jamais son token. Vous et le bot avez besoin de **Gérer les webhooks**.
+Les messages utilisent le même éditeur que les sticky messages : texte, embeds ou Components V2 statiques, avec mentions de rôles facultatives. L’envoi par webhook utilise un [profil webhook](./webhook-profiles), aussi disponible avec l’option `profil` de `/config scheduled-message` ; Auto Threads partage un seul webhook par salon et n’enregistre jamais son token. Vous et le bot avez besoin de **Gérer les webhooks**.
 
 **Supprimer le message programmé précédent** ne laisse visible que le dernier envoi. Sans webhook, le bot a besoin de **Gérer les messages**. Si la publication échoue faute de permission ou parce que le salon a été supprimé, l’envoi est ignoré et signalé dans les incidents du dashboard.
 
