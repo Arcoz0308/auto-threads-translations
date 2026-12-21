@@ -304,6 +304,7 @@
     "openDashboard": "Open the dashboard",
     "detail": "Display name: **{{username}}** · Avatar: **{{avatar}}**",
     "unused": "Not used by any configuration.",
+    "hiddenUsages": "• {{count}} more in channels or settings you cannot manage.",
     "readOnly": "You can only edit this profile if you manage every channel that uses it.",
     "deleteConfirm": "Delete the profile **{{name}}**? This cannot be undone.",
     "deleteConfirmButton": "Delete permanently",
@@ -342,6 +343,7 @@
       "file_type": "The avatar must be a PNG, JPEG, GIF or WebP image.",
       "file_size": "The avatar image is too large.",
       "file_download": "The avatar image could not be read. Try uploading it again.",
+      "file_rate": "Too many avatar uploads. Try again in a minute.",
       "file_limit": "This server's image storage is full. Remove unused images on the dashboard.",
       "forbidden": "You need to manage every channel that uses this profile.",
       "generic": "The profile could not be saved. Try again in a moment."

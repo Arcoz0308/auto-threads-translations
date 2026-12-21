@@ -13,6 +13,7 @@
   "inUse": "Gebruikt door {count} configuratie(s): wijzigingen gelden overal.",
   "unused": "Nog niet gebruikt.",
   "usedBy": "Gebruikt door",
+  "hiddenUsages": "{count} configuratie(s) die je niet beheert",
   "count": "{count} profiel(en)",
   "countLimit": "{count} / {limit} profielen",
   "limitReached": "Het maximale aantal profielen is bereikt. Bewerk een bestaand profiel of verwijder een ongebruikt profiel.",

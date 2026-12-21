@@ -321,6 +321,7 @@
     "openDashboard": "Dashboard openen",
     "detail": "Weergavenaam: **{{username}}** · Avatar: **{{avatar}}**",
     "unused": "Door geen enkele configuratie gebruikt.",
+    "hiddenUsages": "• Nog {{count}} in kanalen of instellingen die je niet beheert.",
     "readOnly": "Je kunt dit profiel alleen bewerken als je elk kanaal beheert dat het gebruikt.",
     "deleteConfirm": "Profiel **{{name}}** verwijderen? Dit kan niet ongedaan worden gemaakt.",
     "deleteConfirmButton": "Definitief verwijderen",
@@ -359,6 +360,7 @@
       "file_type": "De avatar moet een PNG-, JPEG-, GIF- of WebP-afbeelding zijn.",
       "file_size": "De avatarafbeelding is te groot.",
       "file_download": "De avatarafbeelding kon niet worden gelezen. Upload hem opnieuw.",
+      "file_rate": "Te veel avatars geüpload. Probeer het over een minuut opnieuw.",
       "file_limit": "De afbeeldingsopslag van deze server is vol. Verwijder ongebruikte afbeeldingen via het dashboard.",
       "forbidden": "Je moet elk kanaal beheren dat dit profiel gebruikt.",
       "generic": "Het profiel kon niet worden opgeslagen. Probeer het zo opnieuw."

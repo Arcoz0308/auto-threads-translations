@@ -304,6 +304,7 @@
     "openDashboard": "Ouvrir le dashboard",
     "detail": "Nom affiché : **{{username}}** · Avatar : **{{avatar}}**",
     "unused": "Utilisé par aucune configuration.",
+    "hiddenUsages": "• {{count}} autre(s) dans des salons ou réglages que vous ne gérez pas.",
     "readOnly": "Vous pouvez modifier ce profil seulement si vous gérez tous les salons qui l’utilisent.",
     "deleteConfirm": "Supprimer le profil **{{name}}** ? Cette action est définitive.",
     "deleteConfirmButton": "Supprimer définitivement",
@@ -342,6 +343,7 @@
       "file_type": "L’avatar doit être une image PNG, JPEG, GIF ou WebP.",
       "file_size": "L’image de l’avatar est trop lourde.",
       "file_download": "Impossible de lire l’image de l’avatar. Réessayez de l’importer.",
+      "file_rate": "Trop d’avatars importés. Réessayez dans une minute.",
       "file_limit": "Le stockage d’images de ce serveur est plein. Supprimez des images inutilisées depuis le dashboard.",
       "forbidden": "Vous devez gérer tous les salons qui utilisent ce profil.",
       "generic": "Impossible d’enregistrer le profil. Réessayez dans un instant."

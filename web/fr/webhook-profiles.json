@@ -13,6 +13,7 @@
   "inUse": "Utilisé par {count} configuration(s) : les modifications s’appliquent partout.",
   "unused": "Pas encore utilisé.",
   "usedBy": "Utilisé par",
+  "hiddenUsages": "{count} configuration(s) que vous ne gérez pas",
   "count": "{count} profil(s)",
   "countLimit": "{count} / {limit} profils",
   "limitReached": "La limite de profils est atteinte. Modifiez un profil existant ou supprimez un profil inutilisé.",

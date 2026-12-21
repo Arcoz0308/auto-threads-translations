@@ -13,6 +13,7 @@
   "inUse": "Used by {count} configuration(s): changes apply to all of them.",
   "unused": "Not used yet.",
   "usedBy": "Used by",
+  "hiddenUsages": "{count} configuration(s) you cannot manage",
   "count": "{count} profile(s)",
   "countLimit": "{count} / {limit} profiles",
   "limitReached": "The profile limit is reached. Edit an existing profile or delete an unused one.",
