@@ -1,0 +1,17 @@
+---
+title: v2026.12.23
+description: Auto Threads release notes for December 23, 2026.
+---
+
+## Webhook profiles
+
+- Reuse a display name and optional avatar across sticky messages, thread welcome messages, scheduled messages, and one-off sends. Edit a profile once and every configuration using it picks up the change the next time it posts. Existing webhook configurations already have profiles with their saved names and avatars.
+- Create or edit a profile directly from a dashboard message editor. Open **Webhook profiles** to see where a profile is used, duplicate it, or delete it once it is unused. You can also manage profiles in Discord with `/config webhook-profiles`.
+- Auto Threads uses one managed webhook per channel, even when several profiles post there. Threads use their parent channel’s webhook. Older Auto Threads webhooks are removed once they’re no longer needed.
+- JSON exports include the profiles used by the exported configurations. Imports reuse a profile with the same name and avatar when available. If a profile uses an uploaded avatar, upload it again when moving the configuration to another server.
+
+## Bug fixes
+
+- If a channel’s Auto Threads webhook is deleted in Discord, a send that encounters the missing webhook recreates it and retries the post.
+
+[Set up webhook profiles](/en/docs/configuration/webhook-profiles) · [Back to the changelog](/en/docs/changelog)
