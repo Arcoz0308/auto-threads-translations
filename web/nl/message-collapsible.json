@@ -1,0 +1,11 @@
+{
+  "collapsible": "Uitklapbaar blok",
+  "collapsibleItem": "Item",
+  "collapsibleLabel": "Label van het item",
+  "collapsibleDescription": "Beschrijving (optioneel)",
+  "collapsibleExpanded": "Standaard uitgeklapt",
+  "collapsibleRequired": "Laat minstens één item in dit blok staan.",
+  "collapsibleLimit": "Een uitklapbaar blok mag maximaal 10 items bevatten.",
+  "addCollapsibleItem": "Item toevoegen",
+  "outsideCollapsible": "Buiten het uitklapbare blok"
+}

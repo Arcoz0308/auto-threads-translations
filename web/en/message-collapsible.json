@@ -1,0 +1,11 @@
+{
+  "collapsible": "Collapsible",
+  "collapsibleItem": "Item",
+  "collapsibleLabel": "Item label",
+  "collapsibleDescription": "Description (optional)",
+  "collapsibleExpanded": "Expanded by default",
+  "collapsibleRequired": "Keep at least one item in this block.",
+  "collapsibleLimit": "A collapsible can contain up to 10 items.",
+  "addCollapsibleItem": "Add an item",
+  "outsideCollapsible": "Outside the collapsible"
+}

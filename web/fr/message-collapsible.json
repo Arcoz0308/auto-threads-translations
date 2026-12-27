@@ -1,0 +1,11 @@
+{
+  "collapsible": "Bloc dépliable",
+  "collapsibleItem": "Volet",
+  "collapsibleLabel": "Libellé du volet",
+  "collapsibleDescription": "Description (facultative)",
+  "collapsibleExpanded": "Ouvert par défaut",
+  "collapsibleRequired": "Conservez au moins un volet dans ce bloc.",
+  "collapsibleLimit": "Un bloc dépliable peut contenir 10 volets maximum.",
+  "addCollapsibleItem": "Ajouter un volet",
+  "outsideCollapsible": "Hors du bloc dépliable"
+}
